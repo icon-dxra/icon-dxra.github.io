@@ -21,8 +21,8 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#828792;font-size:1
 .music-disc{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#e9e9ec 0 12%,#8e111c 14% 48%,#15161b 51%);color:white;font-size:15px;flex-shrink:0}
 .music-disc.playing{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .music-meta{min-width:90px}.music-meta strong{display:block;font:700 10px Orbitron;letter-spacing:1px}.music-meta small{display:block;color:#aeb3be;font-size:11px}
-.music-controls{display:flex;align-items:center;gap:6px}.music-btn{width:34px;height:34px;border:1px solid #ffffff25;border-radius:9px;background:#ffffff0d;color:#fff;cursor:pointer}.music-btn.main{background:#c51d29;border-color:#ed3944;font-size:16px}.music-volume{width:65px;accent-color:#ed3944}
-@media(max-width:480px){.music-player{right:10px;bottom:10px;gap:7px;padding:9px}.music-volume{width:48px}.music-meta{min-width:75px}}
+.music-controls{display:flex;align-items:center;gap:6px}.music-btn{width:34px;height:34px;border:1px solid #ffffff25;border-radius:9px;background:#ffffff0d;color:#fff;cursor:pointer}.music-btn.main{background:#c51d29;border-color:#ed3944;font-size:16px}.music-volume{width:65px;accent-color:#ed3944}#youtubeMusicPlayer{width:200px;height:200px;flex:0 0 200px;border-radius:9px;overflow:hidden}#youtubeMusicPlayer iframe{width:200px;height:200px;border:0}
+@media(max-width:560px){.music-player{right:10px;bottom:10px;gap:7px;padding:9px;flex-wrap:wrap;max-width:calc(100vw - 20px)}#youtubeMusicPlayer{width:200px;height:200px;flex-basis:200px}.music-volume{width:48px}.music-meta{min-width:75px}}
 </style>
 </head>
 <body>
@@ -71,27 +71,26 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#828792;font-size:1
 </main>
 <aside class="music-player" aria-label="เครื่องเล่นเพลง ICON DXRA">
  <div class="music-disc" id="musicDisc">♪</div>
- <div class="music-meta"><strong>ICON DXRA MUSIC</strong><small id="musicStatus">กำลังเตรียมเพลง...</small></div>
+ <div class="music-meta"><strong>ICON DXRA MUSIC</strong><small id="musicStatus">กำลังโหลดเพลง YouTube...</small></div>
  <div class="music-controls">
   <button class="music-btn main" id="musicToggle" aria-label="เล่นเพลง">▶</button>
   <button class="music-btn" id="musicMute" aria-label="ปิดเสียง">♫</button>
-  <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.55" aria-label="ปรับเสียง">
+  <input class="music-volume" id="musicVolume" type="range" min="0" max="100" step="5" value="55" aria-label="ปรับเสียง">
  </div>
- <audio id="siteMusic" src="assets/music.mp3" loop preload="none"></audio>
+ <div id="youtubeMusicPlayer" title="YouTube music player"></div>
 </aside>
 <footer><div class="wrap">© <span id="year"></span> ICON DXRA · ONE FAMILY · ONE GANG · ONE IDR</div></footer>
 <script>
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('year').textContent=new Date().getFullYear();
-const music=document.getElementById('siteMusic'),toggle=document.getElementById('musicToggle'),mute=document.getElementById('musicMute'),volume=document.getElementById('musicVolume'),status=document.getElementById('musicStatus'),disc=document.getElementById('musicDisc');
-music.volume=.55;
-function syncMusic(){const playing=!music.paused;toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?'หยุดเพลง':'เล่นเพลง');disc.classList.toggle('playing',playing);status.textContent=playing?'กำลังเล่นเพลง':'หยุดเล่นเพลง';}
-toggle.addEventListener('click',async()=>{if(music.paused){try{await music.play();}catch(e){status.textContent='กรุณาเพิ่มไฟล์เพลงก่อน';}}else music.pause();syncMusic();});
-mute.addEventListener('click',()=>{music.muted=!music.muted;mute.textContent=music.muted?'×':'♫';});
-volume.addEventListener('input',()=>{music.volume=Number(volume.value);if(music.volume>0)music.muted=false;mute.textContent=music.muted?'×':'♫';});
-music.addEventListener('play',syncMusic);music.addEventListener('pause',syncMusic);
-music.addEventListener('error',()=>{status.textContent='รอเพิ่มไฟล์เพลง assets/music.mp3';});
-/* Attempt autoplay; browsers may require the visitor to press Play. */
-window.addEventListener('load',()=>{music.play().then(syncMusic).catch(()=>{status.textContent='กด ▶ เพื่อเปิดเพลง';});});
+const toggle=document.getElementById('musicToggle'),mute=document.getElementById('musicMute'),volume=document.getElementById('musicVolume'),status=document.getElementById('musicStatus'),disc=document.getElementById('musicDisc');
+let ytPlayer=null,ytReady=false,isMuted=false,isPlaying=false;
+function syncMusic(){toggle.textContent=isPlaying?'Ⅱ':'▶';toggle.setAttribute('aria-label',isPlaying?'หยุดเพลง':'เล่นเพลง');disc.classList.toggle('playing',isPlaying);if(ytReady)status.textContent=isPlaying?'กำลังเล่นเพลงจาก YouTube':'หยุดเล่นเพลง';}
+function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('youtubeMusicPlayer',{height:'200',width:'200',videoId:'pjCHo7wVz3c',playerVars:{autoplay:1,controls:1,loop:1,playlist:'pjCHo7wVz3c',playsinline:1,rel:0},events:{onReady:function(e){ytReady=true;e.target.setVolume(Number(volume.value));e.target.playVideo();status.textContent='กด ▶ เพื่อเล่นเพลง';},onStateChange:function(e){isPlaying=e.data===YT.PlayerState.PLAYING;syncMusic();},onError:function(){status.textContent='ไม่สามารถเล่นวิดีโอนี้ได้';}}});}
+window.onYouTubeIframeAPIReady=onYouTubeIframeAPIReady;
+const ytApi=document.createElement('script');ytApi.src='https://www.youtube.com/iframe_api';document.head.appendChild(ytApi);
+toggle.addEventListener('click',()=>{if(!ytReady)return;if(isPlaying)ytPlayer.pauseVideo();else ytPlayer.playVideo();});
+mute.addEventListener('click',()=>{if(!ytReady)return;isMuted=!isMuted;if(isMuted)ytPlayer.mute();else ytPlayer.unMute();mute.textContent=isMuted?'×':'♫';});
+volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volume.value));if(Number(volume.value)>0&&isMuted){isMuted=false;ytPlayer.unMute();mute.textContent='♫';}}});
 </script>
 </body></html>
