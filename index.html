@@ -158,6 +158,31 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 @media(max-width:560px){.future-corner{font-size:7px}.corner-tl{top:14px;left:13px}.corner-tr{top:14px;right:13px}.corner-bl{bottom:13px;left:13px}.corner-br{bottom:13px;right:13px}.future-content{padding:25px 8px}.future-data{gap:13px}.future-data b{font-size:8px}.future-label{font-size:8px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){.future-scan,.future-orbit,.future-content,.future-logo,.future-progress span{animation:none}}
 
+
+/* DXRA clickable member profiles */
+.member{cursor:pointer;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s}
+.member:focus-visible{outline:2px solid #ed3944;outline-offset:4px}
+.member:after{content:"VIEW PROFILE ↗";display:inline-block;margin-top:13px;padding:7px 12px;border:1px solid #ed394477;border-radius:5px;color:#ff6971;font:700 9px Orbitron;letter-spacing:1px;opacity:.85}
+.member:hover{transform:translateY(-5px);border-color:#ed3944aa;box-shadow:0 18px 44px #0009,0 0 28px #ed202b24}
+#memberProfile{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:18px;background:#030407dc;backdrop-filter:blur(12px)}
+#memberProfile.open{display:grid;animation:fade .2s ease}
+.profile-card{position:relative;width:min(100%,650px);max-height:min(88vh,850px);overflow:auto;padding:26px;border:1px solid #ed394477;border-top:2px solid #d9dce2;border-radius:16px;background:linear-gradient(145deg,#252831,#0b0c11);box-shadow:0 25px 90px #000c,0 0 45px #ed202b22}
+.profile-close{position:absolute;right:15px;top:13px;width:36px;height:36px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff0d;color:white;font-size:22px;cursor:pointer}
+.profile-head{display:flex;align-items:center;gap:20px;padding:12px 38px 22px 0}
+.profile-photo{width:112px;height:112px;flex:0 0 112px;border-radius:50%;object-fit:cover;border:2px solid #d9dce2;box-shadow:0 0 25px #ed202b55}
+.profile-card .avatar.profile-photo{display:grid;place-items:center;background:linear-gradient(145deg,#292d37,#111);font:800 22px Orbitron;color:#f13b45}
+.profile-title{font:800 clamp(18px,4vw,25px) Orbitron;overflow-wrap:anywhere;margin:0 0 8px}
+.profile-id{font:10px Orbitron;letter-spacing:1.5px;color:#aeb5c1}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-field{padding:15px;border:1px solid #ffffff1c;border-radius:10px;background:#ffffff08}
+.profile-field small{display:block;color:#929aa8;font:9px Orbitron;letter-spacing:1px;margin-bottom:7px}
+.profile-field strong{font-size:14px;overflow-wrap:anywhere}
+.profile-section{margin-top:18px;padding:17px;border:1px solid #ffffff1c;border-radius:10px;background:#ffffff08}
+.profile-section h3{margin:0 0 8px;font:700 12px Orbitron;letter-spacing:1px;color:#f04a55}
+.profile-section p{margin:0;color:#c1c6d0;line-height:1.8;font-size:13px}
+@media(max-width:520px){.profile-card{padding:20px 16px}.profile-head{gap:13px}.profile-photo{width:86px;height:86px;flex-basis:86px}.profile-grid{gap:8px}.profile-field{padding:12px}.profile-field strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.member{transition:none}}
+
 </style>
 </head>
 <body>
@@ -234,8 +259,51 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
  </div>
  <div id="youtubeMusicPlayer" title="YouTube music player"></div>
 </aside>
+
+<div id="memberProfile" role="dialog" aria-modal="true" aria-labelledby="profileName" onclick="if(event.target===this)closeMemberProfile()">
+ <div class="profile-card">
+  <button class="profile-close" type="button" aria-label="ปิดโปรไฟล์" onclick="closeMemberProfile()">×</button>
+  <div class="kicker">ICON DXRA // MEMBER DATABASE</div>
+  <div class="profile-head">
+   <div id="profilePhoto" class="profile-photo avatar">IDR</div>
+   <div><h2 class="profile-title" id="profileName">MEMBER NAME</h2><div class="role" id="profileRank">MEMBER</div><div class="profile-id" id="profileId">MEMBER ID: IDR-001</div></div>
+  </div>
+  <div class="profile-grid">
+   <div class="profile-field"><small>FAMILY</small><strong>ICON DXRA</strong></div>
+   <div class="profile-field"><small>POSITION</small><strong id="profilePosition">MEMBER</strong></div>
+   <div class="profile-field"><small>MEMBER ID</small><strong id="profileIdField">IDR-001</strong></div>
+   <div class="profile-field"><small>STATUS</small><strong>FAMILY MEMBER</strong></div>
+  </div>
+  <div class="profile-section"><h3>ABOUT MEMBER</h3><p>สมาชิกครอบครัว ICON DXRA — ข้อมูลแนะนำตัวจะเพิ่มได้เมื่อมีการกรอกโปรไฟล์สมาชิก</p></div>
+  <div class="profile-section"><h3>ACHIEVEMENTS & RECORDS</h3><p>ยังไม่มีการเพิ่มผลงานหรือประวัติกิจกรรมของสมาชิก</p></div>
+ </div>
+</div>
+
 <footer><div class="wrap">© <span id="year"></span> ICON DXRA · ONE FAMILY · ONE GANG · ONE IDR</div></footer>
 <script>
+
+
+/* DXRA member profile interactions */
+function openMemberProfile(card,index){
+ const name=card.querySelector('.member-name')?.textContent.trim()||'ICON DXRA MEMBER';
+ const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
+ const photo=card.querySelector('img.member-photo');
+ const id='IDR-'+String(index+1).padStart(3,'0');
+ const photoBox=document.getElementById('profilePhoto');
+ if(photo){photoBox.className='profile-photo';photoBox.innerHTML='';const img=document.createElement('img');img.src=photo.getAttribute('src');img.alt='รูปโปรไฟล์ '+name;img.className='profile-photo';photoBox.replaceWith(img);img.id='profilePhoto';}
+ else{const current=document.getElementById('profilePhoto');current.className='profile-photo avatar';current.textContent='IDR';}
+ document.getElementById('profileName').textContent=name;
+ document.getElementById('profileRank').textContent=rank;
+ document.getElementById('profilePosition').textContent=rank;
+ document.getElementById('profileId').textContent='MEMBER ID: '+id;
+ document.getElementById('profileIdField').textContent=id;
+ document.getElementById('memberProfile').classList.add('open');
+ document.body.style.overflow='hidden';
+ document.querySelector('.profile-close').focus();
+}
+function closeMemberProfile(){document.getElementById('memberProfile').classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('#members .member').forEach((card,index)=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','เปิดโปรไฟล์ '+(card.querySelector('.member-name')?.textContent||'สมาชิก'));card.addEventListener('click',()=>openMemberProfile(card,index));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMemberProfile(card,index);}});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMemberProfile();});
 
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
