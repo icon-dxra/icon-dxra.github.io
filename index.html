@@ -183,6 +183,9 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 @media(max-width:520px){.profile-card{padding:20px 16px}.profile-head{gap:13px}.profile-photo{width:86px;height:86px;flex-basis:86px}.profile-grid{gap:8px}.profile-field{padding:12px}.profile-field strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.member{transition:none}}
 
+
+/* DXRA gang activities */
+.activity-card{position:relative;overflow:hidden;min-height:205px}.activity-card:after{content:"";position:absolute;width:150px;height:150px;right:-55px;bottom:-65px;border:1px solid #ed394433;border-radius:50%;box-shadow:0 0 0 18px #ed39440a,0 0 0 38px #ed394407}.activity-card h3{font-size:22px;margin:12px 0 5px}.activity-card p{min-height:54px}.activity-tag{display:inline-block;margin-top:12px;padding:5px 10px;border:1px solid #ed394466;border-radius:5px;color:#ff6871;font:700 9px Orbitron;letter-spacing:1.5px}
 </style>
 </head>
 <body>
@@ -213,6 +216,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
   <button class="tab" data-page="members" onclick="showPage('members')">♟ สมาชิก</button>
   <button class="tab" data-page="rank" onclick="showPage('rank')">♛ แรงค์</button>
   <button class="tab" data-page="news" onclick="showPage('news')">▣ ประกาศ</button>
+  <button class="tab" data-page="activities" onclick="showPage('activities')">⚡ กิจกรรมแก๊ง</button>
   <button class="tab" data-page="rules" onclick="showPage('rules')">⛨ กฎแก๊ง</button>
   <button class="tab" data-page="follow" onclick="showPage('follow')">↗ เซิฟเวอร์</button>
  </nav>
@@ -241,6 +245,14 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
  <article class="item announcement"><div class="num">!</div><div><h3>ยินดีต้อนรับสู่เว็บไซต์ ICON DXRA</h3><p>ติดตามประกาศและข่าวสารของแก๊งได้ที่หน้านี้</p><div class="muted">ประกาศจากทีมงาน</div></div></article>
  <article class="item announcement"><div class="num">06</div><div><h3>ก้าวเข้าสู่ปีที่ 6 ของ ICON DXRA</h3><p>แก๊งเราเดินทางมาถึงปีที่ 6 แล้ว ขอบคุณทุกคนที่ยังอยู่เคียงข้างกัน ขอให้ปีใหม่นี้มีความสุขมากๆ รักทุกคนคับ</p><div class="muted">25/12/69</div></div></article>
 </div></section>
+<section class="page section" id="activities">
+ <div class="heading"><div class="kicker">DXRA FAMILY ACTIVITIES</div><h2>GANG ACTIVITIES</h2><p>กิจกรรมสนุก ๆ ของครอบครัว ICON DXRA</p></div>
+ <div class="grid activity-grid">
+  <article class="panel activity-card"><div class="feature-icon">01</div><h3>ซ่อนแอบ</h3><p>กิจกรรมซ่อนหา ทดสอบไหวพริบและความสนุกของสมาชิกในแก๊ง</p><span class="activity-tag">HIDE & SEEK</span></article>
+  <article class="panel activity-card"><div class="feature-icon">02</div><h3>ต่อย 1 VS 1</h3><p>ประลองหมัดแบบตัวต่อตัว วัดฝีมือกันอย่างสนุกสนาน</p><span class="activity-tag">1 VS 1 FIGHT</span></article>
+  <article class="panel activity-card"><div class="feature-icon">03</div><h3>วิ่งแข่ง</h3><p>แข่งขันความเร็ว ใครเข้าเส้นชัยก่อนเป็นผู้ชนะ</p><span class="activity-tag">RACE CHALLENGE</span></article>
+ </div>
+</section>
 <section class="page section" id="rules"><div class="heading"><div class="kicker">OUR STANDARD</div><h2>FAMILY RULES</h2><p>กฎระเบียบของครอบครัว ICON DXRA</p></div><div class="list">
  <div class="item"><div class="num">01</div><div><h3>กฎแก๊ง</h3><p>สมาชิกทุกคนต้องให้เกียรติและเคารพกัน<br>ห้ามทะเลาะหรือสร้างปัญหาภายในแก๊ง<br>ไม่แบ่งพรรคแบ่งพวก ทุกคนคือครอบครัวเดียวกัน<br>มีปัญหาอะไรกันให้คุยกันดี ๆ</p></div></div>
  <div class="item"><div class="num">02</div><div><h3>กฎการเล่นในประเทศ</h3><p>ห้ามใช้โปรแกรมช่วยเล่นหรือโปรโกง<br>ห้ามทำผิดกฎเมืองจนส่งผลเสียต่อแก๊ง<br>ไม่สร้างความเดือดร้อนให้สมาชิกในแก๊ง<br>เวลามีไฟต์หรือกิจกรรมแก๊ง ขอความร่วมมือช่วยกัน</p></div></div>
