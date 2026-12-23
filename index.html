@@ -27,6 +27,32 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#828792;font-size:1
 
 .welcome-logo{display:flex;justify-content:center;margin:18px auto 22px;width:min(100%,520px)}.welcome-logo img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(255,25,35,.22))}
 @media(max-width:560px){.welcome-logo{width:min(100%,390px);margin:14px auto 18px}}
+
+/* ICON DXRA animated black & crimson atmosphere */
+body{isolation:isolate;background-color:#07080b;background-image:radial-gradient(ellipse at 50% -12%,#54101a 0,transparent 42%),linear-gradient(180deg,#08090d 0%,#09090d 55%,#050609 100%)}
+body:before,body:after{content:"";position:fixed;inset:-18%;pointer-events:none;z-index:-1}
+body:before{background:
+ radial-gradient(ellipse at 12% 24%,#a3132428 0,transparent 29%),
+ radial-gradient(ellipse at 88% 42%,#a3132424 0,transparent 31%),
+ radial-gradient(ellipse at 52% 92%,#7b101a20 0,transparent 34%);
+ filter:blur(28px);animation:idrGlow 18s ease-in-out infinite alternate}
+body:after{inset:0;opacity:.28;background-image:
+ radial-gradient(2px 2px at 8% 18%,#ff5968 98%,transparent),
+ radial-gradient(1.5px 1.5px at 21% 72%,#d9dce2 98%,transparent),
+ radial-gradient(2px 2px at 38% 34%,#ed202b 98%,transparent),
+ radial-gradient(1px 1px at 57% 82%,#fff 98%,transparent),
+ radial-gradient(2px 2px at 76% 23%,#ed202b 98%,transparent),
+ radial-gradient(1.5px 1.5px at 91% 67%,#d9dce2 98%,transparent),
+ radial-gradient(1px 1px at 67% 51%,#ff5968 98%,transparent);
+ background-size:420px 360px;animation:idrEmbers 26s linear infinite}
+@keyframes idrGlow{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,2%,0) scale(1.08)}}
+@keyframes idrEmbers{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0}100%{background-position:0 -360px,0 -360px,0 -360px,0 -360px,0 -360px,0 -360px,0 -360px}}
+.top{background:rgba(7,8,12,.88);backdrop-filter:blur(18px)}
+.panel,.social,.item{backdrop-filter:blur(8px)}
+.panel{background:linear-gradient(145deg,rgba(28,25,32,.92),rgba(12,13,18,.94));box-shadow:0 14px 40px #0007,0 0 22px #ed202b0b;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.panel:hover{transform:translateY(-4px);border-color:#ed202b70;box-shadow:0 18px 44px #0009,0 0 26px #ed202b20}
+.item{background:rgba(20,22,29,.82)}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.panel{animation:none;transition:none}}
 </style>
 </head>
 <body>
