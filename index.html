@@ -114,24 +114,72 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 @media(max-width:560px){.intro-logo{width:min(88vw,360px);max-height:260px}.intro-title{font-size:clamp(30px,9vw,48px);letter-spacing:2px}.intro-sub{font-size:9px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){.intro-lightning,.intro-smoke{animation:none}}
 
+
+/* FUTURE SYSTEM intro — smooth sci-fi interface */
+#idrIntro{background:radial-gradient(ellipse at 50% 48%,#222832 0%,#0b0e14 43%,#030407 82%);isolation:isolate}
+#idrIntro:before{inset:0;background:linear-gradient(90deg,transparent 49.9%,#b9c5d51a 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,#b9c5d511 50%,transparent 50.1%);background-size:70px 70px;opacity:.42;animation:futureGrid 28s linear infinite}
+#idrIntro:after{inset:0;background:linear-gradient(180deg,transparent 0%,#ed202b0a 48%,#ed202b1c 50%,transparent 53%),radial-gradient(ellipse at 50% 100%,#ed202b20,transparent 52%);animation:futureSweep 7s ease-in-out infinite}
+.future-grid{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff04 4px);opacity:.18}
+.future-scan{position:absolute;z-index:1;left:0;right:0;top:-30%;height:24%;pointer-events:none;background:linear-gradient(180deg,transparent,#ed202b0b,#cbd5e955,transparent);filter:blur(8px);animation:futureScan 6s linear infinite}
+.future-orbit{position:absolute;left:50%;top:49%;width:min(78vw,660px);aspect-ratio:1;border:1px solid #cbd5e51c;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);box-shadow:0 0 35px #ed202b12,inset 0 0 35px #fff08;pointer-events:none}
+.orbit-a:before,.orbit-b:before{content:"";position:absolute;inset:9%;border:1px dashed #ed394450;border-radius:50%}
+.orbit-a{animation:futureRotate 28s linear infinite}.orbit-b{width:min(62vw,520px);border-color:#ed394433;transform:translate(-50%,-50%) rotateX(68deg) rotate(55deg);animation:futureRotateBack 22s linear infinite}
+.future-content{position:relative;z-index:3;width:min(92%,680px);padding:34px 14px;text-align:center;animation:futureAppear 1.3s cubic-bezier(.2,.8,.2,1) both}
+.future-label{font:700 9px Orbitron;letter-spacing:4px;color:#bfc7d3;display:flex;justify-content:center;align-items:center;gap:12px}
+.future-label i{width:28px;height:1px;background:#ed3944;box-shadow:0 0 9px #ed3944}
+.future-logo{width:min(60vw,290px);max-height:220px;margin:22px auto 2px;filter:drop-shadow(0 0 24px #ed202b45);animation:futureLogo 1.5s .2s both}
+.future-title{font:900 clamp(38px,9vw,76px) Orbitron;letter-spacing:4px;color:#e7eaf0;text-shadow:0 0 28px #cbd5d533}
+.future-title b{color:#ef3945}
+.future-sub{font:600 10px Orbitron;letter-spacing:3px;color:#aeb7c4;margin-top:8px}
+.future-divider{display:flex;align-items:center;justify-content:center;gap:13px;margin:25px auto 16px;width:min(340px,85%)}
+.future-divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,#aeb8c8)}
+.future-divider span:last-child{background:linear-gradient(90deg,#aeb8c8,transparent)}
+.future-divider b{font:700 9px Orbitron;letter-spacing:3px;color:#ed4852}
+.future-data{display:flex;justify-content:center;gap:clamp(12px,4vw,34px);flex-wrap:wrap;color:#7f8998;font:8px Orbitron;letter-spacing:1px}
+.future-data b{display:block;color:#d7dce5;font-size:9px;margin-top:5px}
+.future-progress{width:min(310px,72%);height:2px;background:#ffffff20;margin:24px auto 7px;overflow:hidden}
+.future-progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8f111b,#f04450,#dce2ec);box-shadow:0 0 12px #ed3944;transform-origin:left;animation:futureLoad 2s ease-out both}
+.future-progress-caption{width:min(310px,72%);margin:auto;display:flex;justify-content:space-between;color:#8792a2;font:8px Orbitron;letter-spacing:1px}
+.future-enter{margin-top:23px;min-width:210px;border:1px solid #cbd4e1;background:linear-gradient(110deg,#e6eaf0,#aeb8c7 55%,#c8202d);color:#090b10;letter-spacing:2px;box-shadow:0 0 24px #ed202b30;transition:transform .3s,box-shadow .3s}
+.future-enter:hover{transform:translateY(-3px);box-shadow:0 0 32px #ed202b75}
+.future-enter b{margin-left:14px}
+.future-corner{position:absolute;z-index:3;color:#d3d9e3;font:700 8px Orbitron;letter-spacing:1.5px;line-height:1.9}
+.future-corner span{color:#747f90;font-size:7px}
+.corner-tl{top:25px;left:26px}.corner-tr{top:25px;right:26px;text-align:right}.corner-bl{bottom:23px;left:26px}.corner-br{bottom:23px;right:26px;text-align:right}
+.corner-bl span,.corner-br span{color:#ef414c}
+@keyframes futureGrid{to{background-position:0 70px}}
+@keyframes futureSweep{0%,100%{opacity:.45;transform:translateY(-3%)}50%{opacity:1;transform:translateY(3%)}}
+@keyframes futureScan{from{transform:translateY(0)}to{transform:translateY(620%) }}
+@keyframes futureRotate{to{transform:translate(-50%,-50%) rotateX(68deg) rotate(360deg)}}
+@keyframes futureRotateBack{to{transform:translate(-50%,-50%) rotateX(68deg) rotate(-305deg)}}
+@keyframes futureAppear{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes futureLogo{from{opacity:0;transform:scale(.8);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes futureLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:560px){.future-corner{font-size:7px}.corner-tl{top:14px;left:13px}.corner-tr{top:14px;right:13px}.corner-bl{bottom:13px;left:13px}.corner-br{bottom:13px;right:13px}.future-logo{width:min(66vw,250px);max-height:185px}.future-content{padding:25px 8px}.future-data{gap:13px}.future-data b{font-size:8px}.future-label{font-size:8px;letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){.future-scan,.future-orbit,.future-content,.future-logo,.future-progress span{animation:none}}
+
 </style>
 </head>
 <body>
 
 <div id="idrIntro" role="dialog" aria-label="Welcome to ICON DXRA">
- <div class="intro-content">
-  <div class="intro-lightning"></div>
-  <div class="intro-smoke"></div>
-  <div class="intro-overline">A LEGEND IS BORN</div>
-  <img class="intro-logo" src="assets/idr-logo.svg" alt="ICON DXRA original logo">
-  <h1 class="intro-title">ICON DXRA</h1>
-  <div class="intro-sub">HOUSE OF ICON DXRA FAMILY</div>
-  <div class="intro-line"></div>
-  <div class="intro-overline">ONE FAMILY&nbsp; · &nbsp;ONE GANG&nbsp; · &nbsp;ONE IDR</div>
-  <button class="intro-enter" type="button" onclick="enterIconDxra()">ENTER WEBSITE&nbsp; ↗</button>
-  <button class="intro-skip" type="button" onclick="enterIconDxra()">SKIP INTRO</button>
+ <div class="future-grid"></div><div class="future-scan"></div><div class="future-orbit orbit-a"></div><div class="future-orbit orbit-b"></div>
+ <div class="future-corner corner-tl">IDR // SYSTEM ONLINE<br><span>SECURE CONNECTION ESTABLISHED</span></div>
+ <div class="future-corner corner-tr">DXRA NETWORK<br><span>ENCRYPTION : ACTIVE</span></div>
+ <div class="future-content">
+  <div class="future-label"><i></i> INITIALIZING LEGEND SYSTEM <i></i></div>
+  <img class="intro-logo future-logo" src="assets/idr-logo.svg" alt="ICON DXRA original logo">
+  <div class="future-title">ICON <b>DXRA</b></div>
+  <div class="future-sub">HOUSE OF ICON DXRA FAMILY</div>
+  <div class="future-divider"><span></span><b>IDR CORE</b><span></span></div>
+  <div class="future-data"><span>FAMILY <b>CONNECTED</b></span><span>STATUS <b>LEGENDARY</b></span><span>IDENTITY <b>IDR-001</b></span></div>
+  <div class="future-progress"><span></span></div>
+  <div class="future-progress-caption"><span>SYSTEM READY</span><span>100%</span></div>
+  <button class="intro-enter future-enter" type="button" onclick="enterIconDxra()">ACCESS WEBSITE <b>↗</b></button>
+  <button class="intro-skip" type="button" onclick="enterIconDxra()">SKIP SEQUENCE</button>
  </div>
- <div class="intro-footer">EST. ICON DXRA · HOUSE OF LEGEND</div>
+ <div class="future-corner corner-bl">EST. ICON DXRA <span> // </span> HOUSE OF LEGEND</div>
+ <div class="future-corner corner-br">VER 06.26 <span>● ONLINE</span></div>
 </div>
 
 <header class="top"><div class="wrap">
