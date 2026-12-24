@@ -294,7 +294,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
    <div class="profile-field"><small>MEMBER ID</small><strong id="profileIdField">IDR-001</strong></div>
    <div class="profile-field"><small>STATUS</small><strong>FAMILY MEMBER</strong></div>
   </div>
-  <div class="profile-section"><h3>ABOUT MEMBER</h3><p>สมาชิกครอบครัว ICON DXRA — ข้อมูลแนะนำตัวจะเพิ่มได้เมื่อมีการกรอกโปรไฟล์สมาชิก</p></div>
+  <div class="profile-section"><h3>ABOUT MEMBER</h3><p>สมาชิกครอบครัว ICON DXRA</p><a id="profileFacebookLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;color:#ff6971;font-weight:700;text-decoration:underline">เปิด Facebook ส่วนตัว ↗</a></div>
   <div class="profile-section"><h3>ACHIEVEMENTS & RECORDS</h3><p>ยังไม่มีการเพิ่มผลงานหรือประวัติกิจกรรมของสมาชิก</p></div>
  </div>
 </div>
@@ -312,6 +312,9 @@ function openMemberProfile(card,index){
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
  const photo=card.querySelector('img.member-photo');
  const id='IDR-'+String(index+1).padStart(3,'0');
+ const facebookLinks={0:'https://www.facebook.com/profile.php?id=61596836124485'};
+ const facebookLink=document.getElementById('profileFacebookLink');
+ if(facebookLink){const url=facebookLinks[index];facebookLink.href=url||'#';facebookLink.style.display=url?'inline-block':'none';}
  const photoBox=document.getElementById('profilePhoto');
  photoBox.replaceChildren();
  if(photo){photoBox.className='profile-photo';const img=document.createElement('img');img.src=photo.getAttribute('src');img.alt='รูปโปรไฟล์ '+name;img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';photoBox.appendChild(img);}
