@@ -351,7 +351,7 @@ function closeMemberProfile(){const modal=document.getElementById('memberProfile
 document.querySelectorAll('#members .member').forEach(card=>{card.setAttribute('aria-label','กดเพื่อเปิดโปรไฟล์ '+(card.querySelector('.member-name')?.textContent||'สมาชิก'));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMemberProfile();}});
 
-(function animateReadyPercent(){const label=document.getElementById('futurePercent');if(!label)return;const duration=3000,start=performance.now();function tick(now){const value=Math.min(100,Math.floor((now-start)/duration*100));label.textContent=value+'%';if(value<100)requestAnimationFrame(tick);else label.textContent='100%';}requestAnimationFrame(tick);setTimeout(enterIconDxra,duration);})();
+(function animateReadyPercent(){const label=document.getElementById('futurePercent');if(!label)return;const duration=2000,start=performance.now();function tick(now){const value=Math.min(100,Math.floor((now-start)/duration*100));label.textContent=value+'%';if(value<100)requestAnimationFrame(tick);else label.textContent='100%';}requestAnimationFrame(tick);setTimeout(enterIconDxra,duration);})();
 
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
