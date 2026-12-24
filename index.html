@@ -312,7 +312,7 @@ function openMemberProfile(card,index){
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
  const photo=card.querySelector('img.member-photo');
  const id='IDR-'+String(index+1).padStart(3,'0');
- const facebookLinks={0:'https://www.facebook.com/profile.php?id=61596836124485',1:'https://www.facebook.com/profile.php?id=61597634011261',2:'https://www.facebook.com/profile.php?id=61571041126423',3:'https://www.facebook.com/Realzen.18',6:'https://www.facebook.com/witchayada.film',7:'https://www.facebook.com/weerapong.kaewwee'};
+ const facebookLinks={0:'https://www.facebook.com/profile.php?id=61596836124485',1:'https://www.facebook.com/profile.php?id=61597634011261',2:'https://www.facebook.com/profile.php?id=61571041126423',3:'https://www.facebook.com/Realzen.18',6:'https://www.facebook.com/witchayada.film',4:'https://www.facebook.com/dx.best.2024',7:'https://www.facebook.com/weerapong.kaewwee'};
  const facebookLink=document.getElementById('profileFacebookLink');
  if(facebookLink){const url=facebookLinks[index];facebookLink.href=url||'#';facebookLink.style.display=url?'inline-block':'none';}
  const photoBox=document.getElementById('profilePhoto');
