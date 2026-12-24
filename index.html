@@ -227,6 +227,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 @media(max-width:560px){.fingerprint-launch{padding:18px;align-items:flex-start;flex-wrap:wrap}.fingerprint-launch .btn{width:100%}.fingerprint-stage{width:170px;height:170px}}
 @media(prefers-reduced-motion:reduce){.fingerprint-launch:before,.fingerprint-stage:before,.fingerprint-stage:after,.fingerprint-stage.scanning .fingerprint-laser,.fingerprint-stage.scanning .fingerprint-svg{animation:none}}
 
+.intro-fingerprint{width:min(390px,90vw);margin:18px auto 0;text-align:center;position:relative;z-index:2}.intro-fingerprint .fingerprint-stage{width:150px;height:150px;margin:12px auto 14px}.intro-fingerprint .fingerprint-svg{width:82px;height:98px}.intro-fingerprint .fingerprint-progress{max-width:270px}.intro-fingerprint-status{font:600 10px Orbitron,sans-serif;letter-spacing:1px;color:#ff6972;margin:10px 0 14px;min-height:18px}.intro-fingerprint-note{display:block;color:#777e8b;font:9px Orbitron;letter-spacing:1px;margin-top:10px}.intro-fingerprint .future-enter{width:min(270px,100%);margin:0 auto}.intro-fingerprint .future-enter:disabled{opacity:.8;cursor:wait}
 </style>
 </head>
 <body>
@@ -241,10 +242,17 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
   <div class="future-sub">HOUSE OF ICON DXRA FAMILY</div>
   <div class="future-divider"><span></span><b>IDR CORE</b><span></span></div>
   <div class="future-data"><span>FAMILY <b>CONNECTED</b></span><span>STATUS <b>LEGENDARY</b></span><span>IDENTITY <b>IDR-001</b></span></div>
-  <div class="future-progress"><span></span></div>
-  <div class="future-progress-caption"><span>SYSTEM READY</span><span id="futurePercent" aria-live="off">0%</span></div>
-  <button class="intro-enter future-enter" type="button" onclick="enterIconDxra()">ACCESS WEBSITE <b>↗</b></button>
-  <button class="intro-skip" type="button" onclick="enterIconDxra()">SKIP SEQUENCE</button>
+  <div class="intro-fingerprint">
+   <div class="fingerprint-kicker">BIOMETRIC SECURITY CHECK</div>
+   <div class="fingerprint-stage" id="introFingerprintStage"><div class="fingerprint-laser"></div>
+    <svg class="fingerprint-svg" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M50 8C25 8 10 27 10 51M50 8c25 0 40 19 40 43M19 65c0-21 10-35 31-35s31 14 31 35M29 71c0-15 6-24 21-24s21 9 21 24c0 17-4 30-12 41M39 78c0 14-1 23-5 31M50 58c-7 0-11 5-11 14M60 68c0 14-2 26-7 39M50 78c0 9-1 16-3 23"/></svg>
+   </div>
+   <div class="fingerprint-progress"><span id="introFingerprintBar"></span></div>
+   <div class="fingerprint-percent" id="introFingerprintPercent">0%</div>
+   <p class="intro-fingerprint-status" id="introFingerprintStatus">PLACE YOUR FINGER · READY TO SCAN</p>
+   <button class="intro-enter future-enter" id="introFingerprintButton" type="button" onclick="startIntroFingerprintScan()">SCAN FINGERPRINT <b>↗</b></button>
+   <small class="intro-fingerprint-note">IDR BIOMETRIC SIMULATION · ACCESS REQUIRED</small>
+  </div>
  </div>
  <div class="future-corner corner-bl">EST. ICON DXRA <span> // </span> HOUSE OF LEGEND</div>
  <div class="future-corner corner-br">VER 06.26 <span>● ONLINE</span></div>
@@ -267,11 +275,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
  <div class="hero"><div class="eyebrow">WELCOME TO THE FAMILY</div><h1>IDR ICON DXRA</h1><p>HOUSE OF ICON DXRA FAMILY</p><div class="tagline">ONE FAMILY <span>·</span> ONE GANG <span>·</span> ONE IDR</div><div class="hero-actions"><a class="btn" href="#" onclick="showPage('follow');return false">เซิฟเวอร์ที่พวกเราเล่น</a></div></div>
  <div class="scroll-hint" aria-label="เลื่อนลงเพื่อดูเนื้อหาเพิ่มเติม"><span>เลื่อนลงด้านล่างเพื่อดูเนื้อหาเพิ่มเติม</span><b>⌄</b></div>
 
-  <section class="fingerprint-launch panel" aria-label="IDR Fingerprint Scanner">
-   <svg class="fingerprint-mark" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M50 8C25 8 10 27 10 51M50 8c25 0 40 19 40 43M19 65c0-21 10-35 31-35s31 14 31 35M29 71c0-15 6-24 21-24s21 9 21 24c0 17-4 30-12 41M39 78c0 14-1 23-5 31M50 58c-7 0-11 5-11 14M60 68c0 14-2 26-7 39"/></svg>
-   <div class="fingerprint-copy"><div class="kicker">IDR SECURITY SYSTEM</div><h3>FINGERPRINT SCANNER</h3><p>ยืนยันตัวตนเข้าสู่ระบบครอบครัว ICON DXRA</p></div>
-   <button class="btn" type="button" onclick="openFingerprintScanner()">เริ่มสแกนลายนิ้วมือ ↗</button>
-  </section>
+  
 
  <section class="section weekly-section"><div class="heading"><div class="kicker">FEATURED MEMBERS</div><h2>MEMBER OF THE WEEK</h2><p>สมาชิกคนสำคัญของครอบครัว ICON DXRA</p></div><div class="weekly-list"><article class="panel weekly-card"><img src="assets/khunphxen.webp" alt="Khunphxen_Icondxra"><div><div class="kicker">THE BOSS</div><h3>Khunphxen_Icondxra</h3><p>ONE FAMILY · ONE GANG · ONE IDR</p><a class="btn" href="#" onclick="showPage('members');return false">ดูสมาชิกทั้งหมด</a></div></article><article class="panel weekly-card"><div class="weekly-avatar">IDR</div><div><div class="kicker">LONG BOSS</div><h3>Wxyu_Icondxra</h3><p>ONE FAMILY · ONE GANG · ONE IDR</p><a class="btn" href="#" onclick="showPage('members');return false">ดูสมาชิกทั้งหมด</a></div></article><article class="panel weekly-card"><div class="weekly-avatar">IDR</div><div><div class="kicker">LONG BOSS</div><h3>Zee_Icondxra</h3><p>ONE FAMILY · ONE GANG · ONE IDR</p><a class="btn" href="#" onclick="showPage('members');return false">ดูสมาชิกทั้งหมด</a></div></article></div></section>
 <div class="section"><div class="heading"><div class="kicker">THE LEGACY</div><h2>HOUSE OF LEGEND</h2><p>ผูกมิตร ไม่สร้างศัตรู ให้เกียรติแก๊ง BOSSPHXEN</p></div><div class="socials"><a class="social" href="https://www.tiktok.com/@idricon.dxra?_r=1&amp;_t=ZS-9CSseroCqY8" target="_blank" rel="noopener"><span class="symbol">♪</span><span><strong>TikTok</strong><small>กำลังติดตาม 9 · ผู้ติดตาม 11 · ถูกใจ 270</small></span><span class="arrow">↗</span></a><a class="social" href="https://discord.gg/WTm3hpC96" target="_blank" rel="noopener"><span class="symbol">D</span><span><strong>Discord</strong><small>ติดตามข่าวสารจากแก๊ง</small></span><span class="arrow">↗</span></a><a class="social" href="https://www.facebook.com/profile.php?id=61596836124485" target="_blank" rel="noopener"><span class="symbol">f</span><span><strong>Facebook</strong><small>ติดต่อหัวแก๊ง</small></span><span class="arrow">↗</span></a></div></div>
@@ -323,7 +327,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 </div></section>
 <section class="page section" id="follow"><div class="heading"><div class="kicker">GTA COMMUNITY</div><h2>GTA COMMUNITY</h2><p>ช่องทางเข้าเล่นและติดตามข่าวสารของ Legend of RolePlay</p></div><div class="list"><div class="item announcement"><div class="num">01</div><div><h3>DOWNLOAD SERVER</h3><p>ข้อมูลและลิงก์เข้าเล่นเซิร์ฟเวอร์จะประกาศไว้ที่นี่</p><div class="muted">รอเพิ่มลิงก์ ของเซิร์ฟเวอร์</div></div></div><a class="item announcement" href="https://discord.gg/x594Tyhc7h" target="_blank" rel="noopener"><div class="num">02</div><div><h3>LEGEND OF ROLEPLAY · DISCORD ↗</h3><p>เข้าร่วม Discord ของเซิร์ฟเวอร์</p><div class="muted">กดเพื่อเข้าร่วม Discord</div></div></a><a class="item announcement" href="https://www.facebook.com/profile.php?id=61558318001230&amp;mibextid=LQQJ4d" target="_blank" rel="noopener"><div class="num">03</div><div><h3>LEGEND OF ROLEPLAY · FACEBOOK ↗</h3><p>ติดตามข่าวสารและประกาศจากเซิร์ฟเวอร์</p><div class="muted">กดเพื่อเข้าชม Facebook</div></div></a><a class="item announcement" href="https://www.facebook.com/groups/ldrpth/" target="_blank" rel="noopener"><div class="num">04</div><div><h3>LEGEND OF ROLEPLAY · GROUP ↗</h3><p>เข้าร่วมกลุ่ม Facebook ของเซิร์ฟเวอร์</p><div class="muted">กดเพื่อเข้าร่วมกลุ่ม</div></div></a></div></section>
 </main>
-<div class="fingerprint-modal" id="fingerprintModal" role="dialog" aria-modal="true" aria-labelledby="fingerprintTitle" aria-hidden="true"><div class="fingerprint-box"><button class="fingerprint-close" type="button" onclick="closeFingerprintScanner()" aria-label="ปิด">×</button><div class="fingerprint-kicker">IDR SECURITY SYSTEM</div><h2 id="fingerprintTitle">IDENTITY SCANNER</h2><p class="fingerprint-sub">วางนิ้วบนพื้นที่สแกนเพื่อเริ่มการจำลอง</p><div class="fingerprint-stage" id="fingerprintStage"><div class="fingerprint-laser"></div><svg class="fingerprint-svg" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M50 8C25 8 10 27 10 51M50 8c25 0 40 19 40 43M19 65c0-21 10-35 31-35s31 14 31 35M29 71c0-15 6-24 21-24s21 9 21 24c0 17-4 30-12 41M39 78c0 14-1 23-5 31M50 58c-7 0-11 5-11 14M60 68c0 14-2 26-7 39M50 78c0 9-1 16-3 23"/></svg></div><div class="fingerprint-progress"><span id="fingerprintBar"></span></div><div class="fingerprint-percent" id="fingerprintPercent">0%</div><p class="fingerprint-result" id="fingerprintResult" aria-live="polite">SYSTEM STANDBY · READY TO SCAN</p><button class="btn fingerprint-action" id="fingerprintAction" type="button" onclick="startFingerprintScan()">เริ่มสแกน SCAN</button><small class="fingerprint-note">DEMO SCANNER · ไม่มีการเก็บหรืออ่านข้อมูลลายนิ้วมือจริง</small></div></div>
+
 <aside class="music-player" aria-label="เครื่องเล่นเพลง ICON DXRA">
  <div class="music-disc" id="musicDisc">♪</div>
  <div class="music-meta"><strong>Bossphxen</strong><small id="musicStatus">กำลังโหลดเพลง YouTube...</small></div>
@@ -390,7 +394,14 @@ function closeMemberProfile(){const modal=document.getElementById('memberProfile
 document.querySelectorAll('#members .member').forEach(card=>{card.setAttribute('aria-label','กดเพื่อเปิดโปรไฟล์ '+(card.querySelector('.member-name')?.textContent||'สมาชิก'));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMemberProfile();}});
 
-(function animateReadyPercent(){const label=document.getElementById('futurePercent');if(!label)return;const duration=2000,start=performance.now();function tick(now){const value=Math.min(100,Math.floor((now-start)/duration*100));label.textContent=value+'%';if(value<100)requestAnimationFrame(tick);else label.textContent='100%';}requestAnimationFrame(tick);setTimeout(enterIconDxra,duration);})();
+let introFingerprintTimer=null;
+function startIntroFingerprintScan(){
+ if(introFingerprintTimer)return;
+ const stage=document.getElementById('introFingerprintStage'),bar=document.getElementById('introFingerprintBar'),percent=document.getElementById('introFingerprintPercent'),status=document.getElementById('introFingerprintStatus'),button=document.getElementById('introFingerprintButton');
+ if(!stage||!bar||!percent||!status||!button)return;
+ let value=0;stage.classList.add('scanning');status.textContent='SCANNING IDENTITY...';button.disabled=true;button.innerHTML='SCANNING...';
+ introFingerprintTimer=setInterval(()=>{value=Math.min(100,value+2);bar.style.width=value+'%';percent.textContent=value+'%';if(value>=100){clearInterval(introFingerprintTimer);introFingerprintTimer=null;stage.classList.remove('scanning');status.textContent='✓ IDENTITY VERIFIED · ACCESS GRANTED';status.style.color='#55e5a9';button.innerHTML='ACCESS GRANTED ✓';setTimeout(enterIconDxra,900);}},55);
+}
 
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
@@ -411,11 +422,6 @@ toggle.addEventListener('click',()=>{if(!ytReady)return;if(isPlaying)ytPlayer.pa
 mute.addEventListener('click',()=>{if(!ytReady)return;isMuted=!isMuted;if(isMuted)ytPlayer.mute();else ytPlayer.unMute();mute.textContent=isMuted?'×':'♫';});
 volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volume.value));if(Number(volume.value)>0&&isMuted){isMuted=false;ytPlayer.unMute();mute.textContent='♫';}}});
 
-let fingerprintTimer=null;
-function openFingerprintScanner(){const modal=document.getElementById('fingerprintModal');if(!modal)return;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
-function closeFingerprintScanner(){const modal=document.getElementById('fingerprintModal');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(fingerprintTimer){clearInterval(fingerprintTimer);fingerprintTimer=null;}const stage=document.getElementById('fingerprintStage');if(stage)stage.classList.remove('scanning');}
-function startFingerprintScan(){if(fingerprintTimer)clearInterval(fingerprintTimer);const stage=document.getElementById('fingerprintStage'),bar=document.getElementById('fingerprintBar'),percent=document.getElementById('fingerprintPercent'),result=document.getElementById('fingerprintResult'),button=document.getElementById('fingerprintAction');let value=0;stage.classList.add('scanning');result.classList.remove('verified');result.textContent='SCANNING FINGERPRINT...';button.disabled=true;button.textContent='กำลังสแกน...';bar.style.width='0%';percent.textContent='0%';fingerprintTimer=setInterval(()=>{value=Math.min(100,value+2);bar.style.width=value+'%';percent.textContent=value+'%';if(value>=100){clearInterval(fingerprintTimer);fingerprintTimer=null;stage.classList.remove('scanning');result.classList.add('verified');result.textContent='✓ IDENTITY VERIFIED — WELCOME TO ICON DXRA';button.disabled=false;button.textContent='สแกนอีกครั้ง ↻';}},55);}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFingerprintScanner();});
-document.getElementById('fingerprintModal')?.addEventListener('click',e=>{if(e.target.id==='fingerprintModal')closeFingerprintScanner();});
+
 </script>
 </body></html>
