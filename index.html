@@ -400,7 +400,7 @@ function startIntroFingerprintScan(){
  const stage=document.getElementById('introFingerprintStage'),bar=document.getElementById('introFingerprintBar'),percent=document.getElementById('introFingerprintPercent'),status=document.getElementById('introFingerprintStatus'),button=document.getElementById('introFingerprintButton');
  if(!stage||!bar||!percent||!status||!button)return;
  let value=0;stage.classList.add('scanning');status.textContent='SCANNING IDENTITY...';button.disabled=true;button.innerHTML='SCANNING...';
- introFingerprintTimer=setInterval(()=>{value=Math.min(100,value+2);bar.style.width=value+'%';percent.textContent=value+'%';if(value>=100){clearInterval(introFingerprintTimer);introFingerprintTimer=null;stage.classList.remove('scanning');status.textContent='✓ IDENTITY VERIFIED · ACCESS GRANTED';status.style.color='#55e5a9';button.innerHTML='ACCESS GRANTED ✓';setTimeout(enterIconDxra,900);}},55);
+ introFingerprintTimer=setInterval(()=>{value=Math.min(100,value+5);bar.style.width=value+'%';percent.textContent=value+'%';if(value>=100){clearInterval(introFingerprintTimer);introFingerprintTimer=null;stage.classList.remove('scanning');status.textContent='✓ IDENTITY VERIFIED · ACCESS GRANTED';status.style.color='#55e5a9';button.innerHTML='ACCESS GRANTED ✓';setTimeout(enterIconDxra,900);}},30);
 }
 
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
