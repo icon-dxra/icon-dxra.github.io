@@ -307,7 +307,8 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 (function(){const clock=document.getElementById('thaiClock');function tick(){if(clock){clock.innerHTML=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' <small>THAILAND</small>';}}tick();setInterval(tick,1000);const glow=document.getElementById('cursorGlow');if(glow&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});}})();
 function openGalleryImage(button){const img=button.querySelector('img');const box=document.getElementById('galleryLightbox');if(!img||!box)return;box.querySelector('img').src=img.src;box.querySelector('img').alt=img.alt;box.classList.add('open');}
 function closeGalleryImage(){const box=document.getElementById('galleryLightbox');if(box)box.classList.remove('open');}
-\n/* DXRA member profile interactions */
+
+/* DXRA member profile interactions */
 function openMemberProfile(card,index){
  const name=card.querySelector('.member-name')?.textContent.trim()||'ICON DXRA MEMBER';
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
