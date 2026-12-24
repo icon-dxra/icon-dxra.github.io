@@ -197,6 +197,15 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 /* DXRA history, member achievements and manual status */
 .dxra-extra{padding-top:8px}.history-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.history-card{position:relative;overflow:hidden;padding:25px}.history-card:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #ed202b35;border-radius:50%;right:-35px;bottom:-55px;box-shadow:0 0 0 15px #ed202b08,0 0 0 30px #ed202b05}.history-year{font:700 11px Orbitron;letter-spacing:2px;color:#ff5962}.history-card h3{font:800 19px Orbitron;margin:12px 0 5px}.history-card p{max-width:520px}.achievement-heading,.status-heading{margin-top:55px}.achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.achievement-card{text-align:center;padding:22px 14px}.achievement-mark{width:52px;height:52px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid #ed3944;border-radius:14px;background:#ed202b16;color:#ff626a;font-size:26px;box-shadow:0 0 20px #ed202b1a}.achievement-tag{display:inline-block;color:#ff6971;font:700 9px Orbitron;letter-spacing:1px}.achievement-card h3{font:700 13px Orbitron;margin:9px 0}.achievement-card p{font-size:13px}.dxra-status{max-width:760px;margin:auto;display:flex;align-items:center;gap:18px;padding:23px 26px}.status-orb{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:#38d99b;box-shadow:0 0 10px #38d99b,0 0 25px #38d99b80;animation:statusPulse 2s infinite}.dxra-status>div:nth-child(2){flex:1}.status-label{font:10px Orbitron;letter-spacing:2px;color:#aeb3be}.dxra-status h3{font:800 25px Orbitron;color:#38d99b;margin:3px 0}.dxra-status p{margin:0;font-size:12px}.status-pill{border:1px solid #38d99b66;border-radius:30px;padding:7px 12px;color:#38d99b;font:700 10px Orbitron;letter-spacing:1px;white-space:nowrap}@keyframes statusPulse{50%{box-shadow:0 0 4px #38d99b,0 0 12px #38d99b55;opacity:.7}}@media(max-width:760px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.history-track{grid-template-columns:1fr}.dxra-status{padding:18px 14px;gap:11px}.status-pill{font-size:9px;padding:6px 8px}.dxra-status h3{font-size:21px}.achievement-card{padding:18px 10px}}
 
+
+/* ICON DXRA welcome notification */
+.dxra-welcome-toast{position:fixed;z-index:80;top:88px;right:22px;width:min(360px,calc(100vw - 28px));display:flex;gap:13px;align-items:flex-start;padding:16px 16px 15px;background:linear-gradient(135deg,rgba(22,23,29,.97),rgba(8,9,13,.97));border:1px solid rgba(237,32,43,.55);border-left:3px solid #ed202b;border-radius:12px;box-shadow:0 16px 50px #0009,0 0 24px #ed202b22;backdrop-filter:blur(14px);opacity:0;transform:translateX(24px) scale(.98);pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.dxra-welcome-toast.show{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+.dxra-toast-icon{flex:0 0 38px;height:38px;display:grid;place-items:center;border:1px solid #ed303a88;border-radius:10px;color:#ff5660;font:900 17px Orbitron;background:#ed202b18}
+.dxra-toast-copy{min-width:0;flex:1}.dxra-toast-kicker{font:10px Orbitron;letter-spacing:2px;color:#ff5962;margin:1px 0 5px}.dxra-toast-copy strong{display:block;font-size:15px;color:#fff;line-height:1.5}.dxra-toast-copy p{margin:4px 0 0;color:#b8bdc7;font-size:12px;line-height:1.65}
+.dxra-toast-close{border:0;background:transparent;color:#9298a4;font-size:20px;line-height:1;cursor:pointer;padding:0 0 4px 4px}.dxra-toast-close:hover{color:#fff}
+@media(max-width:560px){.dxra-welcome-toast{top:78px;right:14px;width:calc(100vw - 28px);padding:13px}.dxra-toast-copy strong{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -316,6 +325,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
  </div>
 </div>
 
+<div id="dxraWelcomeToast" class="dxra-welcome-toast" role="status" aria-live="polite"><div class="dxra-toast-icon">IDR</div><div class="dxra-toast-copy"><div class="dxra-toast-kicker">WELCOME TO ICON DXRA</div><strong>ยินดีต้อนรับสู่ครอบครัว ICON DXRA</strong><p>ONE FAMILY · ONE GANG · ONE IDR<br>ขอบคุณที่เข้ามาเป็นส่วนหนึ่งของเรา</p></div><button class="dxra-toast-close" type="button" aria-label="ปิดการแจ้งเตือน" onclick="closeDxraWelcomeToast()">×</button></div>
 <div id="cursorGlow"></div><footer><div class="wrap">© <span id="year"></span> ICON DXRA · ONE FAMILY · ONE GANG · ONE IDR</div></footer>
 <script>
 
@@ -356,6 +366,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMemberProfile(
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+
+function closeDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(toast){toast.classList.remove('show');setTimeout(()=>toast.remove(),500);}}
+(function showDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(!toast)return;setTimeout(()=>{toast.classList.add('show');setTimeout(closeDxraWelcomeToast,6500);},2250);})();
+
 document.getElementById('year').textContent=new Date().getFullYear();
 const toggle=document.getElementById('musicToggle'),mute=document.getElementById('musicMute'),volume=document.getElementById('musicVolume'),status=document.getElementById('musicStatus'),disc=document.getElementById('musicDisc');
 let ytPlayer=null,ytReady=false,isMuted=false,isPlaying=false;
