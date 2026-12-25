@@ -424,5 +424,47 @@ mute.addEventListener('click',()=>{if(!ytReady)return;isMuted=!isMuted;if(isMute
 volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volume.value));if(Number(volume.value)>0&&isMuted){isMuted=false;ytPlayer.unMute();mute.textContent='♫';}}});
 
 
+
+/* DXRA SCI-FI BUTTON AUDIO */
+(function(){
+ let audioCtx=null;
+ function playDxraClick(){
+  try{
+   const AudioContext=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContext)return;
+   if(!audioCtx)audioCtx=new AudioContext();
+   if(audioCtx.state==='suspended')audioCtx.resume();
+   const now=audioCtx.currentTime;
+   const master=audioCtx.createGain();
+   master.gain.setValueAtTime(0.0001,now);
+   master.gain.exponentialRampToValueAtTime(0.075,now+0.008);
+   master.gain.exponentialRampToValueAtTime(0.0001,now+0.14);
+   master.connect(audioCtx.destination);
+   const osc=audioCtx.createOscillator();
+   const tone=audioCtx.createGain();
+   osc.type='sawtooth';
+   osc.frequency.setValueAtTime(920,now);
+   osc.frequency.exponentialRampToValueAtTime(360,now+0.105);
+   tone.gain.setValueAtTime(0.7,now);
+   tone.gain.exponentialRampToValueAtTime(0.0001,now+0.13);
+   osc.connect(tone);tone.connect(master);
+   osc.start(now);osc.stop(now+0.145);
+   const ping=audioCtx.createOscillator();
+   const pingGain=audioCtx.createGain();
+   ping.type='sine';
+   ping.frequency.setValueAtTime(1480,now);
+   ping.frequency.exponentialRampToValueAtTime(760,now+0.055);
+   pingGain.gain.setValueAtTime(0.22,now);
+   pingGain.gain.exponentialRampToValueAtTime(0.0001,now+0.065);
+   ping.connect(pingGain);pingGain.connect(master);
+   ping.start(now);ping.stop(now+0.07);
+  }catch(e){}
+ }
+ document.addEventListener('click',function(event){
+  const button=event.target.closest('button');
+  if(button&&!button.disabled)playDxraClick();
+ },true);
+})();
+
 </script>
 </body></html>
