@@ -198,6 +198,17 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 .dxra-extra{padding-top:8px}.history-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.history-card{position:relative;overflow:hidden;padding:25px}.history-card:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #ed202b35;border-radius:50%;right:-35px;bottom:-55px;box-shadow:0 0 0 15px #ed202b08,0 0 0 30px #ed202b05}.history-year{font:700 11px Orbitron;letter-spacing:2px;color:#ff5962}.history-card h3{font:800 19px Orbitron;margin:12px 0 5px}.history-card p{max-width:520px}.achievement-heading,.status-heading{margin-top:55px}.achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.achievement-card{text-align:center;padding:22px 14px}.achievement-mark{width:52px;height:52px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid #ed3944;border-radius:14px;background:#ed202b16;color:#ff626a;font-size:26px;box-shadow:0 0 20px #ed202b1a}.achievement-tag{display:inline-block;color:#ff6971;font:700 9px Orbitron;letter-spacing:1px}.achievement-card h3{font:700 13px Orbitron;margin:9px 0}.achievement-card p{font-size:13px}.dxra-status{max-width:760px;margin:auto;display:flex;align-items:center;gap:18px;padding:23px 26px}.status-orb{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:#38d99b;box-shadow:0 0 10px #38d99b,0 0 25px #38d99b80;animation:statusPulse 2s infinite}.dxra-status>div:nth-child(2){flex:1}.status-label{font:10px Orbitron;letter-spacing:2px;color:#aeb3be}.dxra-status h3{font:800 25px Orbitron;color:#38d99b;margin:3px 0}.dxra-status p{margin:0;font-size:12px}.status-pill{border:1px solid #38d99b66;border-radius:30px;padding:7px 12px;color:#38d99b;font:700 10px Orbitron;letter-spacing:1px;white-space:nowrap}@keyframes statusPulse{50%{box-shadow:0 0 4px #38d99b,0 0 12px #38d99b55;opacity:.7}}@media(max-width:760px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.history-track{grid-template-columns:1fr}.dxra-status{padding:18px 14px;gap:11px}.status-pill{font-size:9px;padding:6px 8px}.dxra-status h3{font-size:21px}.achievement-card{padding:18px 10px}}
 
 
+
+/* ICON DXRA live anniversary counter */
+.anniversary-counter{position:relative;overflow:hidden;max-width:900px;margin:34px auto 8px;padding:clamp(22px,4vw,38px);text-align:center;border:1px solid #ed202b66;background:radial-gradient(ellipse at 50% 0%,#ed202b22,transparent 58%),linear-gradient(145deg,#17151b,#0d0e13);box-shadow:0 18px 55px #0008,inset 0 0 35px #ed202b09}
+.anniversary-counter:before,.anniversary-counter:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ed202b28;border-radius:50%;pointer-events:none}.anniversary-counter:before{top:-115px;left:-95px;box-shadow:0 0 0 18px #ed202b08,0 0 0 36px #ed202b05}.anniversary-counter:after{right:-110px;bottom:-130px;box-shadow:0 0 0 18px #ed202b08,0 0 0 36px #ed202b05}
+.anniversary-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#ff727a;font:700 9px Orbitron;letter-spacing:1.5px}.anniversary-live{color:#58dfa9}.anniversary-live i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#58dfa9;box-shadow:0 0 9px #58dfa9;animation:annivPulse 1.5s infinite}
+.anniversary-counter h3{position:relative;margin:22px 0 5px;font:800 clamp(18px,3vw,25px) Orbitron;letter-spacing:1.5px}.anniversary-sub{margin:0;color:#aeb3be;font-size:13px}
+.anniversary-years{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px 0}.anniversary-years strong{font:900 clamp(56px,10vw,86px)/.95 Orbitron;color:#ff5962;text-shadow:0 0 28px #ed202b55}.anniversary-years span{text-align:left;color:#e5e6eb;font:700 11px/1.6 Orbitron;letter-spacing:2px}
+.anniversary-time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px;margin:0 auto}.anniversary-time>div{padding:14px 5px;border:1px solid #ffffff17;border-radius:12px;background:#08090c99}.anniversary-time strong{display:block;font:700 clamp(20px,4vw,30px) Orbitron;color:#f5f5f6;font-variant-numeric:tabular-nums}.anniversary-time span{display:block;margin-top:6px;color:#ff727a;font:700 9px Orbitron;letter-spacing:1.5px}.anniversary-footer{margin-top:23px;color:#aeb3be;font:700 9px Orbitron;letter-spacing:2px}.anniversary-footer b{color:#ed3944}
+@keyframes annivPulse{50%{opacity:.45;box-shadow:0 0 2px #58dfa9}}
+@media(max-width:480px){.anniversary-counter{padding:20px 13px}.anniversary-top{justify-content:center;font-size:8px}.anniversary-time{gap:6px}.anniversary-time>div{padding:12px 2px}.anniversary-time span{font-size:8px;letter-spacing:1px}.anniversary-years{margin:20px 0}}
+
 /* ICON DXRA welcome notification */
 .dxra-welcome-toast{position:fixed;z-index:80;top:88px;right:22px;width:min(360px,calc(100vw - 28px));display:flex;gap:13px;align-items:flex-start;padding:16px 16px 15px;background:linear-gradient(135deg,rgba(22,23,29,.97),rgba(8,9,13,.97));border:1px solid rgba(237,32,43,.55);border-left:3px solid #ed202b;border-radius:12px;box-shadow:0 16px 50px #0009,0 0 24px #ed202b22;backdrop-filter:blur(14px);opacity:0;transform:translateX(24px) scale(.98);pointer-events:none;transition:opacity .45s ease,transform .45s ease}
 .dxra-welcome-toast.show{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
@@ -285,6 +296,19 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
   <article class="panel history-card"><span class="history-year">YEAR 01</span><h3>THE BEGINNING</h3><p>จุดเริ่มต้นของครอบครัว ICON DXRA จากความตั้งใจและมิตรภาพ</p></article>
   <article class="panel history-card"><span class="history-year">YEAR 06 · 25/12/69</span><h3>STILL TOGETHER</h3><p>เดินทางมาถึงปีที่ 6 ขอบคุณสมาชิกทุกคนที่ยังอยู่เคียงข้างกัน</p></article>
  </div>
+  <article class="panel anniversary-counter" aria-label="ตัวนับระยะเวลาครอบครัว ICON DXRA">
+   <div class="anniversary-top"><span class="anniversary-kicker">ESTABLISHED · 25 DECEMBER 2020</span><span class="anniversary-live"><i></i> COUNTING EVERY SECOND</span></div>
+   <h3>OUR JOURNEY TOGETHER</h3>
+   <p class="anniversary-sub">ทุกวินาทีคืออีกหนึ่งช่วงเวลาของครอบครัว ICON DXRA</p>
+   <div class="anniversary-years"><strong id="anniversaryYears">6</strong><span>YEARS<br>TOGETHER</span></div>
+   <div class="anniversary-time" aria-live="off">
+    <div><strong id="anniversaryDays">—</strong><span>DAYS</span></div>
+    <div><strong id="anniversaryHours">—</strong><span>HOURS</span></div>
+    <div><strong id="anniversaryMinutes">—</strong><span>MINUTES</span></div>
+    <div><strong id="anniversarySeconds">—</strong><span>SECONDS</span></div>
+   </div>
+   <div class="anniversary-footer">ONE FAMILY <b>·</b> ONE GANG <b>·</b> ONE IDR</div>
+  </article>
   <div class="heading status-heading"><div class="kicker">CURRENT CONDITION</div><h2>DXRA STATUS</h2><p>สถานะครอบครัว ICON DXRA</p></div>
  <article class="panel dxra-status"><div class="status-orb"></div><div><span class="status-label">FAMILY STATUS</span><h3>ACTIVE</h3><p>ONE FAMILY · ONE GANG · ONE IDR</p></div><span class="status-pill">● READY</span></article>
  <p class="edit-note">ICON DXRA 5 YEAR</p>
@@ -365,6 +389,30 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 
 
 (function(){const clock=document.getElementById('thaiClock');function tick(){if(clock){clock.innerHTML=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' <small>THAILAND</small>';}}tick();setInterval(tick,1000);const glow=document.getElementById('cursorGlow');if(glow&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});}})();
+
+
+/* Live ICON DXRA anniversary timer — founding date: 25 Dec 2020 (Thailand) */
+(function(){
+ const start=new Date('2020-12-25T00:00:00+07:00');
+ const fields={years:document.getElementById('anniversaryYears'),days:document.getElementById('anniversaryDays'),hours:document.getElementById('anniversaryHours'),minutes:document.getElementById('anniversaryMinutes'),seconds:document.getElementById('anniversarySeconds')};
+ if(!fields.years)return;
+ const pad=n=>String(n).padStart(2,'0');
+ function updateAnniversary(){
+  const now=new Date();let years=now.getFullYear()-start.getFullYear();
+  const anniversary=new Date(start.getTime());anniversary.setFullYear(start.getFullYear()+years);
+  if(now<anniversary){years--;anniversary.setFullYear(start.getFullYear()+years);}
+  let remaining=Math.max(0,Math.floor((now-anniversary)/1000));
+  const days=Math.floor(remaining/86400);remaining%=86400;
+  const hours=Math.floor(remaining/3600);remaining%=3600;
+  const minutes=Math.floor(remaining/60);const seconds=remaining%60;
+  fields.years.textContent=years;
+  fields.days.textContent=days;
+  fields.hours.textContent=pad(hours);
+  fields.minutes.textContent=pad(minutes);
+  fields.seconds.textContent=pad(seconds);
+ }
+ updateAnniversary();setInterval(updateAnniversary,1000);
+})();
 
 /* DXRA member profile interactions */
 function openMemberProfile(card,index){
