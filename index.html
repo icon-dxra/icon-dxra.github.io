@@ -317,7 +317,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 </div></section>
 <section class="page section" id="news"><div class="heading"><div class="kicker">LATEST UPDATE</div><h2>ANNOUNCEMENTS</h2><p>ประกาศข่าวสารจากครอบครัว ICON DXRA</p></div><div class="list">
  <article class="item announcement"><div class="num">!</div><div><h3>ยินดีต้อนรับสู่เว็บไซต์ ICON DXRA</h3><p>ติดตามประกาศและข่าวสารของแก๊งได้ที่หน้านี้</p><div class="muted">ประกาศจากทีมงาน</div></div></article>
- <article class="item announcement"><div class="num">06</div><div><h3>ก้าวเข้าสู่ปีที่ 6 ของ ICON DXRA</h3><p>แก๊งเราเดินทางมาถึงปีที่ 6 แล้ว ขอบคุณทุกคนที่ยังอยู่เคียงข้างกัน ขอให้ปีใหม่นี้มีความสุขมากๆ รักทุกคนคับ</p><div class="muted">25/12/69</div></div></article>
+ <article class="item announcement"><div class="num">🎄</div><div><h3>🎄❤️ MERRY CHRISTMAS 2026 — ICON DXRA ❤️🎄</h3><p>สุขสันต์วันคริสต์มาสนะทุกคน ❤️<br>จากวันแรกจนถึงวันนี้ ICON DXRA เดินทางมาด้วยกันครบ 5 ปี และกำลังก้าวเข้าสู่ปีที่ 6 แล้ว ตลอดเส้นทางที่ผ่านมาเราเจออะไรกันมาเยอะมาก ทั้งวันที่มีความสุข วันที่หัวเราะด้วยกัน วันที่เหนื่อย วันที่มีปัญหา หรือแม้แต่วันที่เกือบจะเดินต่อไม่ไหว<br>มีคนเข้ามา มีคนเดินออกไป มีทั้งความทรงจำและเรื่องราวมากมายที่เกิดขึ้น แต่สิ่งหนึ่งที่ยังคงอยู่คือชื่อของ ICON DXRA<br>ขอบคุณทุกคนที่ยังอยู่ตรงนี้ ขอบคุณที่เป็นส่วนหนึ่งของครอบครัว ขอบคุณทุกเสียงหัวเราะ ทุกความช่วยเหลือ และทุกช่วงเวลาที่เราอยู่ด้วยกัน<br>ปีที่ 6 นี้ ไม่รู้ว่าจะมีอะไรเกิดขึ้นอีกบ้าง แต่ขอให้เรายังคงให้เกียรติ เข้าใจกัน ช่วยเหลือกัน และเดินไปด้วยกันเหมือนที่ผ่านมา<br>สุดท้ายนี้ ขอให้ทุกคนมีความสุขในวันคริสต์มาส สุขภาพแข็งแรง พบเจอแต่สิ่งดี ๆ และขอให้ปีใหม่นี้เป็นปีที่ดีของทุกคน<br><strong>5 YEARS — 6 YEARS</strong><br>ไม่ว่าจะผ่านไปกี่ปี ขอให้เรายังภูมิใจที่ได้เป็นส่วนหนึ่งของ ICON DXRA<br>รักทุกคนครับ ❤️</p><div class="muted">25/12/69</div></div></article>
 </div></section>
 <section class="page section" id="activities">
  <div class="heading"><div class="kicker">DXRA FAMILY ACTIVITIES</div><h2>GANG ACTIVITIES</h2><p>กิจกรรมสนุก ๆ ของครอบครัว ICON DXRA</p></div>
@@ -421,7 +421,7 @@ function startIntroFingerprintScan(){
 
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
-const pageUpdateVersions={members:'20261225-1',rank:'20261225-1',news:'20261225-1',activities:'20261225-1',rules:'20261225-1',follow:'20261225-1'};
+const pageUpdateVersions={members:'20261225-1',rank:'20261225-1',news:'20261225-2',activities:'20261225-1',rules:'20261225-1',follow:'20261225-1'};
 function initUpdateDots(){document.querySelectorAll('.tab[data-page]').forEach(tab=>{const page=tab.dataset.page,version=pageUpdateVersions[page];if(!version)return;let seen='';try{seen=localStorage.getItem('idr-page-seen-'+page)||'';}catch(e){}tab.classList.toggle('has-update',seen!==version);});}
 function markPageViewed(id){const version=pageUpdateVersions[id];if(!version)return;try{localStorage.setItem('idr-page-seen-'+id,version);}catch(e){}const tab=document.querySelector('.tab[data-page="'+id+'"]');if(tab)tab.classList.remove('has-update');}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));markPageViewed(id);window.scrollTo({top:0,behavior:'smooth'});}
