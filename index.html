@@ -293,6 +293,73 @@ body:after{
 footer{border-top-color:#c9a65c35}
 @media(prefers-reduced-motion:reduce){body:after{animation:none}}
 
+
+/* CHRISTMAS READY / FINGERPRINT INTRO */
+#idrIntro{
+ background:
+  radial-gradient(ellipse at 50% 48%,#3b1820 0%,#151017 38%,#050609 82%),
+  linear-gradient(145deg,#07130f,#09090d);
+}
+#idrIntro:before{
+ background-image:
+  radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 34% 72%,#f4e6c8 98%,transparent),
+  radial-gradient(2px 2px at 61% 30%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 83% 82%,#dce9f1 98%,transparent),
+  linear-gradient(90deg,transparent 49.9%,#d8b66b12 50%,transparent 50.1%),
+  linear-gradient(0deg,transparent 49.9%,#d8b66b0d 50%,transparent 50.1%);
+ background-size:210px 260px,290px 340px,250px 300px,330px 380px,70px 70px,70px 70px;
+ opacity:.58;
+ animation:idrReadySnow 18s linear infinite;
+}
+#idrIntro:after{
+ background:
+  radial-gradient(ellipse at 50% 100%,#a51b293d,transparent 54%),
+  radial-gradient(ellipse at 8% 12%,#1d65402b,transparent 32%),
+  radial-gradient(ellipse at 92% 18%,#d8b66b20,transparent 30%),
+  linear-gradient(115deg,transparent 40%,#fff2 49%,transparent 57%);
+}
+@keyframes idrReadySnow{
+ 0%{background-position:0 -260px,0 -340px,0 -300px,0 -380px,0 0,0 0}
+ 100%{background-position:35px 520px,-25px 680px,28px 600px,-30px 760px,0 70px,0 70px}
+}
+#idrIntro .future-grid{opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff04 4px)}
+#idrIntro .future-scan{background:linear-gradient(180deg,transparent,#d8b66b12,#dce5ed66,transparent)}
+#idrIntro .future-orbit{border-color:#d8b66b45;box-shadow:0 0 35px #d8b66b18,inset 0 0 35px #fff08}
+#idrIntro .orbit-a:before,#idrIntro .orbit-b:before{border-color:#b51f2d70}
+#idrIntro .future-label{color:#f0dfbd;text-shadow:0 0 15px #d8b66b55}
+#idrIntro .future-label i{background:#d8b66b;box-shadow:0 0 10px #d8b66b}
+#idrIntro .future-title{background:linear-gradient(110deg,#fff8e9 4%,#d8dce3 38%,#e3bf70 68%,#c52b38 94%);color:transparent;background-clip:text;text-shadow:0 0 30px #d8b66b20}
+#idrIntro .future-title b{color:#c92b38}
+#idrIntro .future-sub{color:#d5c9b6}
+#idrIntro .future-divider span{background:linear-gradient(90deg,transparent,#d8b66b)}
+#idrIntro .future-divider span:last-child{background:linear-gradient(90deg,#d8b66b,transparent)}
+#idrIntro .future-divider b{color:#e2bd70}
+#idrIntro .future-data{color:#b9b1a6}
+#idrIntro .future-data b{color:#f0e5d2}
+#idrIntro .fingerprint-kicker{color:#e2bd70}
+#idrIntro .fingerprint-stage{border-color:#d8b66b88;box-shadow:0 0 0 9px #d8b66b0d,0 0 0 18px #b51f2d0c,inset 0 0 38px #b51f2d30}
+#idrIntro .fingerprint-stage:before{border-color:#e2bd7080}
+#idrIntro .fingerprint-stage:after{border-color:#b51f2d66}
+#idrIntro .fingerprint-svg{color:#f0d99f;filter:drop-shadow(0 0 10px #d8b66b99)}
+#idrIntro .fingerprint-laser{background:linear-gradient(90deg,transparent,#d8b66b,#fff, #b51f2d,transparent);box-shadow:0 0 14px #d8b66b}
+#idrIntro .fingerprint-progress{background:#ffffff20}
+#idrIntro .fingerprint-progress span{background:linear-gradient(90deg,#1b6544,#d8b66b,#b51f2d);box-shadow:0 0 14px #d8b66b}
+#idrIntro .fingerprint-percent{color:#e2bd70}
+#idrIntro .intro-fingerprint-status{color:#e7c978}
+#idrIntro .intro-fingerprint-note{color:#aaa18f}
+#idrIntro .future-enter{
+ border-color:#e5c77f;
+ background:linear-gradient(110deg,#f5ead4 0%,#d8b66b 48%,#b51f2d 100%);
+ color:#100d0d;
+ box-shadow:0 0 26px #b51f2d45,0 0 16px #d8b66b25;
+}
+#idrIntro .future-enter:hover{box-shadow:0 0 32px #d8b66b66,0 0 28px #b51f2d55}
+#idrIntro .future-corner{color:#e7d6b7}
+#idrIntro .future-corner span{color:#c9a65c}
+#idrIntro .corner-bl span,#idrIntro .corner-br span{color:#d7b66e}
+@media(prefers-reduced-motion:reduce){#idrIntro:before{animation:none}}
+
 </style>
 </head>
 <body>
