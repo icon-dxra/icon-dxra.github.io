@@ -180,6 +180,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 .profile-section{margin-top:18px;padding:17px;border:1px solid #ffffff1c;border-radius:10px;background:#ffffff08}
 .profile-section h3{margin:0 0 8px;font:700 12px Orbitron;letter-spacing:1px;color:#f04a55}
 .profile-section p{margin:0;color:#c1c6d0;line-height:1.8;font-size:13px}
+.achievement-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.achievement-gallery:empty{display:none}.achievement-gallery button{display:block;padding:0;border:1px solid #ed394466;border-radius:9px;overflow:hidden;background:#090a0e;cursor:zoom-in;aspect-ratio:1/1}.achievement-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}.achievement-gallery button:active img{transform:scale(1.04)}#achievementLightbox{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:18px;background:#000e;backdrop-filter:blur(8px)}#achievementLightbox.open{display:flex}#achievementLightbox img{max-width:min(100%,1000px);max-height:90vh;object-fit:contain;border:1px solid #ffffff33;border-radius:10px;box-shadow:0 20px 70px #000}#achievementLightbox button{position:absolute;top:18px;right:20px;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#15171d;color:white;font-size:26px;cursor:pointer}
 @media(max-width:520px){.profile-card{padding:20px 16px}.profile-head{gap:13px}.profile-photo{width:86px;height:86px;flex-basis:86px}.profile-grid{gap:8px}.profile-field{padding:12px}.profile-field strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.member{transition:none}}
 
@@ -339,6 +340,8 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
  <div id="youtubeMusicPlayer" title="YouTube music player"></div>
 </aside>
 
+<div id="achievementLightbox" role="dialog" aria-modal="true" aria-label="ดูภาพผลงาน" onclick="if(event.target===this)closeAchievementImage()"><button type="button" aria-label="ปิดภาพ" onclick="closeAchievementImage()">×</button><img src="" alt="ภาพผลงานสมาชิก"></div>
+
 <div id="memberProfile" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="profileName" onclick="if(event.target===this)closeMemberProfile()">
  <div class="profile-card">
   <button class="profile-close" type="button" aria-label="ปิดโปรไฟล์" onclick="closeMemberProfile()">×</button>
@@ -354,7 +357,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
    <div class="profile-field"><small>STATUS</small><strong>FAMILY MEMBER</strong></div>
   </div>
   <div class="profile-section"><h3>ABOUT MEMBER</h3><p>สมาชิกครอบครัว ICON DXRA</p><a id="profileFacebookLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;color:#ff6971;font-weight:700;text-decoration:underline">เปิด Facebook ส่วนตัว ↗</a></div>
-  <div class="profile-section"><h3>ACHIEVEMENTS & RECORDS</h3><p>ยังไม่มีการเพิ่มผลงานหรือประวัติกิจกรรมของสมาชิก</p></div>
+  <div class="profile-section"><h3>ACHIEVEMENTS & RECORDS</h3><p id="achievementEmpty">ยังไม่มีการเพิ่มผลงานหรือประวัติกิจกรรมของสมาชิก</p><div id="achievementGallery" class="achievement-gallery" aria-label="แกลเลอรีผลงานสมาชิก"></div></div>
  </div>
 </div>
 
@@ -368,6 +371,10 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 
 
 /* DXRA member profile interactions */
+const memberAchievements={0:['assets/achievements/khunphxen-record-01.webp','assets/achievements/khunphxen-record-02.webp','assets/achievements/khunphxen-record-03.webp','assets/achievements/khunphxen-record-04.webp']};
+function openAchievementImage(src){const box=document.getElementById('achievementLightbox');if(!box)return;box.querySelector('img').src=src;box.classList.add('open');}
+function closeAchievementImage(){const box=document.getElementById('achievementLightbox');if(box){box.classList.remove('open');box.querySelector('img').src='';}}
+function renderMemberAchievements(index){const gallery=document.getElementById('achievementGallery');const empty=document.getElementById('achievementEmpty');if(!gallery||!empty)return;gallery.replaceChildren();const images=memberAchievements[index]||[];empty.style.display=images.length?'none':'block';images.forEach((src,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','ดูภาพผลงาน '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ผลงานของ Khunphxen '+(i+1);img.loading='lazy';btn.appendChild(img);btn.addEventListener('click',()=>openAchievementImage(src));gallery.appendChild(btn);});}
 function openMemberProfile(card,index){
  const name=card.querySelector('.member-name')?.textContent.trim()||'ICON DXRA MEMBER';
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
@@ -385,6 +392,7 @@ function openMemberProfile(card,index){
  document.getElementById('profilePosition').textContent=rank;
  document.getElementById('profileId').textContent='MEMBER ID: '+id;
  document.getElementById('profileIdField').textContent=id;
+ renderMemberAchievements(index);
  const modal=document.getElementById('memberProfile');
  modal.classList.add('open');
  modal.setAttribute('aria-hidden','false');
@@ -393,7 +401,7 @@ function openMemberProfile(card,index){
 }
 function closeMemberProfile(){const modal=document.getElementById('memberProfile');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 document.querySelectorAll('#members .member').forEach(card=>{card.setAttribute('aria-label','กดเพื่อเปิดโปรไฟล์ '+(card.querySelector('.member-name')?.textContent||'สมาชิก'));});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMemberProfile();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAchievementImage();closeMemberProfile();}});
 
 let introFingerprintTimer=null;
 function startIntroFingerprintScan(){
