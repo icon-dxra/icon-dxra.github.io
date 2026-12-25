@@ -232,6 +232,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 .intro-fingerprint{width:min(390px,90vw);margin:18px auto 0;text-align:center;position:relative;z-index:2}.intro-fingerprint .fingerprint-stage{width:150px;height:150px;margin:12px auto 14px}.intro-fingerprint .fingerprint-svg{width:82px;height:98px}.intro-fingerprint .fingerprint-progress{max-width:270px}.intro-fingerprint-status{font:600 10px Orbitron,sans-serif;letter-spacing:1px;color:#ff6972;margin:10px 0 14px;min-height:18px}.intro-fingerprint-note{display:block;color:#777e8b;font:9px Orbitron;letter-spacing:1px;margin-top:10px}.intro-fingerprint .future-enter{width:min(270px,100%);margin:0 auto}.intro-fingerprint .future-enter:disabled{opacity:.8;cursor:wait}
 
 .member-category{margin:0 0 30px}.member-category-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 16px;border-left:3px solid #ed3944;border-bottom:1px solid #ffffff1c;background:linear-gradient(90deg,#ed202b18,transparent)}.member-category-head h3{margin:0;color:#e8ebf1;font:800 15px Orbitron,sans-serif;letter-spacing:2px}.member-category-head span{color:#ff737b;font:700 10px Orbitron,sans-serif;letter-spacing:1px;white-space:nowrap}
+.tab{position:relative}.update-dot{display:none;position:absolute;top:5px;right:7px;width:8px;height:8px;border-radius:50%;background:#ff2635;box-shadow:0 0 0 2px #171920,0 0 12px #ff2635;animation:updateDotPulse 1.5s ease-in-out infinite}.tab.has-update .update-dot{display:block}@keyframes updateDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.78)}}
 </style>
 </head>
 <body>
@@ -266,12 +267,12 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
  <div class="brandbar"><a class="brand" href="#" onclick="showPage('home');return false">IDR ICON DXRA</a><div class="brand-tools"><div class="status"><i></i>HOUSE OF LEGEND</div><div class="idr-clock" id="thaiClock">--:--:-- <small>THAILAND</small></div></div></div>
  <nav class="tabs" aria-label="เมนูเว็บไซต์">
   <button class="tab active" data-page="home" onclick="showPage('home')">⌂ หน้าแรก</button>
-  <button class="tab" data-page="members" onclick="showPage('members')">♟ สมาชิก</button>
-  <button class="tab" data-page="rank" onclick="showPage('rank')">♛ แรงค์</button>
-  <button class="tab" data-page="news" onclick="showPage('news')">▣ ประกาศ</button>
-  <button class="tab" data-page="activities" onclick="showPage('activities')">⚡ กิจกรรม</button>
-  <button class="tab" data-page="rules" onclick="showPage('rules')">⛨ กฎแก๊ง</button>
-  <button class="tab" data-page="follow" onclick="showPage('follow')">↗ เซิฟเวอร์</button>
+  <button class="tab" data-page="members" onclick="showPage('members')">♟ สมาชิก<span class="update-dot" aria-label="มีรายการอัปเดตใหม่"></span></button>
+  <button class="tab" data-page="rank" onclick="showPage('rank')">♛ แรงค์<span class="update-dot" aria-label="มีรายการอัปเดตใหม่"></span></button>
+  <button class="tab" data-page="news" onclick="showPage('news')">▣ ประกาศ<span class="update-dot" aria-label="มีรายการอัปเดตใหม่"></span></button>
+  <button class="tab" data-page="activities" onclick="showPage('activities')">⚡ กิจกรรม<span class="update-dot" aria-label="มีรายการอัปเดตใหม่"></span></button>
+  <button class="tab" data-page="rules" onclick="showPage('rules')">⛨ กฎแก๊ง<span class="update-dot" aria-label="มีรายการอัปเดตใหม่"></span></button>
+  <button class="tab" data-page="follow" onclick="showPage('follow')">↗ เซิฟเวอร์<span class="update-dot" aria-label="มีรายการอัปเดตใหม่"></span></button>
  </nav>
 </div></header>
 <main class="wrap">
@@ -420,7 +421,11 @@ function startIntroFingerprintScan(){
 
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+const pageUpdateVersions={members:'20261225-1',rank:'20261225-1',news:'20261225-1',activities:'20261225-1',rules:'20261225-1',follow:'20261225-1'};
+function initUpdateDots(){document.querySelectorAll('.tab[data-page]').forEach(tab=>{const page=tab.dataset.page,version=pageUpdateVersions[page];if(!version)return;let seen='';try{seen=localStorage.getItem('idr-page-seen-'+page)||'';}catch(e){}tab.classList.toggle('has-update',seen!==version);});}
+function markPageViewed(id){const version=pageUpdateVersions[id];if(!version)return;try{localStorage.setItem('idr-page-seen-'+id,version);}catch(e){}const tab=document.querySelector('.tab[data-page="'+id+'"]');if(tab)tab.classList.remove('has-update');}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));markPageViewed(id);window.scrollTo({top:0,behavior:'smooth'});}
+initUpdateDots();
 
 function closeDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(toast){toast.classList.remove('show');setTimeout(()=>toast.remove(),500);}}
 (function showDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(!toast)return;setTimeout(()=>{toast.classList.add('show');setTimeout(closeDxraWelcomeToast,6500);},2250);})();
