@@ -371,7 +371,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 
 
 /* DXRA member profile interactions */
-const memberAchievements={0:['assets/achievements/khunphxen-record-01.webp','assets/achievements/khunphxen-record-02.webp','assets/achievements/khunphxen-record-03.webp','assets/achievements/khunphxen-record-04.webp']};
+const memberAchievements={0:['assets/khunphxen-record-01.webp','assets/khunphxen-record-02.webp','assets/khunphxen-record-03.webp','assets/khunphxen-record-04.webp']};
 function openAchievementImage(src){const box=document.getElementById('achievementLightbox');if(!box)return;box.querySelector('img').src=src;box.classList.add('open');}
 function closeAchievementImage(){const box=document.getElementById('achievementLightbox');if(box){box.classList.remove('open');box.querySelector('img').src='';}}
 function renderMemberAchievements(index){const gallery=document.getElementById('achievementGallery');const empty=document.getElementById('achievementEmpty');if(!gallery||!empty)return;gallery.replaceChildren();const images=memberAchievements[index]||[];empty.style.display=images.length?'none':'block';images.forEach((src,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','ดูภาพผลงาน '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ผลงานของ Khunphxen '+(i+1);img.loading='lazy';btn.appendChild(img);btn.addEventListener('click',()=>openAchievementImage(src));gallery.appendChild(btn);});}
