@@ -189,6 +189,13 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 @media(prefers-reduced-motion:reduce){.member{transition:none}}
 
 
+/* PHONE PHOTOS APP GALLERY */
+.phone-photos-view{position:relative;z-index:3;margin-top:22px}
+.phone-photos-back{border:1px solid #ffffff40;background:#ffffff18;color:#fff;border-radius:20px;padding:8px 14px;font:700 11px Arial,sans-serif;margin-bottom:16px}
+.phone-photos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:58vh;overflow-y:auto;padding:2px}
+.phone-photo-item{border:1px solid #ffffff30;background:#171923;border-radius:10px;padding:0;overflow:hidden;aspect-ratio:1;min-width:0}
+.phone-photo-item img{width:100%;height:100%;object-fit:cover;display:block}
+.phone-photos-empty{grid-column:1/-1;color:#ffffffaa;text-align:center;font-size:12px;padding:30px 8px}
 /* REALISTIC PHONE HOME SCREEN — APP ICONS ONLY */
 #memberProfile{padding:0;background:#020307eF}
 .profile-card.phone-home{width:min(100vw,440px);height:min(96vh,900px);max-height:96vh;padding:0;overflow:hidden;border:7px solid #262a32;border-radius:48px;background:#080a10;box-shadow:0 25px 100px #000,0 0 0 1px #d5d9e455,0 0 40px #ed202b33;position:relative}
@@ -658,7 +665,38 @@ const memberAchievements={0:['assets/khunphxen-record-01.webp','assets/khunphxen
 function openAchievementImage(src){const box=document.getElementById('achievementLightbox');if(!box)return;box.querySelector('img').src=src;box.classList.add('open');}
 function closeAchievementImage(){const box=document.getElementById('achievementLightbox');if(box){box.classList.remove('open');box.querySelector('img').src='';}}
 function renderMemberAchievements(index){const gallery=document.getElementById('achievementGallery');const empty=document.getElementById('achievementEmpty');if(!gallery||!empty)return;gallery.replaceChildren();const images=memberAchievements[index]||[];empty.style.display=images.length?'none':'block';images.forEach((src,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','ดูภาพผลงาน '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ภาพผลงานสมาชิก '+(i+1);img.loading='lazy';btn.appendChild(img);btn.addEventListener('click',()=>openAchievementImage(src));gallery.appendChild(btn);});}
-function openMemberGalleryApp(){const images=memberAchievements[window.currentProfileIndex]||[];if(images.length){openAchievementImage(images[0]);}else{const app=document.querySelector('.photos-app');if(app){app.style.transform='scale(.92)';setTimeout(()=>app.style.transform='',180);}}}
+function openMemberGalleryApp(){
+ const wall=document.querySelector('#memberProfile .phone-wallpaper');
+ if(!wall)return;
+ wall.querySelector('.phone-date').textContent='PHOTOS';
+ wall.querySelector('.phone-subtitle').textContent='MEMBER GALLERY';
+ wall.querySelector('.phone-app-grid').style.display='none';
+ wall.querySelector('.phone-dock').style.display='none';
+ let view=document.getElementById('phonePhotosView');
+ if(!view){
+  view=document.createElement('div');view.id='phonePhotosView';view.className='phone-photos-view';
+  wall.appendChild(view);
+ }
+ const images=memberAchievements[window.currentProfileIndex]||[];
+ view.replaceChildren();
+ const back=document.createElement('button');back.type='button';back.className='phone-photos-back';back.textContent='‹  HOME';
+ back.addEventListener('click',closeMemberGalleryApp);view.appendChild(back);
+ const grid=document.createElement('div');grid.className='phone-photos-grid';view.appendChild(grid);
+ if(!images.length){const empty=document.createElement('p');empty.className='phone-photos-empty';empty.textContent='ยังไม่มีรูปภาพในอัลบั้ม';grid.appendChild(empty);return;}
+ images.forEach((src,i)=>{
+  const item=document.createElement('button');item.type='button';item.className='phone-photo-item';item.setAttribute('aria-label','เปิดรูปที่ '+(i+1));
+  const img=document.createElement('img');img.src=src;img.alt='ภาพผลงาน '+(i+1);img.loading='eager';
+  item.appendChild(img);item.addEventListener('click',()=>openAchievementImage(src));grid.appendChild(item);
+ });
+}
+function closeMemberGalleryApp(){
+ const wall=document.querySelector('#memberProfile .phone-wallpaper');if(!wall)return;
+ wall.querySelector('.phone-date').textContent=document.getElementById('phoneMemberName')?.dataset.memberName||'ICON DXRA';
+ wall.querySelector('.phone-subtitle').textContent='ONE FAMILY · ONE GANG';
+ wall.querySelector('.phone-app-grid').style.display='grid';
+ wall.querySelector('.phone-dock').style.display='flex';
+ const view=document.getElementById('phonePhotosView');if(view)view.remove();
+}
 function openMemberProfile(card,index){
  const name=card.querySelector('.member-name')?.textContent.trim()||'ICON DXRA MEMBER';
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
@@ -670,7 +708,7 @@ function openMemberProfile(card,index){
  const facebookApp=document.getElementById('profileFacebookApp');
  if(facebookLink){const url=facebookLinks[index];facebookLink.href=url||'#';facebookLink.style.display=url?'inline-block':'none';}
  if(facebookApp){const url=facebookLinks[index];facebookApp.href=url||'#';facebookApp.style.display=url?'flex':'none';}
- const phoneName=document.getElementById('phoneMemberName');if(phoneName)phoneName.textContent=name;
+ const phoneName=document.getElementById('phoneMemberName');if(phoneName){phoneName.textContent=name;phoneName.dataset.memberName=name;} closeMemberGalleryApp();
  renderMemberAchievements(index);
  const modal=document.getElementById('memberProfile');
  modal.classList.add('open');
