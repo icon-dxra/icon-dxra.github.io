@@ -790,7 +790,16 @@ function closeMemberGalleryApp(){
  wall.querySelector('.phone-dock').style.display='flex';
  const view=document.getElementById('phonePhotosView');if(view)view.remove();
 }
+function updateProfilePhoneClock(){
+ const el=document.getElementById('profilePhoneTime');
+ if(!el)return;
+ el.textContent=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
+}
+updateProfilePhoneClock();
+if(!window.idrPhoneClockTimer)window.idrPhoneClockTimer=setInterval(updateProfilePhoneClock,1000);
+
 function openMemberProfile(card,index){
+ updateProfilePhoneClock();
  const name=card.querySelector('.member-name')?.textContent.trim()||'ICON DXRA MEMBER';
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
  const photo=card.querySelector('img.member-photo');
