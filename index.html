@@ -445,9 +445,6 @@ body{
 }
 
 
-/* IDR SPOKEN WELCOME */
-.dxra-voice-welcome{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:7px 12px;border:1px solid rgba(235,65,75,.65);border-radius:20px;background:rgba(180,20,35,.16);color:#fff;font:700 11px inherit;cursor:pointer}
-.dxra-voice-welcome:hover{background:rgba(180,20,35,.3);box-shadow:0 0 16px rgba(235,65,75,.2)}
 </style>
 </head>
 <body>
@@ -584,7 +581,7 @@ body{
  </div>
 </div>
 
-<div id="dxraWelcomeToast" class="dxra-welcome-toast" role="status" aria-live="polite"><div class="dxra-toast-icon">IDR</div><div class="dxra-toast-copy"><div class="dxra-toast-kicker">WELCOME TO ICON DXRA</div><strong>ยินดีต้อนรับสู่ครอบครัว ICON DXRA</strong><p>ONE FAMILY · ONE GANG · ONE IDR<br>ขอบคุณที่เข้ามาเป็นส่วนหนึ่งของเรา</p><button class="dxra-voice-welcome" type="button" onclick="playDxraWelcomeVoice()">🔊 ฟังเสียงต้อนรับ</button></div><button class="dxra-toast-close" type="button" aria-label="ปิดการแจ้งเตือน" onclick="closeDxraWelcomeToast()">×</button></div>
+<div id="dxraWelcomeToast" class="dxra-welcome-toast" role="status" aria-live="polite"><div class="dxra-toast-icon">IDR</div><div class="dxra-toast-copy"><div class="dxra-toast-kicker">WELCOME TO ICON DXRA</div><strong>ยินดีต้อนรับสู่ครอบครัว ICON DXRA</strong><p>ONE FAMILY · ONE GANG · ONE IDR<br>ขอบคุณที่เข้ามาเป็นส่วนหนึ่งของเรา</p></div><button class="dxra-toast-close" type="button" aria-label="ปิดการแจ้งเตือน" onclick="closeDxraWelcomeToast()">×</button></div>
 <div id="cursorGlow"></div><footer><div class="wrap">© <span id="year"></span> ICON DXRA · ONE FAMILY · ONE GANG · ONE IDR</div></footer>
 <script>
 
@@ -643,9 +640,8 @@ function markPageViewed(id){const version=pageUpdateVersions[id];if(!version)ret
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));markPageViewed(id);window.scrollTo({top:0,behavior:'smooth'});}
 initUpdateDots();
 
-function playDxraWelcomeVoice(){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const msg=new SpeechSynthesisUtterance('ยินดีต้อนรับสู่แก๊ง ไอคอน ดร้า');msg.lang='th-TH';msg.rate=0.9;msg.pitch=1;msg.volume=1;const voices=window.speechSynthesis.getVoices();const thai=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('th'));if(thai)msg.voice=thai;window.speechSynthesis.speak(msg);}
 function closeDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(toast){toast.classList.remove('show');setTimeout(()=>toast.remove(),500);}}
-(function showDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(!toast)return;setTimeout(()=>{toast.classList.add('show');setTimeout(closeDxraWelcomeToast,9000);},2250);})();
+(function showDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(!toast)return;setTimeout(()=>{toast.classList.add('show');setTimeout(closeDxraWelcomeToast,6500);},2250);})();
 
 document.getElementById('year').textContent=new Date().getFullYear();
 const toggle=document.getElementById('musicToggle'),mute=document.getElementById('musicMute'),volume=document.getElementById('musicVolume'),status=document.getElementById('musicStatus'),disc=document.getElementById('musicDisc');
