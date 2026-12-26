@@ -559,6 +559,37 @@ body{
 @keyframes idrNoticeFade{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @media(max-width:420px){#idrAppNotice .idr-notice-card{padding:27px 20px 22px;border-radius:21px}#idrAppNotice .idr-notice-title{font-size:19px}}
 
+
+/* IDR PHONE CLOCK VISIBILITY FIX */
+.profile-card.phone-home .phone-status{
+ z-index:12!important;
+ top:15px!important;
+ left:22px!important;
+ right:58px!important;
+ min-height:25px;
+ align-items:center;
+ gap:8px;
+ color:#fff!important;
+ font-size:11px!important;
+ line-height:1!important;
+ text-shadow:0 1px 5px #000,0 0 8px #000!important;
+ pointer-events:none;
+}
+.profile-card.phone-home .phone-island{z-index:8!important}
+.profile-card.phone-home .profile-close{z-index:10!important}
+.profile-card.phone-home #profilePhoneTime{
+ display:inline-block;
+ position:relative;
+ z-index:13;
+ min-width:57px;
+ padding:4px 7px;
+ border-radius:10px;
+ background:rgba(0,0,0,.42);
+ color:#fff!important;
+ font-variant-numeric:tabular-nums;
+ letter-spacing:.3px;
+}
+
 </style>
 </head>
 <body>
