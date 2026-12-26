@@ -383,6 +383,30 @@ footer{border-top-color:#c9a65c35}
 .btn:not(.primary){border-color:rgba(211,174,99,.58)}
 .music-player{border-color:rgba(211,174,99,.52)!important}
 
+
+/* IDR OVERSIZED WATERMARK — subtle brand identity on every page */
+.page{position:relative;isolation:isolate}
+.page::before{
+  content:"IDR";
+  position:absolute;
+  z-index:-1;
+  top:clamp(150px,22vw,250px);
+  left:50%;
+  transform:translateX(-50%);
+  color:rgba(211,174,99,.035);
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(150px,32vw,390px);
+  font-weight:900;
+  line-height:.85;
+  letter-spacing:-.075em;
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+}
+@media(max-width:560px){
+  .page::before{top:145px;font-size:clamp(130px,38vw,220px);color:rgba(211,174,99,.03)}
+}
+
 </style>
 </head>
 <body>
