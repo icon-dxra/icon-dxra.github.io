@@ -231,6 +231,28 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 .phone-home-indicator{position:absolute;z-index:9;bottom:9px;left:50%;transform:translateX(-50%);width:105px;height:4px;border-radius:8px;background:#fff;box-shadow:0 1px 5px #0008}
 @media(max-width:520px){.profile-card.phone-home{width:calc(100vw - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);border-radius:42px}.phone-wallpaper{padding-left:18px;padding-right:18px}.phone-app-grid{margin-top:72px;gap:23px 6px}.phone-app-icon{width:54px;height:54px;border-radius:15px}}
 
+
+/* IDR PREMIUM PHONE + REFINED APP ICONS */
+.profile-card.phone-home{border:5px solid #555b68;background:linear-gradient(145deg,#353b47,#090b11 28%,#171b25 72%,#555b68);box-shadow:0 30px 100px #000,0 0 0 1px #ffffff55,0 0 45px #d8b45a2b,inset 0 0 0 1px #ffffff25}
+.profile-card.phone-home:before{content:"";display:block;position:absolute;inset:3px;border:1px solid #ffffff24;border-radius:42px;pointer-events:none;z-index:9}
+.phone-island{width:118px;height:29px;background:linear-gradient(180deg,#000,#08090d);border:1px solid #ffffff16;box-shadow:0 2px 10px #000,inset 0 1px 2px #ffffff12}
+.phone-wallpaper{padding-top:104px;background-image:radial-gradient(ellipse at 50% 8%,#d6ad5b55,transparent 35%),radial-gradient(ellipse at 8% 75%,#a7192544,transparent 38%),linear-gradient(rgba(5,6,10,.48),rgba(5,6,10,.68)),url('assets/idr-background-1.webp')}
+.phone-date{font-size:clamp(23px,6vw,31px);letter-spacing:2px;text-shadow:0 2px 4px #000,0 0 22px #d7b66b66}
+.phone-subtitle{color:#e6c982;letter-spacing:2.5px;font-size:9px;text-shadow:0 2px 8px #000}
+.phone-app-grid{gap:27px 9px;margin-top:65px}
+.phone-app{gap:9px;font-size:10px;font-weight:600;letter-spacing:.2px;text-shadow:0 2px 5px #000}
+.phone-app-icon{width:60px;height:60px;border-radius:19px;position:relative;overflow:hidden;border:1px solid #ffffff55;box-shadow:0 8px 18px #0009,inset 0 1px 1px #ffffff99,inset 0 -8px 14px #0002;transition:transform .18s,filter .18s}
+.phone-app-icon:after{content:"";position:absolute;inset:0 0 52%;border-radius:inherit;background:linear-gradient(180deg,#ffffff48,#ffffff00);pointer-events:none}
+.phone-app:active .phone-app-icon{transform:scale(.9);filter:brightness(1.15)}
+.phone-app-icon svg{width:34px;height:34px;display:block;position:relative;z-index:1;filter:drop-shadow(0 2px 2px #0005)}
+.facebook-app{font-size:43px!important;padding-top:7px!important}
+.instagram-app,.discord-app,.tiktok-app,.youtube-app{font-size:0!important;letter-spacing:0!important}
+.photos-app span{width:37px;height:37px;border-radius:50%;font-size:25px;box-shadow:0 2px 8px #0002}
+.phone-dock{bottom:34px;min-height:82px;border:1px solid #ffffff38;background:linear-gradient(135deg,#ffffff30,#ffffff0d);box-shadow:0 12px 30px #0005,inset 0 1px #ffffff44;backdrop-filter:blur(28px)}
+.phone-dock-label{color:#f0d99c;letter-spacing:4px;text-shadow:0 1px 8px #000}
+.phone-home-indicator{width:112px;height:5px;background:linear-gradient(90deg,#fff,#d9c28e,#fff);box-shadow:0 1px 8px #000}
+@media(max-width:520px){.phone-app-icon{width:57px;height:57px;border-radius:18px}.phone-app-grid{margin-top:61px;gap:25px 7px}.phone-wallpaper{padding-top:98px}}
+
 /* IDR PHONE HOME SCREEN + APP ICONS */
 .profile-phone-status{display:flex;justify-content:space-between;align-items:center;margin:-30px 4px 17px;padding:0 5px;color:#dfe3ea;font:700 10px Orbitron;letter-spacing:1px}
 .profile-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 9px;margin:2px 0 20px;padding:16px 12px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:inset 0 1px #ffffff12}
@@ -647,16 +669,16 @@ body{
      <span class="phone-app-icon photos-app"><span>✿</span></span><span>Photos</span>
     </button>
     <button class="phone-app" type="button" onclick="alert('Instagram — ยังไม่ได้เพิ่มลิงก์')">
-     <span class="phone-app-icon instagram-app">◎</span><span>Instagram</span>
+     <span class="phone-app-icon instagram-app"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="white" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="white" stroke-width="4"/><circle cx="35" cy="13" r="2.6" fill="white"/></svg></span><span>Instagram</span>
     </button>
     <button class="phone-app" type="button" onclick="alert('Discord — ยังไม่ได้เพิ่มลิงก์')">
-     <span class="phone-app-icon discord-app">◕‿◕</span><span>Discord</span>
+     <span class="phone-app-icon discord-app"><svg viewBox="0 0 48 48"><path fill="white" d="M14 12c6-3 14-3 20 0 4 6 6 13 6 20-4 4-8 6-12 7l-2-4c2-.5 4-1.5 5.5-2.6-5 2.4-10.5 2.4-15.5 0 1.5 1.1 3.5 2.1 5.5 2.6l-2 4c-4-1-8-3-12-7 0-7 2-14 6-20zm5 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm10 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span><span>Discord</span>
     </button>
     <button class="phone-app" type="button" onclick="alert('TikTok — ยังไม่ได้เพิ่มลิงก์')">
-     <span class="phone-app-icon tiktok-app">♪</span><span>TikTok</span>
+     <span class="phone-app-icon tiktok-app"><svg viewBox="0 0 48 48"><path fill="white" d="M26 4h6c.5 5 3 8 8 9v6c-4 0-7-1-10-4v16a10 10 0 1 1-10-10v6a4 4 0 1 0 4 4V4z"/></svg></span><span>TikTok</span>
     </button>
     <button class="phone-app" type="button" onclick="alert('YouTube — ยังไม่ได้เพิ่มลิงก์')">
-     <span class="phone-app-icon youtube-app">▶</span><span>YouTube</span>
+     <span class="phone-app-icon youtube-app"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8" fill="white"/><path d="M20 17l12 7-12 7z" fill="#e00000"/></svg></span><span>YouTube</span>
     </button>
    </div>
    <div class="phone-dock">
