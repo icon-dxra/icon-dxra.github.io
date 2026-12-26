@@ -189,6 +189,17 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 @media(prefers-reduced-motion:reduce){.member{transition:none}}
 
 
+/* IDR PHONE HOME SCREEN + APP ICONS */
+.profile-phone-status{display:flex;justify-content:space-between;align-items:center;margin:-30px 4px 17px;padding:0 5px;color:#dfe3ea;font:700 10px Orbitron;letter-spacing:1px}
+.profile-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 9px;margin:2px 0 20px;padding:16px 12px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:inset 0 1px #ffffff12}
+.profile-app{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;color:#e9edf4;text-align:center;font-size:10px;text-decoration:none}
+.profile-app-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;font:800 19px Orbitron;color:white;box-shadow:0 5px 15px #0008;border:1px solid #ffffff35}
+.profile-app.facebook .profile-app-icon{background:linear-gradient(145deg,#1877f2,#0752b5);font:900 30px Arial}
+.profile-app.idr .profile-app-icon{background:linear-gradient(145deg,#a71925,#252831);font-size:15px}
+.profile-app.gallery .profile-app-icon{background:linear-gradient(145deg,#626b7d,#252a35);font-size:22px}
+.profile-app:active .profile-app-icon{transform:scale(.92)}
+@media(max-width:520px){.profile-apps{gap:13px 6px;padding:14px 8px}.profile-app-icon{width:45px;height:45px}}
+
 /* DXRA gang activities */
 .activity-card{position:relative;overflow:hidden;min-height:205px}.activity-card:after{content:"";position:absolute;width:150px;height:150px;right:-55px;bottom:-65px;border:1px solid #ed394433;border-radius:50%;box-shadow:0 0 0 18px #ed39440a,0 0 0 38px #ed394407}.activity-card h3{font-size:22px;margin:12px 0 5px}.activity-card p{min-height:54px}.activity-tag{display:inline-block;margin-top:12px;padding:5px 10px;border:1px solid #ed394466;border-radius:5px;color:#ff6871;font:700 9px Orbitron;letter-spacing:1.5px}
 
@@ -586,14 +597,20 @@ body{
    <div id="profilePhoto" class="profile-photo avatar">IDR</div>
    <div><h2 class="profile-title" id="profileName">MEMBER NAME</h2><div class="role" id="profileRank">MEMBER</div><div class="profile-id" id="profileId">MEMBER ID: IDR-001</div></div>
   </div>
+  <div class="profile-phone-status"><span id="profilePhoneTime">09:41</span><span>● ● ●  ▰</span></div>
+  <div class="profile-apps" aria-label="แอปในโทรศัพท์สมาชิก">
+   <a class="profile-app facebook" id="profileFacebookApp" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span class="profile-app-icon">f</span><span>Facebook</span></a>
+   <a class="profile-app idr" href="#profileAbout" onclick="document.getElementById('profileAbout').scrollIntoView({behavior:'smooth'});return false"><span class="profile-app-icon">IDR</span><span>My Profile</span></a>
+   <a class="profile-app gallery" href="#profileRecords" onclick="document.getElementById('profileRecords').scrollIntoView({behavior:'smooth'});return false"><span class="profile-app-icon">▧</span><span>Gallery</span></a>
+  </div>
   <div class="profile-grid">
    <div class="profile-field"><small>FAMILY</small><strong>ICON DXRA</strong></div>
    <div class="profile-field"><small>POSITION</small><strong id="profilePosition">MEMBER</strong></div>
    <div class="profile-field"><small>MEMBER ID</small><strong id="profileIdField">IDR-001</strong></div>
    <div class="profile-field"><small>STATUS</small><strong>FAMILY MEMBER</strong></div>
   </div>
-  <div class="profile-section"><h3>ABOUT MEMBER</h3><p>สมาชิกครอบครัว ICON DXRA</p><a id="profileFacebookLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;color:#ff6971;font-weight:700;text-decoration:underline">เปิด Facebook ส่วนตัว ↗</a></div>
-  <div class="profile-section"><h3>ACHIEVEMENTS & RECORDS</h3><p id="achievementEmpty">ยังไม่มีการเพิ่มผลงานหรือประวัติกิจกรรมของสมาชิก</p><div id="achievementGallery" class="achievement-gallery" aria-label="แกลเลอรีผลงานสมาชิก"></div></div>
+  <div class="profile-section" id="profileAbout"><h3>ABOUT MEMBER</h3><p>สมาชิกครอบครัว ICON DXRA</p><a id="profileFacebookLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;color:#ff6971;font-weight:700;text-decoration:underline">เปิด Facebook ส่วนตัว ↗</a></div>
+  <div class="profile-section" id="profileRecords"><h3>ACHIEVEMENTS & RECORDS</h3><p id="achievementEmpty">ยังไม่มีการเพิ่มผลงานหรือประวัติกิจกรรมของสมาชิก</p><div id="achievementGallery" class="achievement-gallery" aria-label="แกลเลอรีผลงานสมาชิก"></div></div>
  </div>
 </div>
 
@@ -618,7 +635,9 @@ function openMemberProfile(card,index){
  const id='IDR-'+String(index+1).padStart(3,'0');
  const facebookLinks={0:'https://www.facebook.com/profile.php?id=61596836124485',1:'https://www.facebook.com/profile.php?id=61597634011261',2:'https://www.facebook.com/profile.php?id=61571041126423',3:'https://www.facebook.com/Realzen.18',6:'https://www.facebook.com/witchayada.film',4:'https://www.facebook.com/dx.best.2024',7:'https://www.facebook.com/weerapong.kaewwee'};
  const facebookLink=document.getElementById('profileFacebookLink');
+ const facebookApp=document.getElementById('profileFacebookApp');
  if(facebookLink){const url=facebookLinks[index];facebookLink.href=url||'#';facebookLink.style.display=url?'inline-block':'none';}
+ if(facebookApp){const url=facebookLinks[index];facebookApp.href=url||'#';facebookApp.style.display=url?'flex':'none';}
  const photoBox=document.getElementById('profilePhoto');
  photoBox.replaceChildren();
  if(photo){photoBox.className='profile-photo';const img=document.createElement('img');img.src=photo.getAttribute('src');img.alt='รูปโปรไฟล์ '+name;img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';photoBox.appendChild(img);}
