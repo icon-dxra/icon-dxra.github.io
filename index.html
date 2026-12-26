@@ -189,6 +189,36 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 @media(prefers-reduced-motion:reduce){.member{transition:none}}
 
 
+/* REALISTIC PHONE HOME SCREEN — APP ICONS ONLY */
+#memberProfile{padding:0;background:#020307eF}
+.profile-card.phone-home{width:min(100vw,440px);height:min(96vh,900px);max-height:96vh;padding:0;overflow:hidden;border:7px solid #262a32;border-radius:48px;background:#080a10;box-shadow:0 25px 100px #000,0 0 0 1px #d5d9e455,0 0 40px #ed202b33;position:relative}
+.profile-card.phone-home:before{display:none}
+.profile-card.phone-home:after{display:none}
+.phone-island{position:absolute;z-index:8;top:8px;left:50%;transform:translateX(-50%);width:112px;height:27px;border-radius:20px;background:#030407;box-shadow:inset 0 1px 2px #ffffff12}
+.phone-status{position:absolute;z-index:7;top:14px;left:25px;right:25px;display:flex;justify-content:space-between;color:#fff;font:700 11px Arial,sans-serif;text-shadow:0 1px 4px #000}
+.profile-card.phone-home .profile-close{z-index:10;top:48px;right:15px;width:30px;height:30px;border:1px solid #ffffff50;background:#10131a99;color:#fff;backdrop-filter:blur(12px)}
+.phone-wallpaper{position:absolute;inset:0;padding:100px 22px 26px;background:
+ radial-gradient(ellipse at 50% 18%,#ed202b66,transparent 42%),
+ radial-gradient(ellipse at 12% 78%,#4b5d8766,transparent 38%),
+ radial-gradient(ellipse at 90% 65%,#8b243c55,transparent 38%),
+ linear-gradient(155deg,#111827 0%,#090b13 48%,#170b13 100%);overflow:auto}
+.phone-wallpaper:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(135deg,transparent 48%,#ffffff18 49%,transparent 50%),radial-gradient(circle at 50% 40%,transparent 0 30%,#ffffff0b 31% 31.3%,transparent 32%);background-size:100% 100%,100% 100%}
+.phone-date,.phone-subtitle,.phone-app-grid,.phone-dock{position:relative;z-index:1}
+.phone-date{font:800 30px Orbitron,sans-serif;letter-spacing:1px;text-align:center;color:#fff;text-shadow:0 4px 22px #0009;overflow-wrap:anywhere}
+.phone-subtitle{text-align:center;color:#e1e4edb8;font:8px Orbitron,sans-serif;letter-spacing:3px;margin-top:8px}
+.phone-app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 8px;margin-top:78px;align-content:start}
+.phone-app{appearance:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-decoration:none;font:500 10px Arial,sans-serif;cursor:pointer;min-width:0;text-shadow:0 1px 4px #000}
+.phone-app-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;box-shadow:0 5px 16px #0007,inset 0 1px 1px #ffffff70;border:1px solid #ffffff30;transition:transform .15s}
+.phone-app:active .phone-app-icon{transform:scale(.88)}
+.facebook-app{background:linear-gradient(145deg,#2794ff,#0861ce);font:900 46px Arial,sans-serif;padding-top:8px}
+.photos-app{background:conic-gradient(from 20deg,#ff5959,#ffb84a,#f8e84a,#48d18c,#4ba6ff,#9c72f2,#ff5959);font-size:35px;color:#fff}
+.photos-app span{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#ffffffeb;color:#ed5967;text-shadow:none}
+.phone-dock{position:absolute;bottom:35px;left:16px;right:16px;min-height:85px;border:1px solid #ffffff30;border-radius:25px;background:#ffffff1c;backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center}
+.phone-dock-line{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:35px;height:3px;border-radius:5px;background:#ffffff80}
+.phone-dock-label{font:700 9px Orbitron;color:#ffffffa8;letter-spacing:3px}
+.phone-home-indicator{position:absolute;z-index:9;bottom:9px;left:50%;transform:translateX(-50%);width:105px;height:4px;border-radius:8px;background:#fff;box-shadow:0 1px 5px #0008}
+@media(max-width:520px){.profile-card.phone-home{width:calc(100vw - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);border-radius:42px}.phone-wallpaper{padding-left:18px;padding-right:18px}.phone-app-grid{margin-top:72px;gap:23px 6px}.phone-app-icon{width:54px;height:54px;border-radius:15px}}
+
 /* IDR PHONE HOME SCREEN + APP ICONS */
 .profile-phone-status{display:flex;justify-content:space-between;align-items:center;margin:-30px 4px 17px;padding:0 5px;color:#dfe3ea;font:700 10px Orbitron;letter-spacing:1px}
 .profile-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 9px;margin:2px 0 20px;padding:16px 12px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:inset 0 1px #ffffff12}
@@ -589,28 +619,28 @@ body{
 
 <div id="achievementLightbox" role="dialog" aria-modal="true" aria-label="ดูภาพผลงาน" onclick="if(event.target===this)closeAchievementImage()"><button type="button" aria-label="ปิดภาพ" onclick="closeAchievementImage()">×</button><img src="" alt="ภาพผลงานสมาชิก"></div>
 
-<div id="memberProfile" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="profileName" onclick="if(event.target===this)closeMemberProfile()">
- <div class="profile-card">
-  <button class="profile-close" type="button" aria-label="ปิดโปรไฟล์" onclick="closeMemberProfile()">×</button>
-  <div class="kicker">ICON DXRA // MEMBER DATABASE</div>
-  <div class="profile-head">
-   <div id="profilePhoto" class="profile-photo avatar">IDR</div>
-   <div><h2 class="profile-title" id="profileName">MEMBER NAME</h2><div class="role" id="profileRank">MEMBER</div><div class="profile-id" id="profileId">MEMBER ID: IDR-001</div></div>
+<div id="memberProfile" role="dialog" aria-hidden="true" aria-modal="true" aria-label="โทรศัพท์สมาชิก ICON DXRA" onclick="if(event.target===this)closeMemberProfile()">
+ <div class="profile-card phone-home">
+  <div class="phone-island"></div>
+  <div class="phone-status"><span id="profilePhoneTime">09:41</span><span>● ● ● ▰</span></div>
+  <button class="profile-close" type="button" aria-label="ปิดโทรศัพท์" onclick="closeMemberProfile()">×</button>
+  <div class="phone-wallpaper">
+   <div class="phone-date" id="phoneMemberName">ICON DXRA</div>
+   <div class="phone-subtitle">ONE FAMILY · ONE GANG</div>
+   <div class="phone-app-grid">
+    <a class="phone-app" id="profileFacebookApp" href="#" target="_blank" rel="noopener noreferrer" style="display:none">
+     <span class="phone-app-icon facebook-app">f</span><span>Facebook</span>
+    </a>
+    <button class="phone-app" type="button" onclick="openMemberGalleryApp()">
+     <span class="phone-app-icon photos-app"><span>✿</span></span><span>Photos</span>
+    </button>
+   </div>
+   <div class="phone-dock">
+    <div class="phone-dock-line"></div>
+    <span class="phone-dock-label">ICON DXRA</span>
+   </div>
   </div>
-  <div class="profile-phone-status"><span id="profilePhoneTime">09:41</span><span>● ● ●  ▰</span></div>
-  <div class="profile-apps" aria-label="แอปในโทรศัพท์สมาชิก">
-   <a class="profile-app facebook" id="profileFacebookApp" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span class="profile-app-icon">f</span><span>Facebook</span></a>
-   <a class="profile-app idr" href="#profileAbout" onclick="document.getElementById('profileAbout').scrollIntoView({behavior:'smooth'});return false"><span class="profile-app-icon">IDR</span><span>My Profile</span></a>
-   <a class="profile-app gallery" href="#profileRecords" onclick="document.getElementById('profileRecords').scrollIntoView({behavior:'smooth'});return false"><span class="profile-app-icon">▧</span><span>Gallery</span></a>
-  </div>
-  <div class="profile-grid">
-   <div class="profile-field"><small>FAMILY</small><strong>ICON DXRA</strong></div>
-   <div class="profile-field"><small>POSITION</small><strong id="profilePosition">MEMBER</strong></div>
-   <div class="profile-field"><small>MEMBER ID</small><strong id="profileIdField">IDR-001</strong></div>
-   <div class="profile-field"><small>STATUS</small><strong>FAMILY MEMBER</strong></div>
-  </div>
-  <div class="profile-section" id="profileAbout"><h3>ABOUT MEMBER</h3><p>สมาชิกครอบครัว ICON DXRA</p><a id="profileFacebookLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;color:#ff6971;font-weight:700;text-decoration:underline">เปิด Facebook ส่วนตัว ↗</a></div>
-  <div class="profile-section" id="profileRecords"><h3>ACHIEVEMENTS & RECORDS</h3><p id="achievementEmpty">ยังไม่มีการเพิ่มผลงานหรือประวัติกิจกรรมของสมาชิก</p><div id="achievementGallery" class="achievement-gallery" aria-label="แกลเลอรีผลงานสมาชิก"></div></div>
+  <div class="phone-home-indicator"></div>
  </div>
 </div>
 
@@ -628,11 +658,13 @@ const memberAchievements={0:['assets/khunphxen-record-01.webp','assets/khunphxen
 function openAchievementImage(src){const box=document.getElementById('achievementLightbox');if(!box)return;box.querySelector('img').src=src;box.classList.add('open');}
 function closeAchievementImage(){const box=document.getElementById('achievementLightbox');if(box){box.classList.remove('open');box.querySelector('img').src='';}}
 function renderMemberAchievements(index){const gallery=document.getElementById('achievementGallery');const empty=document.getElementById('achievementEmpty');if(!gallery||!empty)return;gallery.replaceChildren();const images=memberAchievements[index]||[];empty.style.display=images.length?'none':'block';images.forEach((src,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','ดูภาพผลงาน '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ภาพผลงานสมาชิก '+(i+1);img.loading='lazy';btn.appendChild(img);btn.addEventListener('click',()=>openAchievementImage(src));gallery.appendChild(btn);});}
+function openMemberGalleryApp(){const images=memberAchievements[window.currentProfileIndex]||[];if(images.length){openAchievementImage(images[0]);}else{const app=document.querySelector('.photos-app');if(app){app.style.transform='scale(.92)';setTimeout(()=>app.style.transform='',180);}}}
 function openMemberProfile(card,index){
  const name=card.querySelector('.member-name')?.textContent.trim()||'ICON DXRA MEMBER';
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
  const photo=card.querySelector('img.member-photo');
  const id='IDR-'+String(index+1).padStart(3,'0');
+ window.currentProfileIndex=index;
  const facebookLinks={0:'https://www.facebook.com/profile.php?id=61596836124485',1:'https://www.facebook.com/profile.php?id=61597634011261',2:'https://www.facebook.com/profile.php?id=61571041126423',3:'https://www.facebook.com/Realzen.18',6:'https://www.facebook.com/witchayada.film',4:'https://www.facebook.com/dx.best.2024',7:'https://www.facebook.com/weerapong.kaewwee'};
  const facebookLink=document.getElementById('profileFacebookLink');
  const facebookApp=document.getElementById('profileFacebookApp');
@@ -642,11 +674,7 @@ function openMemberProfile(card,index){
  photoBox.replaceChildren();
  if(photo){photoBox.className='profile-photo';const img=document.createElement('img');img.src=photo.getAttribute('src');img.alt='รูปโปรไฟล์ '+name;img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';photoBox.appendChild(img);}
  else{photoBox.className='profile-photo avatar';photoBox.textContent='IDR';}
- document.getElementById('profileName').textContent=name;
- document.getElementById('profileRank').textContent=rank;
- document.getElementById('profilePosition').textContent=rank;
- document.getElementById('profileId').textContent='MEMBER ID: '+id;
- document.getElementById('profileIdField').textContent=id;
+ const phoneName=document.getElementById('phoneMemberName');if(phoneName)phoneName.textContent=name;
  renderMemberAchievements(index);
  const modal=document.getElementById('memberProfile');
  modal.classList.add('open');
