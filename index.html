@@ -899,7 +899,10 @@ function startIntroFingerprintScan(){
 
 function speakDxraWelcome(onDone){
  const message='ยินดีต้อนรับสู่ ไอคอน ดร้า... ขอต้อนรับทุกคนเข้าสู่ครอบครัวของเรา One Family. One Gang. One IDR.';
- if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){setTimeout(onDone,900);return;}
+ const resumeMusic=!!(ytReady&&ytPlayer&&isPlaying);
+ const musicWasMuted=!!(ytReady&&ytPlayer&&ytPlayer.isMuted());
+ if(resumeMusic)ytPlayer.pauseVideo();
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){setTimeout(()=>{if(resumeMusic){if(musicWasMuted)ytPlayer.mute();else ytPlayer.unMute();ytPlayer.playVideo();}onDone();},900);return;}
  try{
   window.speechSynthesis.cancel();
   const utterance=new SpeechSynthesisUtterance(message);
@@ -909,11 +912,15 @@ function speakDxraWelcome(onDone){
   const femaleVoice=thaiVoices.find(v=>/female|หญิง|kanya|premwadee|nicha|thailand female/i.test(v.name));
   if(femaleVoice)utterance.voice=femaleVoice;else if(thaiVoices.length)utterance.voice=thaiVoices[0];
   let finished=false;
-  const finish=()=>{if(finished)return;finished=true;onDone();};
-  utterance.onend=finish;utterance.onerror=()=>setTimeout(finish,300);
+  const finish=()=>{
+   if(finished)return;finished=true;
+   if(resumeMusic&&ytReady&&ytPlayer){if(musicWasMuted)ytPlayer.mute();else ytPlayer.unMute();ytPlayer.playVideo();}
+   onDone();
+  };
+  utterance.onend=finish;utterance.onerror=finish;
   window.speechSynthesis.speak(utterance);
-  setTimeout(finish,8500);
- }catch(e){setTimeout(onDone,900);}
+  setTimeout(()=>{if(!finished){window.speechSynthesis.cancel();finish();}},15000);
+ }catch(e){if(resumeMusic&&ytReady&&ytPlayer){if(musicWasMuted)ytPlayer.mute();else ytPlayer.unMute();ytPlayer.playVideo();}setTimeout(onDone,900);}
 }
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
