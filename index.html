@@ -228,7 +228,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 .phone-dock{position:absolute;bottom:35px;left:16px;right:16px;min-height:85px;border:1px solid #ffffff30;border-radius:25px;background:#ffffff1c;backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center}
 .phone-dock-line{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:35px;height:3px;border-radius:5px;background:#ffffff80}
 .phone-dock-label{font:700 9px Orbitron;color:#ffffffa8;letter-spacing:3px}
-.phone-home-indicator{position:absolute;z-index:9;bottom:9px;left:50%;transform:translateX(-50%);width:105px;height:4px;border-radius:8px;background:#fff;box-shadow:0 1px 5px #0008}
+.idr-social-screen{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;background:#08090d;color:#fff;border-radius:30px;overflow:hidden;padding:58px 12px 25px}.idr-social-screen.open{display:flex}.idr-social-top{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:0 2px 13px;border-bottom:1px solid #ffffff20}.idr-social-back{border:1px solid #ffffff35;background:#171a22;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700}.idr-social-title{font:800 15px Orbitron,Arial,sans-serif;letter-spacing:1px}.idr-social-sub{font-size:10px;color:#b9bdc8;margin-top:3px}.idr-social-body{flex:1;min-height:0;overflow:auto;padding-top:14px}.idr-social-frame{width:100%;height:100%;min-height:360px;border:0;border-radius:14px;background:#111}.idr-social-profile{background:#11151d;border:1px solid #ffffff20;border-radius:16px;padding:12px;text-align:center}.idr-social-profile blockquote{margin:0 auto!important;max-width:100%!important}.idr-social-openlink{display:inline-flex;margin-top:12px;color:#fff;background:#c51d29;border-radius:12px;padding:10px 15px;text-decoration:none;font-weight:700;font-size:12px}.idr-social-hint{font-size:11px;line-height:1.6;color:#b9bdc8;margin:12px 3px}.phone-home-indicator{position:absolute;z-index:9;bottom:9px;left:50%;transform:translateX(-50%);width:105px;height:4px;border-radius:8px;background:#fff;box-shadow:0 1px 5px #0008}
 @media(max-width:520px){.profile-card.phone-home{width:calc(100vw - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);border-radius:42px}.phone-wallpaper{padding-left:18px;padding-right:18px}.phone-app-grid{margin-top:72px;gap:23px 6px}.phone-app-icon{width:54px;height:54px;border-radius:15px}}
 
 
@@ -729,10 +729,10 @@ body{
     <button class="phone-app" type="button" onclick="showIdrAppNotice('Discord')">
      <span class="phone-app-icon discord-app"><svg viewBox="0 0 48 48"><path fill="white" d="M14 12c6-3 14-3 20 0 4 6 6 13 6 20-4 4-8 6-12 7l-2-4c2-.5 4-1.5 5.5-2.6-5 2.4-10.5 2.4-15.5 0 1.5 1.1 3.5 2.1 5.5 2.6l-2 4c-4-1-8-3-12-7 0-7 2-14 6-20zm5 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm10 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span><span>Discord</span>
     </button>
-    <button class="phone-app" type="button" onclick="showIdrAppNotice('TikTok')">
+    <button class="phone-app" type="button" onclick="openIdrSocialApp('TikTok')">
      <span class="phone-app-icon tiktok-app"><svg viewBox="0 0 48 48"><path fill="white" d="M26 4h6c.5 5 3 8 8 9v6c-4 0-7-1-10-4v16a10 10 0 1 1-10-10v6a4 4 0 1 0 4 4V4z"/></svg></span><span>TikTok</span>
     </button>
-    <button class="phone-app" type="button" onclick="showIdrAppNotice('YouTube')">
+    <button class="phone-app" type="button" onclick="openIdrSocialApp('YouTube')">
      <span class="phone-app-icon youtube-app"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8" fill="white"/><path d="M20 17l12 7-12 7z" fill="#e00000"/></svg></span><span>YouTube</span>
     </button>
    </div>
@@ -740,6 +740,10 @@ body{
     <div class="phone-dock-line"></div>
     <span class="phone-dock-label">ICON DXRA</span>
    </div>
+  </div>
+  <div id="idrSocialScreen" class="idr-social-screen" aria-hidden="true">
+   <div class="idr-social-top"><button class="idr-social-back" type="button" onclick="closeIdrSocialApp()">‹ กลับ</button><div><div class="idr-social-title" id="idrSocialTitle">YouTube</div><div class="idr-social-sub">ICON DXRA · APP</div></div></div>
+   <div class="idr-social-body" id="idrSocialBody"></div>
   </div>
   <div class="phone-home-indicator"></div>
  </div>
@@ -761,6 +765,23 @@ body{
 <div id="cursorGlow"></div><footer><div class="wrap">© <span id="year"></span> ICON DXRA · ONE FAMILY · ONE GANG · ONE IDR</div></footer>
 <script>
 
+function openIdrSocialApp(app){
+ const screen=document.getElementById('idrSocialScreen'),title=document.getElementById('idrSocialTitle'),body=document.getElementById('idrSocialBody');
+ if(!screen||!title||!body)return;
+ title.textContent=app;screen.classList.add('open');screen.setAttribute('aria-hidden','false');
+ if(app==='YouTube'){
+  body.innerHTML='<iframe class="idr-social-frame" title="YouTube ICON DXRA" src="https://www.youtube.com/embed/videoseries?list=UU2Y6pim3aC0-Rajh4uX2g7A&playsinline=1&rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe><p class="idr-social-hint">วิดีโอจากช่อง YouTube ของ ICON DXRA ภายในหน้าจอโทรศัพท์</p><a class="idr-social-openlink" href="https://youtube.com/channel/UC2Y6pim3aC0-Rajh4uX2g7A" target="_blank" rel="noopener">เปิดช่อง YouTube</a>';
+ }else if(app==='TikTok'){
+  body.innerHTML='<div class="idr-social-profile"><div style="font:800 18px Orbitron,Arial,sans-serif">♪ TikTok</div><p style="font-weight:700;margin:8px 0 2px">@idricon.dxra</p><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@idricon.dxra" data-unique-id="idricon.dxra" data-embed-type="creator" style="max-width:100%;min-width:0"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@idricon.dxra">ดูโปรไฟล์ @idricon.dxra บน TikTok</a></section></blockquote></div><p class="idr-social-hint">โปรไฟล์ TikTok แสดงผ่านตัวฝังอย่างเป็นทางการ หากเบราว์เซอร์ไม่รองรับ สามารถเปิดโปรไฟล์จากปุ่มด้านล่างได้</p><a class="idr-social-openlink" href="https://www.tiktok.com/@idricon.dxra" target="_blank" rel="noopener">เปิดโปรไฟล์ TikTok</a>';
+  const old=document.getElementById('idrTikTokEmbedScript');if(old)old.remove();
+  const script=document.createElement('script');script.id='idrTikTokEmbedScript';script.async=true;script.src='https://www.tiktok.com/embed.js';body.appendChild(script);
+ }
+}
+function closeIdrSocialApp(){
+ const screen=document.getElementById('idrSocialScreen'),body=document.getElementById('idrSocialBody');
+ if(screen){screen.classList.remove('open');screen.setAttribute('aria-hidden','true');}
+ if(body)body.innerHTML='';
+}
 function showIdrAppNotice(app){
  const box=document.getElementById('idrAppNotice');
  const title=document.getElementById('idrNoticeTitle');
