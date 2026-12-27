@@ -674,7 +674,8 @@ body{
  <div class="item"><div class="num">03</div><div><h3>STAFF DXRA</h3><p>ทีมงานดูแลและช่วยจัดการภายในครอบครัว ICON DXRA</p></div></div>
  <div class="item"><div class="num">04</div><div><h3>MEMBER</h3><p>สมาชิกครอบครัว ICON DXRA</p></div></div>
 </div></section>
-<section class="page section" id="news"><div class="heading"><div class="kicker">LATEST UPDATE</div><h2>ANNOUNCEMENTS</h2><p>ประกาศข่าวสารจากครอบครัว ICON DXRA</p></div><div class="list">
+<section class="page section" id="news"><div class="heading"><div class="kicker">LATEST UPDATE</div><h2>ANNOUNCEMENTS</h2><p>ประกาศข่าวสารจากครอบครัว ICON DXRA</p></div><div id="discordAnnouncements" class="list" aria-live="polite"><article class="item announcement"><div class="num">DISCORD</div><div><h3>กำลังโหลดประกาศจาก Discord…</h3><p>ระบบจะอัปเดตประกาศจากห้อง IDR โดยอัตโนมัติ</p></div></article></div>
+<div class="list" id="legacyAnnouncements" hidden>
  <article class="item announcement"><div class="num">!</div><div><h3>ยินดีต้อนรับสู่เว็บไซต์ ICON DXRA</h3><p>ติดตามประกาศและข่าวสารของแก๊งได้ที่หน้านี้</p><div class="muted">ประกาศจากทีมงาน</div></div></article>
  <article class="item announcement"><div class="num">🎄</div><div><h3>🎄❤️ MERRY CHRISTMAS 2026 — ICON DXRA ❤️🎄</h3><p>สุขสันต์วันคริสต์มาสนะทุกคน ❤️<br>จากวันแรกจนถึงวันนี้ ICON DXRA เดินทางมาด้วยกันครบ 5 ปี และกำลังก้าวเข้าสู่ปีที่ 6 แล้ว ตลอดเส้นทางที่ผ่านมาเราเจออะไรกันมาเยอะมาก ทั้งวันที่มีความสุข วันที่หัวเราะด้วยกัน วันที่เหนื่อย วันที่มีปัญหา หรือแม้แต่วันที่เกือบจะเดินต่อไม่ไหว<br>มีคนเข้ามา มีคนเดินออกไป มีทั้งความทรงจำและเรื่องราวมากมายที่เกิดขึ้น แต่สิ่งหนึ่งที่ยังคงอยู่คือชื่อของ ICON DXRA<br>ขอบคุณทุกคนที่ยังอยู่ตรงนี้ ขอบคุณที่เป็นส่วนหนึ่งของครอบครัว ขอบคุณทุกเสียงหัวเราะ ทุกความช่วยเหลือ และทุกช่วงเวลาที่เราอยู่ด้วยกัน<br>ปีที่ 6 นี้ ไม่รู้ว่าจะมีอะไรเกิดขึ้นอีกบ้าง แต่ขอให้เรายังคงให้เกียรติ เข้าใจกัน ช่วยเหลือกัน และเดินไปด้วยกันเหมือนที่ผ่านมา<br>สุดท้ายนี้ ขอให้ทุกคนมีความสุขในวันคริสต์มาส สุขภาพแข็งแรง พบเจอแต่สิ่งดี ๆ และขอให้ปีใหม่นี้เป็นปีที่ดีของทุกคน<br><strong>5 YEARS — 6 YEARS</strong><br>ไม่ว่าจะผ่านไปกี่ปี ขอให้เรายังภูมิใจที่ได้เป็นส่วนหนึ่งของ ICON DXRA<br>รักทุกคนครับ ❤️</p><figure class="christmas-announcement-poster"><img src="assets/idr-christmas-cover.png" alt="Merry Christmas 2026 — ICON DXRA 5 Years to 6 Years" loading="lazy"></figure><div class="muted">25/12/69</div></div></article>
 </div></section>
@@ -961,6 +962,29 @@ volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volum
   const button=event.target.closest('button');
   if(button&&!button.disabled)playDxraClick();
  },true);
+})();
+
+
+/* IDR Discord announcements feed */
+(async function loadIdrDiscordAnnouncements(){
+ const root=document.getElementById('discordAnnouncements'); if(!root)return;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const res=await fetch('./announcements.json?ts='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('feed unavailable');
+  const data=await res.json();
+  if(!Array.isArray(data)||!data.length){root.innerHTML='<article class="item announcement"><div class="num">IDR</div><div><h3>ยังไม่มีประกาศจาก Discord</h3><p>เมื่อมีการประกาศในห้อง Discord รายการจะแสดงที่นี่อัตโนมัติ</p></div></article>';return;}
+  root.innerHTML=data.map(m=>{
+   const files=(m.attachments||[]).map(a=>{
+    const url=esc(a.url),name=esc(a.filename||'ไฟล์แนบ');
+    if((a.content_type||'').startsWith('image/'))return '<a href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="'+name+'" loading="lazy" style="display:block;max-width:100%;max-height:420px;border-radius:10px;margin-top:10px"></a>';
+    return '<p><a href="'+url+'" target="_blank" rel="noopener">📎 '+name+'</a></p>';
+   }).join('');
+   const body=esc(m.content||'').replace(/\n/g,'<br>');
+   const stamp=m.timestamp?new Date(m.timestamp).toLocaleString('th-TH'):'';
+   return '<article class="item announcement"><div class="num">!</div><div><h3>'+esc(m.author||'ICON DXRA')+'</h3><p>'+body+'</p>'+files+'<div class="muted">'+esc(stamp)+' · <a href="'+esc(m.url)+'" target="_blank" rel="noopener">เปิดประกาศใน Discord ↗</a></div></div></article>';
+  }).join('');
+ }catch(e){root.innerHTML='<article class="item announcement"><div class="num">!</div><div><h3>ยังเชื่อมต่อ Discord ไม่สำเร็จ</h3><p>โปรดลองใหม่ภายหลัง</p></div></article>';}
 })();
 
 </script>
