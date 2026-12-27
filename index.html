@@ -717,9 +717,9 @@ body{
    <div class="phone-date" id="phoneMemberName">ICON DXRA</div>
    <div class="phone-subtitle">ONE FAMILY · ONE GANG</div>
    <div class="phone-app-grid">
-    <a class="phone-app" id="profileFacebookApp" href="#" target="_blank" rel="noopener noreferrer" style="display:none">
+    <button class="phone-app" id="profileFacebookApp" type="button" onclick="openIdrSocialApp('Facebook')" style="display:none">
      <span class="phone-app-icon facebook-app">f</span><span>Facebook</span>
-    </a>
+    </button>
     <button class="phone-app" type="button" onclick="openMemberGalleryApp()">
      <span class="phone-app-icon photos-app"><span>✿</span></span><span>Photos</span>
     </button>
@@ -766,6 +766,15 @@ body{
 <script>
 
 function openIdrSocialApp(app){
+ if(app==='Facebook'){
+  const memberName=window.idrFacebookName||'ICON DXRA MEMBER';
+  const memberRank=window.idrFacebookRank||'MEMBER';
+  const avatar=window.idrFacebookAvatar||'';
+  const profileUrl=window.idrFacebookUrl||'';
+  const avatarMarkup=avatar?'<img src="'+avatar.replace(/'/g,'%27')+'" alt="รูปโปรไฟล์" style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 16px #0008">':'<div style="width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#253b75,#1877f2);font:900 25px Arial">IDR</div>';
+  body.innerHTML='<div style="background:#e9edf3;color:#18202b;min-height:100%;border-radius:14px;overflow:hidden"><div style="height:108px;background:linear-gradient(120deg,#101c35,#1877f2,#9cb8e9);position:relative"><div style="position:absolute;right:12px;top:12px;color:#fff;font:800 11px Arial">facebook</div></div><div style="padding:0 15px 18px"><div style="margin-top:-44px;position:relative">'+avatarMarkup+'</div><h2 style="font:800 17px Arial;margin:10px 0 3px">'+memberName+'</h2><div style="font:12px Arial;color:#586579">'+memberRank+' · ICON DXRA</div><div style="height:1px;background:#cbd2dc;margin:15px 0"></div><div style="font:700 13px Arial;margin-bottom:8px">โปรไฟล์สมาชิก</div><div style="font:12px/1.6 Arial;color:#465365">โปรไฟล์ Facebook ของสมาชิก ICON DXRA<br>ONE FAMILY · ONE GANG · ONE IDR</div>'+(profileUrl?'<a class="idr-social-openlink" style="background:#1877f2;width:100%;box-sizing:border-box;justify-content:center" href="'+profileUrl+'" target="_blank" rel="noopener">ดูโปรไฟล์ Facebook จริง</a>':'<p style="font:12px Arial;color:#586579">ยังไม่มีลิงก์ Facebook ของสมาชิกคนนี้</p>')+'</div></div><p class="idr-social-hint">นี่คือหน้าโปรไฟล์แสดงผลภายในเว็บไซต์ เนื่องจาก Facebook ไม่อนุญาตให้ฝังหน้าโปรไฟล์ส่วนตัวโดยตรง</p>';
+ }
+
  const screen=document.getElementById('idrSocialScreen'),title=document.getElementById('idrSocialTitle'),body=document.getElementById('idrSocialBody');
  if(!screen||!title||!body)return;
  title.textContent=app;screen.classList.add('open');screen.setAttribute('aria-hidden','false');
@@ -861,7 +870,7 @@ function openMemberProfile(card,index){
  const facebookLink=document.getElementById('profileFacebookLink');
  const facebookApp=document.getElementById('profileFacebookApp');
  if(facebookLink){const url=facebookLinks[index];facebookLink.href=url||'#';facebookLink.style.display=url?'inline-block':'none';}
- if(facebookApp){const url=facebookLinks[index];facebookApp.href=url||'#';facebookApp.style.display=url?'flex':'none';}
+ if(facebookApp){const url=facebookLinks[index];facebookApp.style.display=url?'flex':'none';window.idrFacebookUrl=url||'';window.idrFacebookName=name;window.idrFacebookRank=rank;window.idrFacebookAvatar=photo?.currentSrc||photo?.src||'';}
  const phoneName=document.getElementById('phoneMemberName');if(phoneName){phoneName.textContent=name;phoneName.dataset.memberName=name;}
  const phoneWallpaper=document.querySelector('#memberProfile .phone-wallpaper');
  if(phoneWallpaper){
