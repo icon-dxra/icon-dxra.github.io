@@ -909,8 +909,10 @@ function speakDxraWelcome(onDone){
   utterance.lang='th-TH';utterance.rate=.91;utterance.pitch=1.22;utterance.volume=.82;
   const voices=window.speechSynthesis.getVoices();
   const thaiVoices=voices.filter(v=>/^th(-|_)/i.test(v.lang));
-  const femaleVoice=thaiVoices.find(v=>/female|หญิง|kanya|premwadee|nicha|thailand female/i.test(v.name));
-  if(femaleVoice)utterance.voice=femaleVoice;else if(thaiVoices.length)utterance.voice=thaiVoices[0];
+  const femaleVoice=thaiVoices.find(v=>/female|หญิง|kanya|premwadee|nicha|achara|thailand female/i.test(v.name));
+  const preferredThaiVoice=femaleVoice||thaiVoices.find(v=>/google.*thai|thai.*google|microsoft.*premwadee|premwadee/i.test(v.name));
+  if(preferredThaiVoice)utterance.voice=preferredThaiVoice;
+  else if(thaiVoices.length)utterance.voice=thaiVoices[0];
   let finished=false;
   const finish=()=>{
    if(finished)return;finished=true;
