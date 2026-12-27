@@ -894,9 +894,27 @@ function startIntroFingerprintScan(){
  const stage=document.getElementById('introFingerprintStage'),bar=document.getElementById('introFingerprintBar'),percent=document.getElementById('introFingerprintPercent'),status=document.getElementById('introFingerprintStatus'),button=document.getElementById('introFingerprintButton');
  if(!stage||!bar||!percent||!status||!button)return;
  let value=0;stage.classList.add('scanning');status.textContent='SCANNING IDENTITY...';button.disabled=true;button.innerHTML='SCANNING...';
- introFingerprintTimer=setInterval(()=>{value=Math.min(100,value+5);bar.style.width=value+'%';percent.textContent=value+'%';if(value>=100){clearInterval(introFingerprintTimer);introFingerprintTimer=null;stage.classList.remove('scanning');status.textContent='✓ IDENTITY VERIFIED · ACCESS GRANTED';status.style.color='#55e5a9';button.innerHTML='ACCESS GRANTED ✓';setTimeout(enterIconDxra,900);}},30);
+ introFingerprintTimer=setInterval(()=>{value=Math.min(100,value+5);bar.style.width=value+'%';percent.textContent=value+'%';if(value>=100){clearInterval(introFingerprintTimer);introFingerprintTimer=null;stage.classList.remove('scanning');status.textContent='✓ IDENTITY VERIFIED · ACCESS GRANTED';status.style.color='#55e5a9';button.innerHTML='ACCESS GRANTED ✓';speakDxraWelcome(()=>enterIconDxra());}},30);
 }
 
+function speakDxraWelcome(onDone){
+ const message='ยินดีต้อนรับสู่ ไอคอน ดร้า... ขอต้อนรับทุกคนเข้าสู่ครอบครัวของเรา One Family. One Gang. One IDR.';
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){setTimeout(onDone,900);return;}
+ try{
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(message);
+  utterance.lang='th-TH';utterance.rate=.91;utterance.pitch=1.22;utterance.volume=.82;
+  const voices=window.speechSynthesis.getVoices();
+  const thaiVoices=voices.filter(v=>/^th(-|_)/i.test(v.lang));
+  const femaleVoice=thaiVoices.find(v=>/female|หญิง|kanya|premwadee|nicha|thailand female/i.test(v.name));
+  if(femaleVoice)utterance.voice=femaleVoice;else if(thaiVoices.length)utterance.voice=thaiVoices[0];
+  let finished=false;
+  const finish=()=>{if(finished)return;finished=true;onDone();};
+  utterance.onend=finish;utterance.onerror=()=>setTimeout(finish,300);
+  window.speechSynthesis.speak(utterance);
+  setTimeout(finish,8500);
+ }catch(e){setTimeout(onDone,900);}
+}
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
 const pageUpdateVersions={members:'20261225-3',rank:'20261225-1',news:'20261225-3',activities:'20261225-1',rules:'20261225-1',follow:'20261225-1'};
