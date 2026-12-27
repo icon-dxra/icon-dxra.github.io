@@ -190,7 +190,7 @@ background-size:480px 400px;animation:idrChromeDust 34s linear infinite}
 
 
 /* PHONE PHOTOS APP GALLERY */
-.phone-photos-view{position:relative;z-index:3;margin-top:22px}
+.phone-photos-view{position:relative;z-index:3;margin-top:14px;max-height:calc(100% - 150px);overflow-y:auto;padding-bottom:24px;}position:relative;z-index:3;margin-top:22px}
 .phone-photos-back{border:1px solid #ffffff40;background:#ffffff18;color:#fff;border-radius:20px;padding:8px 14px;font:700 11px Arial,sans-serif;margin-bottom:16px}
 .phone-photos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:58vh;overflow-y:auto;padding:2px}
 .phone-photo-item{border:1px solid #ffffff30;background:#171923;border-radius:10px;padding:0;overflow:hidden;aspect-ratio:1;min-width:0}
@@ -766,24 +766,18 @@ body{
 <script>
 
 function openIdrSocialApp(app){
- if(app==='Facebook'){
-  const memberName=window.idrFacebookName||'ICON DXRA MEMBER';
-  const memberRank=window.idrFacebookRank||'MEMBER';
-  const avatar=window.idrFacebookAvatar||'';
-  const profileUrl=window.idrFacebookUrl||'';
-  const avatarMarkup=avatar?'<img src="'+avatar.replace(/'/g,'%27')+'" alt="รูปโปรไฟล์" style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 16px #0008">':'<div style="width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#253b75,#1877f2);font:900 25px Arial">IDR</div>';
-  body.innerHTML='<div style="background:#e9edf3;color:#18202b;min-height:100%;border-radius:14px;overflow:hidden"><div style="height:108px;background:linear-gradient(120deg,#101c35,#1877f2,#9cb8e9);position:relative"><div style="position:absolute;right:12px;top:12px;color:#fff;font:800 11px Arial">facebook</div></div><div style="padding:0 15px 18px"><div style="margin-top:-44px;position:relative">'+avatarMarkup+'</div><h2 style="font:800 17px Arial;margin:10px 0 3px">'+memberName+'</h2><div style="font:12px Arial;color:#586579">'+memberRank+' · ICON DXRA</div><div style="height:1px;background:#cbd2dc;margin:15px 0"></div><div style="font:700 13px Arial;margin-bottom:8px">โปรไฟล์สมาชิก</div><div style="font:12px/1.6 Arial;color:#465365">โปรไฟล์ Facebook ของสมาชิก ICON DXRA<br>ONE FAMILY · ONE GANG · ONE IDR</div>'+(profileUrl?'<a class="idr-social-openlink" style="background:#1877f2;width:100%;box-sizing:border-box;justify-content:center" href="'+profileUrl+'" target="_blank" rel="noopener">ดูโปรไฟล์ Facebook จริง</a>':'<p style="font:12px Arial;color:#586579">ยังไม่มีลิงก์ Facebook ของสมาชิกคนนี้</p>')+'</div></div><p class="idr-social-hint">นี่คือหน้าโปรไฟล์แสดงผลภายในเว็บไซต์ เนื่องจาก Facebook ไม่อนุญาตให้ฝังหน้าโปรไฟล์ส่วนตัวโดยตรง</p>';
- }
-
  const screen=document.getElementById('idrSocialScreen'),title=document.getElementById('idrSocialTitle'),body=document.getElementById('idrSocialBody');
  if(!screen||!title||!body)return;
- title.textContent=app;screen.classList.add('open');screen.setAttribute('aria-hidden','false');
- if(app==='YouTube'){
-  body.innerHTML='<div class="idr-social-profile"><div style="font:800 17px Orbitron,Arial,sans-serif">ICON DXRA</div><p style="font-size:11px;color:#b9bdc8;margin:5px 0 13px">YOUTUBE CHANNEL · OFFICIAL VIDEO</p><div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden"><iframe title="วิดีโอ YouTube ICON DXRA" src="https://www.youtube-nocookie.com/embed/OK9iqPre-kY?playsinline=1&rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div><p style="font-size:12px;font-weight:700;margin:12px 0 3px">วิดีโอจากช่อง ICON DXRA</p><p style="font-size:10px;color:#aeb4c2;margin:0">แตะปุ่มเล่นเพื่อรับชมภายในหน้าโทรศัพท์</p></div><p class="idr-social-hint">เปิดวิดีโอโดยตรงภายในแอปจำลอง หากเจ้าของวิดีโอปิดการฝังไว้ YouTube จะไม่อนุญาตให้เล่นที่นี่</p><a class="idr-social-openlink" href="https://youtube.com/channel/UC2Y6pim3aC0-Rajh4uX2g7A" target="_blank" rel="noopener">ดูช่อง YouTube ICON DXRA</a>';
+ title.textContent=app;body.innerHTML='';screen.classList.add('open');screen.setAttribute('aria-hidden','false');
+ if(app==='Facebook'){
+  const memberName=window.idrFacebookName||'ICON DXRA MEMBER',memberRank=window.idrFacebookRank||'MEMBER',avatar=window.idrFacebookAvatar||'',profileUrl=window.idrFacebookUrl||'';
+  const avatarMarkup=avatar?'<img src="'+avatar.replace(/'/g,'%27')+'" alt="รูปโปรไฟล์" style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 16px #0008">':'<div style="width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#253b75,#1877f2);font:900 25px Arial">IDR</div>';
+  body.innerHTML='<div style="background:#e9edf3;color:#18202b;min-height:100%;border-radius:14px;overflow:hidden"><div style="height:108px;background:linear-gradient(120deg,#101c35,#1877f2,#9cb8e9);position:relative"><div style="position:absolute;right:12px;top:12px;color:#fff;font:800 11px Arial">facebook</div></div><div style="padding:0 15px 18px"><div style="margin-top:-44px;position:relative">'+avatarMarkup+'</div><h2 style="font:800 17px Arial;margin:10px 0 3px">'+memberName+'</h2><div style="font:12px Arial;color:#586579">'+memberRank+' · ICON DXRA</div><div style="height:1px;background:#cbd2dc;margin:15px 0"></div><div style="font:700 13px Arial;margin-bottom:8px">โปรไฟล์สมาชิก</div><div style="font:12px/1.6 Arial;color:#465365">โปรไฟล์ Facebook ของสมาชิก ICON DXRA<br>ONE FAMILY · ONE GANG · ONE IDR</div>'+(profileUrl?'<a class="idr-social-openlink" style="background:#1877f2;width:100%;box-sizing:border-box;justify-content:center" href="'+profileUrl+'" target="_blank" rel="noopener">ดูโปรไฟล์ Facebook จริง</a>':'<p style="font:12px Arial;color:#586579">ยังไม่มีลิงก์ Facebook ของสมาชิกคนนี้</p>')+'</div></div><p class="idr-social-hint">หน้าโปรไฟล์แสดงผลภายในเว็บไซต์ Facebook ไม่อนุญาตให้ฝังหน้าโปรไฟล์ส่วนตัวโดยตรง</p>';
+ }else if(app==='YouTube'){
+  body.innerHTML='<div class="idr-social-profile"><div style="font:800 17px Orbitron,Arial,sans-serif">ICON DXRA</div><p style="font-size:11px;color:#b9bdc8;margin:5px 0 13px">YOUTUBE CHANNEL · OFFICIAL VIDEO</p><div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden"><iframe title="วิดีโอ YouTube ICON DXRA" src="https://www.youtube-nocookie.com/embed/OK9iqPre-kY?playsinline=1&rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div><p style="font-size:12px;font-weight:700;margin:12px 0 3px">วิดีโอจากช่อง ICON DXRA</p></div><p class="idr-social-hint">หากเจ้าของวิดีโอปิดการฝัง YouTube จะไม่อนุญาตให้เล่นที่นี่</p><a class="idr-social-openlink" href="https://youtube.com/channel/UC2Y6pim3aC0-Rajh4uX2g7A" target="_blank" rel="noopener">ดูช่อง YouTube ICON DXRA</a>';
  }else if(app==='TikTok'){
-  body.innerHTML='<div class="idr-social-profile"><div style="font:800 18px Orbitron,Arial,sans-serif">♪ TikTok</div><p style="font-weight:700;margin:8px 0 2px">@idricon.dxra</p><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@idricon.dxra" data-unique-id="idricon.dxra" data-embed-type="creator" style="max-width:100%;min-width:0"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@idricon.dxra">ดูโปรไฟล์ @idricon.dxra บน TikTok</a></section></blockquote></div><p class="idr-social-hint">โปรไฟล์ TikTok แสดงผ่านตัวฝังอย่างเป็นทางการ หากเบราว์เซอร์ไม่รองรับ สามารถเปิดโปรไฟล์จากปุ่มด้านล่างได้</p><a class="idr-social-openlink" href="https://www.tiktok.com/@idricon.dxra" target="_blank" rel="noopener">เปิดโปรไฟล์ TikTok</a>';
-  const old=document.getElementById('idrTikTokEmbedScript');if(old)old.remove();
-  const script=document.createElement('script');script.id='idrTikTokEmbedScript';script.async=true;script.src='https://www.tiktok.com/embed.js';body.appendChild(script);
+  body.innerHTML='<div class="idr-social-profile"><div style="font:800 18px Orbitron,Arial,sans-serif">♪ TikTok</div><p style="font-weight:700;margin:8px 0 2px">@idricon.dxra</p><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@idricon.dxra" data-unique-id="idricon.dxra" data-embed-type="creator" style="max-width:100%;min-width:0"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@idricon.dxra">ดูโปรไฟล์ @idricon.dxra บน TikTok</a></section></blockquote></div><p class="idr-social-hint">หากตัวฝังไม่แสดง สามารถเปิดโปรไฟล์จากปุ่มด้านล่างได้</p><a class="idr-social-openlink" href="https://www.tiktok.com/@idricon.dxra" target="_blank" rel="noopener">เปิดโปรไฟล์ TikTok</a>';
+  const old=document.getElementById('idrTikTokEmbedScript');if(old)old.remove();const script=document.createElement('script');script.id='idrTikTokEmbedScript';script.async=true;script.src='https://www.tiktok.com/embed.js';body.appendChild(script);
  }
 }
 function closeIdrSocialApp(){
@@ -820,28 +814,20 @@ function openAchievementImage(src){const box=document.getElementById('achievemen
 function closeAchievementImage(){const box=document.getElementById('achievementLightbox');if(box){box.classList.remove('open');box.querySelector('img').src='';}}
 function renderMemberAchievements(index){const gallery=document.getElementById('achievementGallery');const empty=document.getElementById('achievementEmpty');if(!gallery||!empty)return;gallery.replaceChildren();const images=memberAchievements[index]||[];empty.style.display=images.length?'none':'block';images.forEach((src,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','ดูภาพผลงาน '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ภาพผลงานสมาชิก '+(i+1);img.loading='lazy';btn.appendChild(img);btn.addEventListener('click',()=>openAchievementImage(src));gallery.appendChild(btn);});}
 function openMemberGalleryApp(){
- const wall=document.querySelector('#memberProfile .phone-wallpaper');
- if(!wall)return;
- wall.querySelector('.phone-date').textContent='PHOTOS';
- wall.querySelector('.phone-subtitle').textContent='MEMBER GALLERY';
- wall.querySelector('.phone-app-grid').style.display='none';
- wall.querySelector('.phone-dock').style.display='none';
- let view=document.getElementById('phonePhotosView');
- if(!view){
-  view=document.createElement('div');view.id='phonePhotosView';view.className='phone-photos-view';
-  wall.appendChild(view);
- }
- const images=memberAchievements[window.currentProfileIndex]||[];
+ const wall=document.querySelector('#memberProfile .phone-wallpaper');if(!wall)return;
+ closeIdrSocialApp();
+ wall.querySelector('.phone-date').textContent='PHOTOS';wall.querySelector('.phone-subtitle').textContent='MEMBER GALLERY';
+ wall.querySelector('.phone-app-grid').style.display='none';wall.querySelector('.phone-dock').style.display='none';
+ let view=document.getElementById('phonePhotosView');if(!view){view=document.createElement('div');view.id='phonePhotosView';view.className='phone-photos-view';wall.appendChild(view);}
+ const own=memberAchievements[window.currentProfileIndex]||[];
+ const all=Object.values(memberAchievements).flat();
+ const images=own.length?own:all;
  view.replaceChildren();
- const back=document.createElement('button');back.type='button';back.className='phone-photos-back';back.textContent='‹  HOME';
- back.addEventListener('click',closeMemberGalleryApp);view.appendChild(back);
+ const back=document.createElement('button');back.type='button';back.className='phone-photos-back';back.textContent='‹  HOME';back.addEventListener('click',closeMemberGalleryApp);view.appendChild(back);
+ const heading=document.createElement('div');heading.style.cssText='color:#fff;font:700 11px Arial,sans-serif;margin:0 0 10px';heading.textContent=own.length?'รูปผลงานของสมาชิก':'อัลบั้มรูปผลงาน ICON DXRA';view.appendChild(heading);
  const grid=document.createElement('div');grid.className='phone-photos-grid';view.appendChild(grid);
  if(!images.length){const empty=document.createElement('p');empty.className='phone-photos-empty';empty.textContent='ยังไม่มีรูปภาพในอัลบั้ม';grid.appendChild(empty);return;}
- images.forEach((src,i)=>{
-  const item=document.createElement('button');item.type='button';item.className='phone-photo-item';item.setAttribute('aria-label','เปิดรูปที่ '+(i+1));
-  const img=document.createElement('img');img.src=src;img.alt='ภาพผลงาน '+(i+1);img.loading='eager';
-  item.appendChild(img);item.addEventListener('click',()=>openAchievementImage(src));grid.appendChild(item);
- });
+ images.forEach((src,i)=>{const item=document.createElement('button');item.type='button';item.className='phone-photo-item';item.setAttribute('aria-label','เปิดรูปที่ '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ภาพผลงาน '+(i+1);img.loading='eager';img.onerror=function(){item.style.display='none';};item.appendChild(img);item.addEventListener('click',()=>openAchievementImage(src));grid.appendChild(item);});
 }
 function closeMemberGalleryApp(){
  const wall=document.querySelector('#memberProfile .phone-wallpaper');if(!wall)return;
