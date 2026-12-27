@@ -819,14 +819,12 @@ function openMemberGalleryApp(){
  wall.querySelector('.phone-date').textContent='PHOTOS';wall.querySelector('.phone-subtitle').textContent='MEMBER GALLERY';
  wall.querySelector('.phone-app-grid').style.display='none';wall.querySelector('.phone-dock').style.display='none';
  let view=document.getElementById('phonePhotosView');if(!view){view=document.createElement('div');view.id='phonePhotosView';view.className='phone-photos-view';wall.appendChild(view);}
- const own=memberAchievements[window.currentProfileIndex]||[];
- const all=Object.values(memberAchievements).flat();
- const images=own.length?own:all;
+ const images=memberAchievements[window.currentProfileIndex]||[];
  view.replaceChildren();
  const back=document.createElement('button');back.type='button';back.className='phone-photos-back';back.textContent='‹  HOME';back.addEventListener('click',closeMemberGalleryApp);view.appendChild(back);
- const heading=document.createElement('div');heading.style.cssText='color:#fff;font:700 11px Arial,sans-serif;margin:0 0 10px';heading.textContent=own.length?'รูปผลงานของสมาชิก':'อัลบั้มรูปผลงาน ICON DXRA';view.appendChild(heading);
+ const heading=document.createElement('div');heading.style.cssText='color:#fff;font:700 11px Arial,sans-serif;margin:0 0 10px';heading.textContent='รูปผลงานของสมาชิก';view.appendChild(heading);
  const grid=document.createElement('div');grid.className='phone-photos-grid';view.appendChild(grid);
- if(!images.length){const empty=document.createElement('p');empty.className='phone-photos-empty';empty.textContent='ยังไม่มีรูปภาพในอัลบั้ม';grid.appendChild(empty);return;}
+ if(!images.length){const empty=document.createElement('p');empty.className='phone-photos-empty';empty.textContent='สมาชิกคนนี้ยังไม่มีรูปภาพ';grid.appendChild(empty);return;}
  images.forEach((src,i)=>{const item=document.createElement('button');item.type='button';item.className='phone-photo-item';item.setAttribute('aria-label','เปิดรูปที่ '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ภาพผลงาน '+(i+1);img.loading='eager';img.onerror=function(){item.style.display='none';};item.appendChild(img);item.addEventListener('click',()=>openAchievementImage(src));grid.appendChild(item);});
 }
 function closeMemberGalleryApp(){
