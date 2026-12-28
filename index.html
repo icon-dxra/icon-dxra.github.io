@@ -591,6 +591,12 @@ body{
 }
 
 
+
+/* IDR COMMAND DOSSIER PROFILE */
+#memberProfile{padding:18px;background:rgba(0,0,0,.88)}
+.idr-command-profile{position:relative;display:grid;grid-template-columns:245px minmax(0,1fr);width:min(1240px,96vw);max-height:94vh;overflow:auto;border:1px solid #a92530;background:linear-gradient(130deg,#111218,#050609 65%);box-shadow:0 25px 100px #000,0 0 45px #ed202b25;color:#f5f5f7}
+.idr-profile-sidebar{padding:22px 14px;border-right:1px solid #84232c;background:linear-gradient(180deg,#17171d,#08090d)}.idr-side-title{font:700 14px Orbitron,sans-serif;padding:0 5px 16px;border-bottom:1px solid #ffffff20}.idr-side-title b{float:right;color:#ff3948}.idr-side-foot{font:9px Orbitron;letter-spacing:1px;color:#9b9da5;margin:20px 4px}.idr-profile-member{display:flex;align-items:center;gap:10px;width:100%;padding:10px 7px;margin-top:7px;text-align:left;color:#eee;background:#ffffff06;border:1px solid #ffffff12;border-radius:7px;cursor:pointer}.idr-profile-member.active{border-color:#ed2637;background:#e51d2c18}.idr-profile-member img,.idr-mini-avatar{width:39px;height:39px;object-fit:cover;border-radius:50%;border:1px solid #bd3440}.idr-profile-member small{display:block;color:#ff5964;font-size:9px;margin-top:3px}.idr-profile-main{padding:28px 32px 20px;min-width:0}.idr-profile-kicker,.idr-profile-eyebrow{font:10px Orbitron,sans-serif;letter-spacing:3px;color:#f04450}.idr-profile-kicker span{color:#858792}.idr-profile-top{display:grid;grid-template-columns:minmax(210px,34%) 1fr;gap:28px;margin-top:18px;align-items:center}.idr-profile-portrait{position:relative;height:390px;max-height:48vh;min-height:260px;border:1px solid #a92b36;padding:7px;background:linear-gradient(145deg,#3a1017,#08090d);box-shadow:0 10px 35px #000}.idr-profile-portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;background:#111}.idr-portrait-mark{position:absolute;bottom:13px;left:16px;font:italic 900 28px Orbitron;color:#fff;text-shadow:2px 2px #c21c2b}.idr-profile-info h2{font:800 clamp(24px,4vw,42px) Orbitron,sans-serif;margin:9px 0 12px;overflow-wrap:anywhere}.idr-profile-rank{display:inline-block;padding:8px 18px;border:1px solid #e52a39;border-radius:4px;background:#a916251c;color:#ff6871;font:700 12px Orbitron;letter-spacing:1px}.idr-profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}.idr-profile-facts div{padding:12px;background:#ffffff08;border:1px solid #ffffff16}.idr-profile-facts small{display:block;color:#9b9da7;font-size:10px;margin-bottom:5px}.idr-profile-facts b{font-size:13px;overflow-wrap:anywhere}.idr-online{color:#76d99a}.idr-profile-quote{font:italic 13px Orbitron;color:#d7d7dc;letter-spacing:1px;margin:20px 0}.idr-profile-actions{display:flex;flex-wrap:wrap;gap:9px}.idr-profile-actions button{padding:10px 14px;border:1px solid #9e2833;background:#170a0d;color:#fff;border-radius:4px;cursor:pointer}.idr-profile-lower{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:22px}.idr-profile-lower section{padding:16px;border:1px solid #ffffff1b;background:#ffffff06;min-width:0}.idr-profile-lower h3{margin:0 0 12px;color:#ff5864;font-size:13px}.idr-profile-lower p{font-size:13px;line-height:1.8;color:#c9c9ce;margin:0}.idr-profile-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.idr-gallery-placeholder{grid-column:1/-1;padding:25px;text-align:center;color:#777;font:10px Orbitron;letter-spacing:2px;border:1px dashed #ffffff25}.idr-profile-footer{text-align:center;padding-top:18px;margin-top:18px;border-top:1px solid #ffffff20;color:#aeb0b8;font:10px Orbitron;letter-spacing:2px}.idr-profile-footer span{color:#f33;margin:0 12px}.idr-command-close{position:fixed!important;top:calc((100vh - min(94vh,900px))/2 + 10px)!important;right:calc((100vw - min(1240px,96vw))/2 + 10px)!important;z-index:1100!important}.profile-card.phone-home{display:none}.profile-card.phone-home.idr-phone-open{display:block;position:fixed;z-index:1200;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media(max-width:700px){#memberProfile{padding:5px}.idr-command-profile{grid-template-columns:1fr;width:100%;max-height:98vh}.idr-profile-sidebar{padding:12px;border-right:0;border-bottom:1px solid #84232c}.idr-profile-sidebar #idrProfileMemberList{display:flex;overflow-x:auto;gap:6px}.idr-profile-member{min-width:145px;margin:7px 0 0}.idr-side-foot{display:none}.idr-profile-main{padding:19px 14px}.idr-profile-top{grid-template-columns:115px 1fr;gap:13px}.idr-profile-portrait{height:190px;min-height:190px}.idr-profile-info h2{font-size:19px}.idr-profile-facts{gap:6px;margin-top:12px}.idr-profile-facts div{padding:8px}.idr-profile-facts b{font-size:11px}.idr-profile-lower{grid-template-columns:1fr}.idr-profile-gallery{grid-template-columns:repeat(3,1fr)}.idr-command-close{top:8px!important;right:8px!important;position:absolute!important}}
 </style>
 </head>
 <body>
@@ -704,7 +710,26 @@ body{
 
 <div id="achievementLightbox" role="dialog" aria-modal="true" aria-label="ดูภาพผลงาน" onclick="if(event.target===this)closeAchievementImage()"><button type="button" aria-label="ปิดภาพ" onclick="closeAchievementImage()">×</button><img src="" alt="ภาพผลงานสมาชิก"></div>
 
-<div id="memberProfile" role="dialog" aria-hidden="true" aria-modal="true" aria-label="โทรศัพท์สมาชิก ICON DXRA" onclick="if(event.target===this)closeMemberProfile()">
+<div id="memberProfile" role="dialog" aria-hidden="true" aria-modal="true" aria-label="โปรไฟล์สมาชิก ICON DXRA" onclick="if(event.target===this)closeMemberProfile()">
+ <div class="idr-command-profile" id="idrCommandProfile">
+ <aside class="idr-profile-sidebar"><div class="idr-side-title">สมาชิกทั้งหมด <b id="idrProfileCount">08</b></div><div id="idrProfileMemberList"></div><div class="idr-side-foot">HOUSE OF ICON DXRA FAMILY</div></aside>
+ <main class="idr-profile-main">
+  <div class="idr-profile-kicker">ICON DXRA <span> / MEMBER DOSSIER</span></div>
+  <div class="idr-profile-top">
+   <div class="idr-profile-portrait"><img id="idrProfilePortrait" src="" alt="รูปสมาชิก"><div class="idr-portrait-mark">IDR</div></div>
+   <div class="idr-profile-info">
+    <div class="idr-profile-eyebrow">MEMBER PROFILE</div><h2 id="idrProfileName">ICON DXRA</h2>
+    <div class="idr-profile-rank" id="idrProfileRank">MEMBER</div>
+    <div class="idr-profile-facts"><div><small>ชื่อในเมือง</small><b id="idrProfileRealName">—</b></div><div><small>สังกัด</small><b>ICON DXRA</b></div><div><small>สมาชิก ID</small><b id="idrProfileId">IDR-001</b></div><div><small>สถานะ</small><b class="idr-online">● FAMILY MEMBER</b></div></div>
+    <p class="idr-profile-quote">ONE FAMILY · ONE GANG · ONE IDR</p>
+    <div class="idr-profile-actions"><button onclick="openMemberGalleryApp()">▧ ดูแกลเลอรี</button><button onclick="document.querySelector('.profile-card.phone-home').classList.add('idr-phone-open')">▣ แอปสมาชิก</button></div>
+   </div>
+  </div>
+  <div class="idr-profile-lower"><section><h3>✦ เกี่ยวกับสมาชิก</h3><p id="idrProfileBio">สมาชิกครอบครัว ICON DXRA พร้อมเดินทางและสร้างความทรงจำไปด้วยกัน</p></section><section><h3>▧ แกลเลอรีภาพ</h3><div class="idr-profile-gallery" id="idrProfileGallery"><div class="idr-gallery-placeholder">ICON DXRA FAMILY</div></div></section></div>
+  <div class="idr-profile-footer">DXRA OF LEGEND <span>✦</span> LOYALTY · RESPECT · UNITY</div>
+ </main><button class="profile-close idr-command-close" type="button" aria-label="ปิดโปรไฟล์" onclick="closeMemberProfile()">×</button>
+</div>
+
  <div class="profile-card phone-home">
   <div class="phone-island"></div>
   <div class="phone-status"><span id="profilePhoneTime">09:41</span><span>● ● ● ▰</span></div>
@@ -851,6 +876,28 @@ function openMemberProfile(card,index){
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
  const photo=card.querySelector('img.member-photo');
  const id='IDR-'+String(index+1).padStart(3,'0');
+ const profileList=document.getElementById('idrProfileMemberList');
+ if(profileList){
+  profileList.innerHTML='';
+  document.querySelectorAll('#members .member').forEach((item,i)=>{
+   const nm=item.querySelector('.member-name')?.textContent.trim()||'ICON DXRA';
+   const rk=item.querySelector('.role')?.textContent.trim()||'MEMBER';
+   const im=item.querySelector('img.member-photo');
+   const btn=document.createElement('button');btn.type='button';btn.className='idr-profile-member'+(i===index?' active':'');
+   const pic=im?'<img src="'+im.src+'" alt="">':'<span class="idr-mini-avatar">IDR</span>';
+   btn.innerHTML=pic+'<span>'+nm+'<small>'+rk+'</small></span>';
+   btn.onclick=()=>openMemberProfile(item,i);profileList.appendChild(btn);
+  });
+  const count=document.getElementById('idrProfileCount');if(count)count.textContent=String(profileList.children.length).padStart(2,'0');
+ }
+ const set=(key,value)=>{const el=document.getElementById(key);if(el)el.textContent=value;};
+ set('idrProfileName',name);set('idrProfileRank',rank);set('idrProfileId',id);
+ set('idrProfileRealName',name.split('_')[0]);
+ const portrait=document.getElementById('idrProfilePortrait');
+ if(portrait){portrait.src=photo?.currentSrc||photo?.src||'';portrait.style.display=photo?'block':'none';}
+ const gallery=document.getElementById('idrProfileGallery');
+ if(gallery){gallery.innerHTML='';if(photo){const im=document.createElement('img');im.src=photo.currentSrc||photo.src;im.alt=name;im.style.cssText='width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #9e2833';gallery.appendChild(im);}else gallery.innerHTML='<div class="idr-gallery-placeholder">ICON DXRA FAMILY</div>';}
+
  window.currentProfileIndex=index;
  const facebookLinks={0:'https://www.facebook.com/profile.php?id=61596836124485',1:'https://www.facebook.com/profile.php?id=61597634011261',2:'https://www.facebook.com/profile.php?id=61571041126423',3:'https://www.facebook.com/Realzen.18',6:'https://www.facebook.com/witchayada.film',4:'https://www.facebook.com/dx.best.2024',7:'https://www.facebook.com/weerapong.kaewwee'};
  const facebookLink=document.getElementById('profileFacebookLink');
