@@ -652,6 +652,43 @@ body{
 .idr-command-profile{background-image:linear-gradient(130deg,rgba(8,9,14,.91),rgba(5,6,9,.94)),var(--idr-member-wallpaper,none)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 @media(max-width:700px){.idr-social-screen{inset:8px!important;padding:18px 12px!important;border-radius:10px!important}}
 
+
+/* COMPACT MEMBER PROFILE — centered card with breathing room */
+#memberProfile{padding:4vh 0!important;align-items:center!important;justify-content:center!important}
+.idr-command-profile{
+ width:min(900px,88vw)!important;
+ max-width:900px!important;
+ max-height:84vh!important;
+ min-height:0!important;
+ margin:auto!important;
+ overflow-y:auto!important;
+ border-radius:12px!important;
+}
+.idr-profile-main{padding:18px 22px 14px!important}
+.idr-profile-top{gap:17px!important}
+.idr-profile-portrait{height:245px!important;max-height:34vh!important;min-height:160px!important}
+.idr-profile-apps{margin-top:12px!important;padding:12px!important}
+.idr-profile-lower{margin-top:12px!important}
+.idr-command-close{right:calc((100vw - min(900px,88vw))/2 - 12px)!important;top:calc((100vh - min(84vh,780px))/2 - 12px)!important}
+@media(max-width:700px){
+ #memberProfile{padding:6vh 0!important}
+ .idr-command-profile{width:92vw!important;max-width:92vw!important;max-height:86vh!important;min-height:0!important;border-radius:10px!important}
+ .idr-profile-main{padding:14px 12px 12px!important}
+ .idr-profile-top{grid-template-columns:minmax(95px,29%) minmax(0,1fr)!important;gap:10px!important}
+ .idr-profile-portrait{height:165px!important;min-height:145px!important;max-height:24vh!important}
+ .idr-profile-info h2{font-size:clamp(15px,3.8vw,21px)!important}
+ .idr-profile-facts{gap:5px!important}
+ .idr-profile-facts>div{padding:8px!important}
+ .idr-profile-apps{margin-top:9px!important;padding:8px!important}
+ .idr-inline-app-grid{gap:4px!important}
+ .idr-inline-app-grid button{padding:6px 1px!important;font-size:8px!important}
+ .idr-app-icon{width:32px!important;height:32px!important}
+ .idr-profile-lower{margin-top:9px!important;gap:7px!important}
+ .idr-profile-lower section{padding:8px!important}
+ .idr-profile-main .idr-profile-footer{padding:12px 2px!important}
+ .idr-command-close{top:calc(6vh - 14px)!important;right:calc(4vw - 7px)!important}
+}
+
 </style>
 </head>
 <body>
