@@ -693,6 +693,11 @@ body{
 .idr-inline-app-grid .idr-app-icon{display:grid!important;place-items:center!important;overflow:hidden!important}
 .idr-inline-app-grid .idr-app-icon svg{display:block!important;width:72%!important;height:72%!important}
 .idr-inline-app-grid .photos-app{background:#fff!important}.idr-inline-app-grid .facebook-app{background:#0866ff!important}.idr-inline-app-grid .discord-app{background:#5865f2!important}.idr-inline-app-grid .instagram-app{background:linear-gradient(135deg,#833ab4,#e1306c 52%,#fcb045)!important}.idr-inline-app-grid .tiktok-app{background:#050505!important}.idr-inline-app-grid .youtube-app{background:#ff0033!important}
+
+/* Visible exit control for opened member apps */
+.idr-social-top{display:flex!important;align-items:center!important;gap:14px!important}
+.idr-social-exit{margin-left:auto!important;flex:0 0 auto!important;border:1px solid #8e303a!important;background:#171015!important;color:#ff7b84!important;border-radius:8px!important;padding:9px 14px!important;font:700 12px Orbitron,Arial,sans-serif!important;cursor:pointer!important}
+.idr-social-exit:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -866,7 +871,7 @@ body{
    </div>
   </div>
   <div id="idrSocialScreen" class="idr-social-screen" aria-hidden="true">
-   <div class="idr-social-top"><button class="idr-social-back" type="button" onclick="closeIdrSocialApp()">‹ กลับ</button><div><div class="idr-social-title" id="idrSocialTitle">YouTube</div><div class="idr-social-sub">ICON DXRA · APP</div></div></div>
+   <div class="idr-social-top"><button class="idr-social-back" type="button" onclick="closeIdrSocialApp()">‹ กลับ</button><div><div class="idr-social-title" id="idrSocialTitle">YouTube</div><div class="idr-social-sub">ICON DXRA · APP</div></div><button class="idr-social-exit" type="button" onclick="closeIdrSocialApp()" aria-label="ออกจากแอป">× ออก</button></div>
    <div class="idr-social-body" id="idrSocialBody"></div>
   </div>
   <div class="phone-home-indicator"></div>
