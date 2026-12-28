@@ -605,6 +605,45 @@ body{
 \n/* INLINE MEMBER APPS — NO PHONE FRAME */
 .idr-profile-apps{margin-top:18px;padding:16px;border:1px solid #ffffff20;background:linear-gradient(110deg,#171015,#0b0c11);border-left:3px solid #c32635}.idr-apps-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.idr-apps-heading span{font:700 11px Orbitron,sans-serif;letter-spacing:2px;color:#ff5965}.idr-apps-heading small{font:9px Orbitron,sans-serif;color:#858792;letter-spacing:1px}.idr-inline-app-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.idr-inline-app-grid button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 4px;border:1px solid #ffffff14;border-radius:8px;background:#ffffff08;color:#e9e9ed;font-size:11px;cursor:pointer;transition:.2s}.idr-inline-app-grid button:hover{transform:translateY(-3px);border-color:#d02a39;background:#c51c2b18}.idr-app-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;color:white;font:800 23px Arial,sans-serif;font-style:normal;box-shadow:0 5px 16px #0008}.idr-app-icon.photos-app{background:linear-gradient(145deg,#ffcf68,#ec4a73,#6e64dd)}.idr-app-icon.facebook-app{background:#1877f2}.idr-app-icon.discord-app{background:#5865f2}.idr-app-icon.instagram-app{background:linear-gradient(135deg,#7542c8,#e1306c,#ff9b42)}.idr-app-icon.tiktok-app{background:#101014;border:1px solid #555}.idr-app-icon.youtube-app{background:#e62117}.profile-card.phone-home{display:none!important}.profile-card.phone-home.idr-phone-open{display:none!important}
 @media(max-width:700px){.idr-inline-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.idr-apps-heading{align-items:flex-start;flex-direction:column}.idr-app-icon{width:39px;height:39px}}
+
+/* FINAL DOSSIER LAYOUT — match the supplied reference, no member sidebar */
+#memberProfile{padding:12px;background:rgba(0,0,0,.92)}
+.idr-command-profile{
+ display:block!important;
+ width:min(1240px,96vw)!important;
+ max-width:1240px!important;
+ max-height:94vh!important;
+ overflow-y:auto!important;
+ margin:0 auto!important;
+ grid-template-columns:minmax(0,1fr)!important;
+}
+.idr-profile-sidebar{display:none!important}
+.idr-profile-main{width:100%!important;min-width:0!important;padding:24px 28px 18px!important}
+.idr-profile-top{grid-template-columns:minmax(190px,30%) minmax(0,1fr)!important;gap:22px!important}
+.idr-profile-portrait{height:320px!important;max-height:42vh!important;min-height:220px!important}
+.idr-inline-app-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.idr-profile-lower{grid-template-columns:.85fr 1.15fr!important}
+.idr-profile-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.idr-command-close{right:calc((100vw - min(1240px,96vw))/2 + 10px)!important;top:calc((100vh - min(94vh,900px))/2 + 10px)!important}
+@media(max-width:700px){
+ #memberProfile{padding:5px!important}
+ .idr-command-profile{width:100%!important;max-height:98vh!important}
+ .idr-profile-main{padding:18px 14px 16px!important}
+ .idr-profile-top{grid-template-columns:minmax(112px,31%) minmax(0,1fr)!important;gap:13px!important}
+ .idr-profile-portrait{height:205px!important;min-height:185px!important}
+ .idr-profile-info h2{font-size:clamp(17px,4.2vw,25px)!important}
+ .idr-profile-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .idr-profile-lower{grid-template-columns:.85fr 1.15fr!important;gap:9px!important}
+ .idr-profile-lower section{padding:10px!important}
+ .idr-profile-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .idr-inline-app-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+ .idr-inline-app-grid button{padding:8px 2px!important;font-size:9px!important}
+ .idr-app-icon{width:38px!important;height:38px!important}
+ .idr-profile-apps{padding:11px!important;margin-top:14px!important}
+ .idr-profile-main .idr-profile-footer{font-size:9px!important;letter-spacing:1px!important}
+ .idr-command-close{top:8px!important;right:8px!important}
+}
+
 </style>
 </head>
 <body>
