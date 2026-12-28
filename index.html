@@ -644,6 +644,14 @@ body{
  .idr-command-close{top:8px!important;right:8px!important}
 }
 
+
+/* FIX: app viewer is a full-screen overlay independent from the hidden phone mockup */
+.idr-social-screen{position:fixed!important;inset:4vh 4vw!important;z-index:5000!important;display:none;flex-direction:column;background:#08090d!important;color:#fff;border:1px solid #8d2934;border-radius:12px!important;overflow:hidden;padding:22px 18px!important;box-shadow:0 20px 90px #000e}
+.idr-social-screen.open{display:flex!important}
+.idr-social-body{min-height:0;overflow:auto;flex:1}
+.idr-command-profile{background-image:linear-gradient(130deg,rgba(8,9,14,.91),rgba(5,6,9,.94)),var(--idr-member-wallpaper,none)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+@media(max-width:700px){.idr-social-screen{inset:8px!important;padding:18px 12px!important;border-radius:10px!important}}
+
 </style>
 </head>
 <body>
@@ -844,6 +852,8 @@ body{
 function openIdrSocialApp(app){
  const screen=document.getElementById('idrSocialScreen'),title=document.getElementById('idrSocialTitle'),body=document.getElementById('idrSocialBody');
  if(!screen||!title||!body)return;
+ /* Move the app viewer outside the hidden legacy phone container so profile app buttons work without showing a phone. */
+ if(screen.parentElement!==document.body)document.body.appendChild(screen);
  title.textContent=app;body.innerHTML='';screen.classList.add('open');screen.setAttribute('aria-hidden','false');
  if(app==='Photos'){
   const images=memberAchievements[window.currentProfileIndex]||[];
@@ -852,7 +862,7 @@ function openIdrSocialApp(app){
   if(!images.length){grid.innerHTML='<div class="idr-gallery-placeholder">สมาชิกคนนี้ยังไม่มีรูปภาพ</div>';}
   else images.forEach((src,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='idr-inline-photo';const img=document.createElement('img');img.src=src;img.alt='ภาพสมาชิก '+(i+1);btn.appendChild(img);btn.onclick=()=>openAchievementImage(src);grid.appendChild(btn);});
  }else if(app==='Instagram'){
-  body.innerHTML='<div class="idr-social-profile"><div style="font:800 18px Orbitron,Arial">◎ Instagram</div><p style="font-size:12px;color:#c5c6ce;line-height:1.8">ยังไม่มีการผูกบัญชี Instagram ของสมาชิกในระบบ จึงยังไม่สามารถแสดงโปรไฟล์จริงได้</p><div class="idr-gallery-placeholder">INSTAGRAM ACCOUNT NOT LINKED</div></div>';
+  body.innerHTML='<div class="idr-social-profile"><div style="font:800 18px Orbitron,Arial">◎ Instagram</div><p style="font-size:12px;color:#c5c6ce;line-height:1.8">Instagram · ICON DXRA</p><div class="idr-gallery-placeholder">เปิดบัญชี Instagram</div><a class="idr-social-openlink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">เปิด Instagram ↗</a></div>';
  }else if(app==='Facebook'){
   const memberName=window.idrFacebookName||'ICON DXRA MEMBER',memberRank=window.idrFacebookRank||'MEMBER',avatar=window.idrFacebookAvatar||'',profileUrl=window.idrFacebookUrl||'';
   const safe=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -862,7 +872,7 @@ function openIdrSocialApp(app){
   const memberName=window.idrDiscordMemberName||'ICON DXRA MEMBER',memberRank=window.idrDiscordMemberRank||'MEMBER',avatar=window.idrDiscordMemberAvatar||'',userId=window.idrDiscordUserId||'';
   const safe=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const avatarMarkup=avatar?'<img src="'+safe(avatar)+'" alt="รูปโปรไฟล์สมาชิก" style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #5865f2">':'<div style="width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#5865f2;font:900 25px Arial">IDR</div>';
-  body.innerHTML='<div style="background:#232428;color:#fff;min-height:100%;border-radius:14px;padding:18px;box-sizing:border-box;text-align:center"><div style="font:900 22px Arial;color:#fff;margin:5px 0 20px">Discord</div>'+avatarMarkup+'<h2 style="font:800 17px Arial;margin:12px 0 4px">'+safe(memberName)+'</h2><div style="font:12px Arial;color:#b5bac1">'+safe(memberRank)+' · ICON DXRA</div><p style="font:12px/1.6 Arial;color:#b5bac1;margin:18px 0">โปรไฟล์ Discord ของสมาชิก</p>'+(userId?'<a class="idr-social-openlink" style="background:#5865f2;width:100%;box-sizing:border-box;justify-content:center" href="https://discord.com/users/'+safe(userId)+'" target="_blank" rel="noopener noreferrer">เปิดโปรไฟล์ Discord จริง ↗</a>':'<p style="font:12px Arial;color:#b5bac1">ยังไม่มี User ID ของสมาชิกคนนี้</p>')+'</div><p class="idr-social-hint">กดปุ่มเพื่อเปิดโปรไฟล์จริงใน Discord</p>';
+  body.innerHTML='<div style="background:#232428;color:#fff;min-height:100%;border-radius:14px;padding:18px;box-sizing:border-box;text-align:center"><div style="font:900 22px Arial;color:#fff;margin:5px 0 20px">Discord</div>'+avatarMarkup+'<h2 style="font:800 17px Arial;margin:12px 0 4px">'+safe(memberName)+'</h2><div style="font:12px Arial;color:#b5bac1">'+safe(memberRank)+' · ICON DXRA</div><p style="font:12px/1.6 Arial;color:#b5bac1;margin:18px 0">โปรไฟล์ Discord ของสมาชิก</p>'+(userId?'<a class="idr-social-openlink" style="background:#5865f2;width:100%;box-sizing:border-box;justify-content:center" href="https://discord.com/users/'+safe(userId)+'" target="_blank" rel="noopener noreferrer">เปิดโปรไฟล์ Discord จริง ↗</a>':'<a class="idr-social-openlink" style="background:#5865f2;width:100%;box-sizing:border-box;justify-content:center" href="https://discord.gg/WTm3hpC96" target="_blank" rel="noopener noreferrer">เข้า Discord แก๊ง ↗</a>')+'</div><p class="idr-social-hint">กดปุ่มเพื่อเปิดโปรไฟล์จริงใน Discord</p>';
  }else if(app==='YouTube'){
   body.innerHTML='<div class="idr-social-profile"><div style="font:800 17px Orbitron,Arial,sans-serif">ICON DXRA</div><p style="font-size:11px;color:#b9bdc8;margin:5px 0 13px">YOUTUBE CHANNEL · OFFICIAL VIDEO</p><div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden"><iframe title="วิดีโอ YouTube ICON DXRA" src="https://www.youtube-nocookie.com/embed/OK9iqPre-kY?playsinline=1&rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div><p style="font-size:12px;font-weight:700;margin:12px 0 3px">วิดีโอจากช่อง ICON DXRA</p></div><p class="idr-social-hint">หากเจ้าของวิดีโอปิดการฝัง YouTube จะไม่อนุญาตให้เล่นที่นี่</p><a class="idr-social-openlink" href="https://youtube.com/channel/UC2Y6pim3aC0-Rajh4uX2g7A" target="_blank" rel="noopener">ดูช่อง YouTube ICON DXRA</a>';
  }else if(app==='TikTok'){
@@ -957,6 +967,8 @@ function openMemberProfile(card,index){
  set('idrProfileName',name);set('idrProfileRank',rank);set('idrProfileId',id);
  set('idrProfileRealName',name.split('_')[0]);
  const portrait=document.getElementById('idrProfilePortrait');
+ const profileModal=document.getElementById('memberProfile');
+ if(profileModal){const wallpaperUrl=photo?.currentSrc||photo?.src||'';if(wallpaperUrl){profileModal.querySelector('.idr-command-profile')?.style.setProperty('--idr-member-wallpaper', 'url("'+wallpaperUrl.replace(/"/g,'%22')+'")');}else{profileModal.querySelector('.idr-command-profile')?.style.removeProperty('--idr-member-wallpaper');}}
  if(portrait){portrait.src=photo?.currentSrc||photo?.src||'';portrait.style.display=photo?'block':'none';}
  const gallery=document.getElementById('idrProfileGallery');
  if(gallery){gallery.innerHTML='';if(photo){const im=document.createElement('img');im.src=photo.currentSrc||photo.src;im.alt=name;im.style.cssText='width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #9e2833';gallery.appendChild(im);}else gallery.innerHTML='<div class="idr-gallery-placeholder">ICON DXRA FAMILY</div>';}
@@ -990,7 +1002,7 @@ function openMemberProfile(card,index){
  document.body.style.overflow='hidden';
  document.querySelector('.profile-close').focus();
 }
-function closeMemberProfile(){const modal=document.getElementById('memberProfile');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function closeMemberProfile(){closeIdrSocialApp();const modal=document.getElementById('memberProfile');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 document.querySelectorAll('#members .member').forEach(card=>{card.setAttribute('aria-label','กดเพื่อเปิดโปรไฟล์ '+(card.querySelector('.member-name')?.textContent||'สมาชิก'));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAchievementImage();closeMemberProfile();}});
 
