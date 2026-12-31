@@ -899,6 +899,17 @@ footer{border-color:#292929;color:#858585}
 .idr-social-screen.discord-open .idr-social-top{display:none!important}
 .idr-social-screen.discord-open .idr-social-body{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;width:min(100%,540px)!important;height:auto!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:transparent!important}
 .idr-social-screen.discord-open .idr-discord-dialog{width:min(100%,540px)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 48px)!important;flex:none!important;overflow:auto!important}
+/* Discord modal repair: fixed backdrop + compact responsive card */
+#idrSocialScreen.discord-open{position:fixed!important;inset:0!important;z-index:99999!important;display:none;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;margin:0!important;padding:18px!important;overflow:auto!important;border:0!important;border-radius:0!important;background:rgba(4,5,8,.58)!important;backdrop-filter:blur(13px)!important;-webkit-backdrop-filter:blur(13px)!important}
+#idrSocialScreen.discord-open.open{display:flex!important}
+#idrSocialScreen.discord-open .idr-social-top{display:none!important}
+#idrSocialScreen.discord-open .idr-social-body{display:flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;width:min(100%,480px)!important;max-width:480px!important;height:auto!important;max-height:calc(100dvh - 36px)!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#idrSocialScreen.discord-open .idr-discord-dialog{display:block!important;position:relative!important;flex:none!important;width:100%!important;max-width:480px!important;min-height:0!important;max-height:calc(100dvh - 36px)!important;overflow:auto!important;margin:0!important;padding:26px 24px 24px!important;border:1px solid #ffffffb8!important;border-radius:22px!important;background:#f4f4f5!important;color:#111318!important;box-shadow:0 22px 80px #000b!important}
+#idrSocialScreen.discord-open .idr-discord-heading{display:flex!important;align-items:center!important;gap:13px!important;padding-right:48px!important;color:#15161a!important;font:700 22px Kanit,Arial,sans-serif!important}
+#idrSocialScreen.discord-open .idr-discord-close{top:18px!important;right:18px!important;width:40px!important;height:40px!important}
+#idrSocialScreen.discord-open .idr-discord-join{min-height:46px!important}
+@media(max-width:560px){#idrSocialScreen.discord-open{padding:14px!important}#idrSocialScreen.discord-open .idr-social-body{width:100%!important;max-width:420px!important;max-height:calc(100dvh - 28px)!important}#idrSocialScreen.discord-open .idr-discord-dialog{max-height:calc(100dvh - 28px)!important;padding:22px 18px 20px!important;border-radius:19px!important}#idrSocialScreen.discord-open .idr-discord-heading{font-size:20px!important}}
+
 /* Banner repair: fill the complete frame cleanly on desktop and mobile */
 .idr-profile-banner{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:300px!important;padding:22px!important;background:#090c0b!important}
 .idr-profile-bg{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;z-index:-1!important;pointer-events:none!important}
@@ -1169,6 +1180,8 @@ function closeIdrSocialApp(){
  if(screen){screen.classList.remove('open','discord-open');screen.setAttribute('aria-hidden','true');}
  if(body)body.innerHTML='';
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeIdrSocialApp();});
+document.addEventListener('click',function(e){const screen=document.getElementById('idrSocialScreen');if(screen&&screen.classList.contains('discord-open')&&e.target===screen)closeIdrSocialApp();});
 function showIdrAppNotice(app){
  const box=document.getElementById('idrAppNotice');
  const title=document.getElementById('idrNoticeTitle');
