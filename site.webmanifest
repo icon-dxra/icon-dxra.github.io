@@ -1,0 +1,17 @@
+{
+  "name": "ICON DXRA",
+  "short_name": "IDR",
+  "description": "HOUSE OF ICON DXRA FAMILY",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a0b",
+  "theme_color": "#090a0b",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
