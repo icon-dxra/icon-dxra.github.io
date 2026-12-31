@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09090b"><title>ICON DXRA | One Family · One Gang · One IDR</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="เว็บไซต์ครอบครัว ICON DXRA รวมข่าวสาร สมาชิก กิจกรรม กฎแก๊ง และช่องทางชุมชน Legend of RolePlay">
+<meta name="theme-color" content="#090a0b"><meta name="color-scheme" content="dark">
+<meta property="og:type" content="website"><meta property="og:title" content="ICON DXRA | One Family · One Gang · One IDR"><meta property="og:description" content="HOUSE OF ICON DXRA FAMILY · LOYALTY · RESPECT · UNITY">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="manifest" href="./site.webmanifest"><link rel="apple-touch-icon" href="./assets/idr-5year-logo.webp">
+<title>ICON DXRA | One Family · One Gang · One IDR</title>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#08090c;--panel:#12141a;--panel2:#191c24;--red:#c8ff35;--silver:#d9dce2;--muted:#9da3ae;--line:#ffffff18}
@@ -775,6 +779,39 @@ body{background:#090a0b!important;background-image:radial-gradient(ellipse at 50
 @media(max-width:620px){.idr-dashboard{padding-top:13px}.idr-profile-banner{min-height:235px;padding:15px;border-radius:20px}.idr-banner-content{gap:13px;margin:25px 0 18px}.idr-brand-avatar{width:84px;height:84px;flex-basis:84px}.idr-banner-copy h1{font-size:clamp(22px,6vw,34px)}.idr-banner-copy p{font-size:11px}.idr-banner-stats{font-size:8px;gap:5px}.idr-banner-bottom{font-size:8px}.idr-dashboard-grid{gap:9px}.idr-dash-card{padding:13px 10px;gap:9px;border-radius:15px}.idr-dash-icon{width:35px;height:35px;flex-basis:35px;font-size:16px}.idr-dash-copy strong{font-size:12px}.idr-dash-copy em{font-size:9px}.idr-dash-copy small{font-size:7px}.idr-dash-arrow{font-size:15px}}
 @media(max-width:390px){.idr-dashboard-grid{grid-template-columns:1fr}.idr-dash-card{padding:14px}.idr-dash-copy strong{font-size:14px}}
 
+/* PHOTOS APP — COMPACT CENTERED WINDOW */
+.idr-social-screen{
+ position:fixed!important;inset:50% auto auto 50%!important;
+ transform:translate(-50%,-50%);
+ width:min(92vw,440px)!important;
+ height:min(66vh,560px)!important;
+ max-height:calc(100dvh - 110px)!important;
+ min-height:280px;
+ padding:20px 12px 16px!important;
+ border:1px solid #c8ff3566;
+ border-radius:22px!important;
+ background:linear-gradient(155deg,#151820 0%,#08090d 75%)!important;
+ box-shadow:0 24px 80px #000e,0 0 0 100vmax #020307c9,0 0 30px #c8ff3522;
+}
+.idr-social-screen.open{display:flex}
+.idr-social-top{padding-bottom:10px!important}
+.idr-social-body{padding-top:10px!important}
+.idr-social-profile{padding:10px!important;border-radius:12px!important}
+.idr-gallery-placeholder{padding:16px 8px!important;font-size:9px!important;letter-spacing:1.5px!important}
+@media(max-width:520px){
+ .idr-social-screen{width:min(90vw,390px)!important;height:min(58vh,460px)!important;max-height:calc(100dvh - 130px)!important;min-height:250px;padding:16px 10px 13px!important;border-radius:18px!important}
+}
+
+/* Final production polish */
+html{scroll-padding-top:115px}
+body{overflow-x:hidden}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:2px solid #c8ff35;outline-offset:3px}
+img{max-width:100%}
+.idr-social-strip a:hover{border-color:#c8ff35;background:#c8ff3515}
+.idr-dash-card:focus-visible{outline:2px solid #c8ff35;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -1167,7 +1204,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const toggle=document.getElementById('musicToggle'),mute=document.getElementById('musicMute'),volume=document.getElementById('musicVolume'),status=document.getElementById('musicStatus'),disc=document.getElementById('musicDisc');
 let ytPlayer=null,ytReady=false,isMuted=false,isPlaying=false;
 function syncMusic(){toggle.textContent=isPlaying?'Ⅱ':'▶';toggle.setAttribute('aria-label',isPlaying?'หยุดเพลง':'เล่นเพลง');disc.classList.toggle('playing',isPlaying);if(ytReady)status.textContent=isPlaying?'กำลังเล่นเพลงจาก YouTube':'หยุดเล่นเพลง';}
-function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('youtubeMusicPlayer',{height:'200',width:'200',videoId:'OK9iqPre-kY',playerVars:{autoplay:1,controls:1,loop:1,playlist:'OK9iqPre-kY',start:9,playsinline:1,rel:0},events:{onReady:function(e){ytReady=true;isMuted=false;e.target.unMute();e.target.setVolume(Number(volume.value));e.target.seekTo(9,true);e.target.playVideo();status.textContent='กำลังเริ่มเล่นเพลงพร้อมเสียง...';},onAutoplayBlocked:function(){status.textContent='เบราว์เซอร์บล็อกเสียงอัตโนมัติ · แตะหน้าจอเพื่อเปิดเพลง';},onStateChange:function(e){isPlaying=e.data===YT.PlayerState.PLAYING;syncMusic();if(isPlaying){isMuted=ytPlayer.isMuted();mute.textContent=isMuted?'×':'♫';status.textContent=isMuted?'กำลังเล่นเพลง · ปิดเสียงอยู่':'กำลังเล่นเพลงพร้อมเสียง';}},onError:function(){status.textContent='ไม่สามารถเล่นวิดีโอนี้ได้';}}});}
+function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('youtubeMusicPlayer',{height:'200',width:'200',videoId:'vmqE5G5YsW4',playerVars:{autoplay:1,controls:1,loop:1,playlist:'vmqE5G5YsW4',start:100,playsinline:1,rel:0},events:{onReady:function(e){ytReady=true;isMuted=false;e.target.unMute();e.target.setVolume(Number(volume.value));e.target.seekTo(100,true);e.target.playVideo();status.textContent='กำลังเริ่มเล่นเพลงพร้อมเสียง...';},onAutoplayBlocked:function(){status.textContent='เบราว์เซอร์บล็อกเสียงอัตโนมัติ · แตะหน้าจอเพื่อเปิดเพลง';},onStateChange:function(e){isPlaying=e.data===YT.PlayerState.PLAYING;syncMusic();if(isPlaying){isMuted=ytPlayer.isMuted();mute.textContent=isMuted?'×':'♫';status.textContent=isMuted?'กำลังเล่นเพลง · ปิดเสียงอยู่':'กำลังเล่นเพลงพร้อมเสียง';}},onError:function(){status.textContent='ไม่สามารถเล่นวิดีโอนี้ได้';}}});}
 window.onYouTubeIframeAPIReady=onYouTubeIframeAPIReady;
 const ytApi=document.createElement('script');ytApi.src='https://www.youtube.com/iframe_api';document.head.appendChild(ytApi);
 document.addEventListener('pointerdown',function firstUserGesture(){if(!ytReady)return;document.removeEventListener('pointerdown',firstUserGesture);if(!isPlaying){isMuted=false;ytPlayer.unMute();ytPlayer.setVolume(Number(volume.value));ytPlayer.seekTo(9,true);ytPlayer.playVideo();mute.textContent='♫';status.textContent='กำลังเปิดเพลงพร้อมเสียง';}},{once:true});
@@ -1243,27 +1280,3 @@ volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volum
 
 </script>
 </body></html>
-
-
-/* PHOTOS APP — COMPACT CENTERED WINDOW */
-.idr-social-screen{
- position:fixed!important;inset:50% auto auto 50%!important;
- transform:translate(-50%,-50%);
- width:min(92vw,440px)!important;
- height:min(66vh,560px)!important;
- max-height:calc(100dvh - 110px)!important;
- min-height:280px;
- padding:20px 12px 16px!important;
- border:1px solid #c8ff3566;
- border-radius:22px!important;
- background:linear-gradient(155deg,#151820 0%,#08090d 75%)!important;
- box-shadow:0 24px 80px #000e,0 0 0 100vmax #020307c9,0 0 30px #c8ff3522;
-}
-.idr-social-screen.open{display:flex}
-.idr-social-top{padding-bottom:10px!important}
-.idr-social-body{padding-top:10px!important}
-.idr-social-profile{padding:10px!important;border-radius:12px!important}
-.idr-gallery-placeholder{padding:16px 8px!important;font-size:9px!important;letter-spacing:1.5px!important}
-@media(max-width:520px){
- .idr-social-screen{width:min(90vw,390px)!important;height:min(58vh,460px)!important;max-height:calc(100dvh - 130px)!important;min-height:250px;padding:16px 10px 13px!important;border-radius:18px!important}
-}
