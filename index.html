@@ -1656,3 +1656,11 @@ volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volum
 </script>
 <button id="idrBackButton" type="button" onclick="if(history.state&&history.state.idrPage){history.back()}else{showPage('home')}" aria-label="ย้อนกลับ" hidden><b>←</b> กลับหน้าก่อน</button>
 </body></html>
+
+/* BLURRED BACKDROP FOR EVERY MEMBER APP */
+.idr-social-screen.open{
+ background:rgba(8,9,13,.62)!important;
+ -webkit-backdrop-filter:blur(18px)!important;
+ backdrop-filter:blur(18px)!important;
+}
+@media(max-width:700px){.idr-social-screen.open{-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}}
