@@ -11,8 +11,8 @@
   "theme_color": "#090a0b",
   "icons": [
     {
-      "src": "./icon-dxra-app.jpg?v=2",
-      "sizes": "256x256",
+      "src": "./icon-dxra-app.jpg?v=3",
+      "sizes": "128x128",
       "type": "image/jpeg",
       "purpose": "any maskable"
     }
