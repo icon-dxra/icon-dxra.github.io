@@ -812,6 +812,53 @@ img{max-width:100%}
 .idr-dash-card:focus-visible{outline:2px solid #c8ff35;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Reference-matched layout: lungtoi mobile dashboard */
+:root{--bg:#0b0b0b;--panel:#171719;--panel2:#202023;--red:#c8f52e;--muted:#a0a0a0;--line:#ffffff16}
+body{background:#0b0b0b!important;color:#f5f5f5}
+body:before,body:after{display:none!important}
+.top{background:#0b0b0b!important;border:0!important;backdrop-filter:none!important}
+.brandbar{height:46px}.brand{font:800 14px Kanit,sans-serif;letter-spacing:1px}
+.tabs{padding:0 0 8px;gap:6px}.tab{border-radius:22px;padding:8px 12px;background:#19191b;border-color:#29292b;color:#aaa}.tab.active{background:#c8f52e;color:#101010;border-color:#c8f52e;box-shadow:none}
+main.wrap{width:min(100% - 28px,720px)}
+.idr-dashboard{padding:8px 0 10px}
+.idr-profile-banner{min-height:190px;border-radius:24px;padding:15px;border:1px solid #ffffff12;background:linear-gradient(110deg,#242a31,#151719 65%,#20252a);box-shadow:none}
+.idr-banner-art{opacity:.6}
+.idr-banner-top{display:none}
+.idr-banner-content{gap:15px;margin:18px 0 15px}
+.idr-brand-avatar{width:100px;height:100px;flex:0 0 100px;border:3px solid #c8f52e;box-shadow:0 0 0 6px #c8f52e22}
+.idr-banner-copy .kicker{font:700 10px Kanit;letter-spacing:1px;color:#c8f52e}
+.idr-banner-copy h1{font:800 clamp(25px,7vw,38px) Kanit;letter-spacing:0;margin:0}
+.idr-banner-copy p{font-size:13px;letter-spacing:0;margin:1px 0 4px}
+.idr-banner-stats{font-size:9px;letter-spacing:.3px}
+.idr-banner-bottom{font-size:9px;border-top:1px solid #ffffff18;padding-top:9px}
+.idr-dashboard-grid{grid-template-columns:1fr;gap:10px;margin:12px 0}
+.idr-dash-card{min-height:82px;padding:13px 15px;gap:16px;border-radius:20px;background:#171719;border:1px solid #29292b;box-shadow:none}
+.idr-dash-card.idr-feature-card{border:1px solid #849d37;background:linear-gradient(110deg,#25271d,#171719 75%)}
+.idr-dash-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:#c8f52e18;color:#d6ff54;font-size:22px}
+.idr-dash-copy small{font:600 9px Kanit;letter-spacing:1px;color:#9a9a9a}
+.idr-dash-copy strong{font:700 16px Kanit;color:#f4f4f4}
+.idr-dash-copy em{font:400 11px Kanit;color:#a6a6a6}
+.idr-dash-arrow{width:38px;height:38px;border-radius:50%;background:#242426;color:#fff;display:grid;place-items:center}
+.idr-social-strip{margin-top:12px;border-radius:18px;background:#171719;border-color:#29292b}
+.idr-social-strip span{color:#c8f52e}
+.weekly-section,.dxra-extra{display:none!important}
+.panel,.social,.item{backdrop-filter:none!important}
+.panel{background:#18181a;border:1px solid #2a2a2c;box-shadow:none}
+.item{background:#19191b;border:1px solid #29292b}
+.social{background:#18181a;border:1px solid #29292b}
+footer{border-color:#292929;color:#858585}
+@media(max-width:620px){
+ main.wrap{width:calc(100% - 28px)}
+ .idr-profile-banner{min-height:185px;border-radius:22px}
+ .idr-banner-content{margin:18px 0 14px}
+ .idr-brand-avatar{width:86px;height:86px;flex-basis:86px}
+ .idr-banner-copy h1{font-size:clamp(23px,7vw,34px)}
+ .idr-dashboard-grid{grid-template-columns:1fr;gap:9px}
+ .idr-dash-card{min-height:78px;padding:12px 14px;border-radius:19px}
+ .idr-dash-copy strong{font-size:15px}
+}
+
 </style>
 </head>
 <body>
