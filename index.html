@@ -1128,6 +1128,9 @@ footer{border-color:#292929;color:#858585}
 @media(prefers-reduced-motion:reduce){#memberProfile .idr-command-profile{animation:none!important}}
 
 
+
+/* FIX: remove blocking biometric welcome overlay so the website opens directly */
+#idrIntro{display:none!important;visibility:hidden!important;pointer-events:none!important}
 /* FULL-VIEWPORT BLURRED BACKDROP FOR EVERY MEMBER APP */
 .idr-social-screen.open:not(.discord-open){
  position:fixed!important;
