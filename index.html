@@ -930,6 +930,34 @@ footer{border-color:#292929;color:#858585}
 @media(max-width:620px){.idr-profile-banner{min-height:240px!important;padding:16px!important;border-radius:20px!important}.idr-profile-bg{object-position:center!important}.idr-banner-content{gap:12px!important;margin:20px 0 16px!important}.idr-brand-avatar{width:76px!important;height:76px!important;flex-basis:76px!important}.idr-banner-copy h1{font-size:clamp(22px,7vw,34px)!important}}
 
 
+
+/* WELCOME HERO refresh */
+.idr-dashboard{padding:24px 0 18px}
+.idr-profile-banner{min-height:350px;padding:24px 28px;border-radius:26px;border:1px solid rgba(200,255,53,.38);background-position:center 48%;background-size:cover;box-shadow:0 24px 65px rgba(0,0,0,.58),0 0 35px rgba(200,255,53,.08)}
+.idr-profile-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:0}
+.idr-profile-banner:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,5,5,.88) 0%,rgba(3,5,5,.56) 48%,rgba(3,5,5,.18) 100%),linear-gradient(0deg,rgba(3,5,5,.78),transparent 45%,rgba(3,5,5,.22))}
+.idr-banner-art{z-index:1;background:radial-gradient(ellipse at 78% 25%,rgba(200,255,53,.15),transparent 40%),linear-gradient(120deg,transparent 35%,rgba(255,255,255,.04),transparent 75%)}
+.idr-banner-top,.idr-banner-content,.idr-banner-bottom{z-index:2}
+.idr-banner-content{gap:24px;margin:42px 0 38px}
+.idr-brand-avatar{width:128px;height:128px;flex-basis:128px;border-color:#d6ff55;background:rgba(5,7,6,.82);box-shadow:0 0 0 8px rgba(200,255,53,.12),0 0 42px rgba(200,255,53,.25)}
+.idr-banner-copy h1{font-size:clamp(32px,6vw,56px);letter-spacing:2px;text-shadow:0 4px 22px #000}
+.idr-banner-copy p{font-size:14px;letter-spacing:1.5px;color:#e0e5d7}
+.idr-banner-copy .kicker{font-size:11px;text-shadow:0 2px 10px #000}
+.idr-banner-stats{font-size:10px;gap:10px}
+.idr-banner-bottom{padding-top:16px;font-size:10px}
+.idr-dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.idr-dash-card{min-height:92px;padding:16px;border-radius:17px;background:linear-gradient(145deg,rgba(35,39,34,.96),rgba(10,13,11,.98));border-color:rgba(255,255,255,.1)}
+.idr-dash-card:focus-visible,.idr-social-strip a:focus-visible,.idr-social-strip button:focus-visible{outline:2px solid #c8ff35;outline-offset:3px}
+.idr-dash-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0009,0 0 22px #c8ff3514}
+.idr-dash-icon{width:46px;height:46px;flex-basis:46px;border-radius:15px}
+.idr-dash-copy strong{font-size:14px}
+.idr-dash-copy em{font-size:10px}
+.idr-social-strip{margin-top:5px;padding:17px 18px;border-radius:17px;background:linear-gradient(120deg,rgba(24,28,23,.98),rgba(10,12,11,.98));border-color:rgba(200,255,53,.16)}
+.idr-social-strip a,.idr-social-strip button{transition:background .2s,border-color .2s,transform .2s}
+.idr-social-strip a:hover,.idr-social-strip button:hover{background:#c8ff3517;border-color:#c8ff3580;transform:translateY(-2px)}
+@media(max-width:760px){.idr-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.idr-profile-banner{min-height:330px;padding:18px}.idr-banner-content{margin:38px 0 34px;gap:16px}.idr-brand-avatar{width:100px;height:100px;flex-basis:100px}}
+@media(max-width:520px){.idr-profile-banner{min-height:310px;padding:15px;border-radius:20px;background-position:center}.idr-profile-banner:after{background:linear-gradient(90deg,rgba(3,5,5,.78),rgba(3,5,5,.42)),linear-gradient(0deg,rgba(3,5,5,.8),transparent 55%)}.idr-banner-content{align-items:flex-start;flex-direction:column;gap:12px;margin:30px 0 28px}.idr-brand-avatar{width:78px;height:78px;flex-basis:78px;border-width:2px}.idr-banner-copy h1{font-size:clamp(28px,9vw,40px);letter-spacing:1px}.idr-banner-copy p{font-size:11px}.idr-banner-stats{font-size:8px;gap:6px}.idr-banner-bottom{font-size:8px;letter-spacing:.5px}.idr-online-chip,.idr-year-chip{font-size:9px;padding:6px 9px}.idr-dashboard-grid{gap:9px}.idr-dash-card{min-height:82px;padding:11px 9px;gap:8px;border-radius:14px}.idr-dash-icon{width:36px;height:36px;flex-basis:36px;font-size:16px;border-radius:11px}.idr-dash-copy small{font-size:7px;letter-spacing:.6px}.idr-dash-copy strong{font-size:12px}.idr-dash-copy em{font-size:9px}.idr-dash-arrow{font-size:15px}.idr-social-strip{gap:7px;padding:13px}.idr-social-strip a{font-size:10px;padding:7px 10px}}
+
 </style>
 </head>
 <body>
