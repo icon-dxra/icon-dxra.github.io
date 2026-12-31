@@ -1493,6 +1493,16 @@ footer{border-color:#292929;color:#858585}
   .idr-reveal.idr-from-left.idr-visible,.idr-reveal.idr-from-right.idr-visible{transform:translate3d(0,0,0)}
 }
 @media(prefers-reduced-motion:reduce){.idr-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
+
+/* FIX: keep announcements, rules and contact content crisp (no glass/reveal blur). */
+#news .idr-reveal,#news .idr-reveal.idr-from-left,#news .idr-reveal.idr-from-right,
+#rules .idr-reveal,#rules .idr-reveal.idr-from-left,#rules .idr-reveal.idr-from-right,
+#follow .idr-reveal,#follow .idr-reveal.idr-from-left,#follow .idr-reveal.idr-from-right{
+  filter:none!important;
+}
+#news .panel,#news .item,#rules .panel,#rules .item,#follow .panel,#follow .item,#follow .social{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
 </style>
 <style>
 /* ICON DXRA SIMPLE MEMBER PROFILE */
