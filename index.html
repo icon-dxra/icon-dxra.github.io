@@ -2075,6 +2075,7 @@ function showPage(id,options={}){
   if(location.hash!==nextHash)history.pushState({idrPage:id},'',nextHash);
  }
  window.scrollTo({top:0,behavior:'smooth'});
+ if(window.replayIdrReveal)window.replayIdrReveal(activePage);
 }
 window.addEventListener('popstate',()=>{
  const id=location.hash.replace(/^#/,'');
