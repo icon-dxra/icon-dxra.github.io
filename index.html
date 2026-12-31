@@ -902,6 +902,14 @@ footer{border-color:#292929;color:#858585}
 /* Remove the READY / fingerprint intro screen completely */
 #idrIntro{display:none!important;visibility:hidden!important;pointer-events:none!important}
 
+
+/* Discord popup final fix: prevent inherited phone/app layout from clipping the dialog */
+#idrSocialScreen.discord-open{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:16px!important;overflow:hidden!important;background:rgba(3,4,8,.62)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+#idrSocialScreen.discord-open .idr-social-body{display:block!important;position:relative!important;box-sizing:border-box!important;flex:none!important;width:min(100%,390px)!important;max-width:390px!important;height:auto!important;max-height:calc(100dvh - 32px)!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important;border:0!important}
+#idrSocialScreen.discord-open .idr-discord-dialog{display:block!important;position:relative!important;box-sizing:border-box!important;width:100%!important;max-width:390px!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 32px)!important;margin:0!important;padding:24px 20px 22px!important;overflow:auto!important;border:1px solid #d6d6d6!important;border-radius:20px!important;background:#f4f4f5!important;color:#15161a!important;box-shadow:0 24px 80px rgba(0,0,0,.55)!important}
+#idrSocialScreen.discord-open .idr-discord-heading{color:#15161a!important}
+@media(max-width:480px){#idrSocialScreen.discord-open{padding:14px!important}#idrSocialScreen.discord-open .idr-social-body,#idrSocialScreen.discord-open .idr-discord-dialog{width:min(100%,360px)!important;max-width:360px!important}#idrSocialScreen.discord-open .idr-discord-dialog{padding:22px 18px 20px!important}}
+
 /* Discord modal repair: fixed backdrop + compact responsive card */
 #idrSocialScreen.discord-open{position:fixed!important;inset:0!important;z-index:99999!important;display:none;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;margin:0!important;padding:18px!important;overflow:auto!important;border:0!important;border-radius:0!important;background:rgba(4,5,8,.58)!important;backdrop-filter:blur(13px)!important;-webkit-backdrop-filter:blur(13px)!important}
 #idrSocialScreen.discord-open.open{display:flex!important}
