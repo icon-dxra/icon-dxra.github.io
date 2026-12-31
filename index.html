@@ -20,6 +20,9 @@ main{min-height:65vh}.page{display:none;animation:fade .25s ease}.page.active{di
 footer{border-top:1px solid var(--line);padding:25px 0;color:#828792;font-size:12px;text-align:center}.edit-note{font-size:12px;color:#9298a3;text-align:center;margin-top:20px}
 @media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.socials{grid-template-columns:1fr}.brandbar{height:52px}.tab{min-width:96px;padding:10px 11px}.hero{padding:35px 0}.hero-logo{width:min(270px,70vw)}}@media(max-width:480px){.grid{grid-template-columns:1fr}.status{font-size:10px}.tabs{gap:5px}.tab{min-width:91px;font-size:12px}}
 
+/* Remove the top header/navigation bar as requested */
+.top{display:none!important}
+
 /* ICON DXRA music player */
 .music-player{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;align-items:center;gap:7px;padding:7px 9px;background:linear-gradient(145deg,#20232cf5,#0d0e13f5);border:1px solid #c8ff35a8;border-radius:11px;box-shadow:0 8px 24px #0009;backdrop-filter:blur(14px);max-width:calc(100vw - 20px)}
 .music-disc{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#e9e9ec 0 12%,#8e111c 14% 48%,#15161b 51%);color:white;font-size:12px;flex-shrink:0}
