@@ -1481,6 +1481,18 @@ footer{border-color:#292929;color:#858585}
 .idr-support-link .idr-home-support-copy small{font-size:11px}
 .idr-support-discord{background:radial-gradient(circle,#5865f2,#20243e 72%);color:#fff}
 .idr-support-facebook .idr-home-support-icon{background:radial-gradient(circle,#3679d9,#172c50 72%);color:#fff}
+
+/* ICON DXRA — staggered entrance for page sections and cards */
+@media (prefers-reduced-motion:no-preference){
+  .idr-reveal{opacity:0;transform:translate3d(0,30px,0);filter:blur(5px);
+    transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease;
+    transition-delay:var(--idr-delay,0ms);will-change:opacity,transform,filter}
+  .idr-reveal.idr-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0);will-change:auto}
+  .idr-reveal.idr-from-left{transform:translate3d(-34px,12px,0);filter:blur(5px)}
+  .idr-reveal.idr-from-right{transform:translate3d(34px,12px,0);filter:blur(5px)}
+  .idr-reveal.idr-from-left.idr-visible,.idr-reveal.idr-from-right.idr-visible{transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:reduce){.idr-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 </style>
 <style>
 /* ICON DXRA SIMPLE MEMBER PROFILE */
@@ -2192,5 +2204,42 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const v=document.ge
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA registration failed',err)));
 }
+</script>
+
+<script>
+/* Reveal content in a gentle stagger as the visitor enters or scrolls. */
+(function(){
+  const start=()=>{
+    const selector='.page .heading,.page .panel,.page .item,.page .social,.page .member-category-head,.page .weekly-card,.page .history-card,.page .achievement-card,.page .dxra-status,.page .fingerprint-launch,.page .christmas-announcement-poster';
+    const seen=new WeakSet();
+    const io=('IntersectionObserver' in window)?new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        entry.target.classList.add('idr-visible');
+        io.unobserve(entry.target);
+      });
+    },{threshold:.08,rootMargin:'0px 0px -35px 0px'}):null;
+    function prepare(root){
+      (root||document).querySelectorAll(selector).forEach((el,i)=>{
+        if(seen.has(el))return;seen.add(el);
+        el.classList.add('idr-reveal');
+        const siblings=Array.from(el.parentElement?.querySelectorAll(':scope > '+el.tagName) || []);
+        const index=Math.max(0,siblings.indexOf(el));
+        el.style.setProperty('--idr-delay',Math.min(index%5,4)*95+'ms');
+        if(index%2===1)el.classList.add('idr-from-right');
+        if(io)io.observe(el);else el.classList.add('idr-visible');
+      });
+    }
+    prepare(document);
+    const main=document.querySelector('main');
+    if(main&&'MutationObserver' in window){
+      new MutationObserver(()=>prepare(main)).observe(main,{childList:true,subtree:true});
+    }
+    document.addEventListener('click',e=>{
+      if(e.target.closest('.tab'))requestAnimationFrame(()=>prepare(document));
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
 </script>
 </body></html>
