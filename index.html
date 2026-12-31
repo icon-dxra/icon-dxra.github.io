@@ -1422,6 +1422,18 @@ function openIdrSocialApp(app){
   body.innerHTML='<div class="idr-social-profile"><div style="font:800 18px Orbitron,Arial,sans-serif">♪ TikTok</div><p style="font-weight:700;margin:8px 0 2px">@idricon.dxra</p><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@idricon.dxra" data-unique-id="idricon.dxra" data-embed-type="creator" style="max-width:100%;min-width:0"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@idricon.dxra">ดูโปรไฟล์ @idricon.dxra บน TikTok</a></section></blockquote></div><p class="idr-social-hint">หากตัวฝังไม่แสดง สามารถเปิดโปรไฟล์จากปุ่มด้านล่างได้</p><a class="idr-social-openlink" href="https://www.tiktok.com/@idricon.dxra" target="_blank" rel="noopener">เปิดโปรไฟล์ TikTok</a>';
   const old=document.getElementById('idrTikTokEmbedScript');if(old)old.remove();const script=document.createElement('script');script.id='idrTikTokEmbedScript';script.async=true;script.src='https://www.tiktok.com/embed.js';body.appendChild(script);
  }
+ // Place Back and Exit controls as an overlay on the app content, rather than in a separate top bar.
+ const topbar=screen.querySelector('.idr-social-top');
+ if(topbar){
+  body.appendChild(topbar);
+  appForce(body,{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',display:'block',overflowY:'auto'});
+  appForce(topbar,{position:'absolute',top:'8px',left:'8px',right:'8px',zIndex:'30',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px',padding:'0',border:'0',background:'transparent',pointerEvents:'none'});
+  const back=topbar.querySelector('.idr-social-back'),exit=topbar.querySelector('.idr-social-exit'),heading=topbar.querySelector('div');
+  if(back)appForce(back,{pointerEvents:'auto',margin:'0',padding:'8px 12px',borderRadius:'10px',background:'rgba(12,14,18,.88)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)'});
+  if(exit)appForce(exit,{pointerEvents:'auto',margin:'0',padding:'8px 12px',borderRadius:'10px',background:'rgba(12,14,18,.88)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)'});
+  if(heading)appForce(heading,{display:'none'});
+ }
+
 }
 
 // Reliable delegated app-button handler for mobile browsers.
