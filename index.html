@@ -1405,3 +1405,24 @@ volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volum
 </script>
 <button id="idrBackButton" type="button" onclick="if(history.state&&history.state.idrPage){history.back()}else{showPage('home')}" aria-label="ย้อนกลับ" hidden><b>←</b> กลับหน้าก่อน</button>
 </body></html>
+
+/* Discord invite: fullscreen only for the dimmed/blurred backdrop, never the popup */
+.idr-social-screen.discord-open{
+ position:fixed!important;inset:0!important;transform:none!important;
+ width:100vw!important;height:100dvh!important;max-height:none!important;min-height:0!important;
+ padding:20px!important;margin:0!important;border:0!important;border-radius:0!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;background:rgba(0,0,0,.38)!important;
+ box-shadow:none!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+}
+.idr-social-screen.discord-open .idr-social-top{display:none!important}
+.idr-social-screen.discord-open .idr-social-body{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 1 auto!important;width:min(100%,540px)!important;height:auto!important;
+ max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;
+ overflow:visible!important;border:0!important;background:transparent!important;
+}
+.idr-social-screen.discord-open .idr-discord-dialog{
+ width:min(100%,540px)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 48px)!important;
+ flex:none!important;overflow:auto!important;
+}
