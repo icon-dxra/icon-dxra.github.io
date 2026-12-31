@@ -2165,4 +2165,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const v=document.ge
 
 </script>
 <button id="idrBackButton" type="button" onclick="if(history.state&&history.state.idrPage){history.back()}else{showPage('home')}" aria-label="ย้อนกลับ" hidden><b>←</b> กลับหน้าก่อน</button>
+<script>
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA registration failed',err)));
+}
+</script>
 </body></html>
