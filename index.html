@@ -1426,3 +1426,8 @@ volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volum
  width:min(100%,540px)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 48px)!important;
  flex:none!important;overflow:auto!important;
 }
+
+/* Show the entire uploaded banner artwork without cropping its lettering */
+.idr-profile-banner{background-image:none!important;background-color:#090c0b!important}
+.idr-profile-bg{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important}
+@media(max-width:560px){.idr-profile-banner{background-image:none!important;background-color:#090c0b!important}.idr-profile-bg{object-fit:contain!important;object-position:center center!important}}
