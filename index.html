@@ -1536,6 +1536,9 @@ footer{border-color:#292929;color:#858585}
 .idr-home-footer{padding:15px 8px 0;text-align:center;color:#777b84;font-size:10px;line-height:1.8}.idr-home-footer small{font-size:9px}
 @media(max-width:480px){.idr-home-v2{padding:9px 0 28px;gap:10px}.idr-home-hero{height:190px;border-radius:20px}.idr-home-hero-main{left:15px;right:12px;gap:12px}.idr-home-logo{width:88px;height:88px;flex-basis:88px}.idr-home-hero-copy h1{font-size:clamp(21px,6vw,29px)}.idr-home-subline{font-size:7px;letter-spacing:.2px}.idr-home-support{min-height:84px}.idr-home-support-icon{width:52px;height:52px;flex-basis:52px}.idr-home-support-copy b{font-size:15px}.idr-home-card{min-height:82px;gap:10px}.idr-home-card-art{height:82px;flex-basis:39%;width:39%}.idr-home-card-copy b{font-size:14px}.idr-home-card-copy small{font-size:9px}.idr-home-arrow{width:32px;height:32px;flex-basis:32px}}
 
+/* MEMBER PROFILE REMOVED */
+#memberProfile{display:none!important}
+#members .member{cursor:default!important}
 </style>
 </head>
 <body>
@@ -1664,52 +1667,7 @@ footer{border-color:#292929;color:#858585}
 
 <div id="achievementLightbox" role="dialog" aria-modal="true" aria-label="ดูภาพผลงาน" onclick="if(event.target===this)closeAchievementImage()"><button type="button" aria-label="ปิดภาพ" onclick="closeAchievementImage()">×</button><img src="" alt="ภาพผลงานสมาชิก"></div>
 
-<div id="memberProfile" role="dialog" aria-hidden="true" aria-modal="true" aria-label="โปรไฟล์สมาชิก ICON DXRA" onclick="if(event.target===this)closeMemberProfile()">
- <div class="idr-command-profile idr-profile-dossier" id="idrCommandProfile">
- <main class="idr-profile-main idr-dossier-main">
-  <header class="idr-dossier-head">
-   <div class="idr-dossier-brand"><span class="idr-dossier-mark">IDR</span><div><b>ICON DXRA</b><small>HOUSE OF LEGEND · MEMBER DOSSIER</small></div></div>
-   <div class="idr-dossier-headline"><span>OFFICIAL MEMBER RECORD / 2027</span><strong>MEMBER<br><i>DOSSIER</i></strong><small>LOYALTY · RESPECT · UNITY</small></div>
-   <div class="idr-dossier-watermark">DXRA</div>
-  </header>
-  <section class="idr-dossier-hero">
-   <div class="idr-dossier-portrait"><img id="idrProfilePortrait" src="" alt="รูปสมาชิก"><span class="idr-dossier-photo-tag">IDR VERIFIED</span><span class="idr-dossier-photo-index">PROFILE / 001</span></div>
-   <div class="idr-dossier-identity">
-    <div class="idr-dossier-kicker"><span></span> OFFICIAL FAMILY MEMBER</div>
-    <h2 id="idrProfileName">ICON DXRA</h2>
-    <div class="idr-dossier-rank"><small>POSITION / RANK</small><b class="idr-profile-rank" id="idrProfileRank">MEMBER</b></div>
-    <div class="idr-dossier-quote">“ONE FAMILY. ONE GANG. ONE IDR.”</div>
-    <div class="idr-dossier-stats">
-     <div><small>MEMBER ID</small><b id="idrProfileId">IDR-001</b></div>
-     <div><small>IN-CITY NAME</small><b id="idrProfileRealName">—</b></div>
-     <div><small>AFFILIATION</small><b>ICON DXRA</b></div>
-     <div><small>STATUS</small><b class="idr-dossier-status">● ACTIVE MEMBER</b></div>
-    </div>
-   </div>
-  </section>
-  <section class="idr-dossier-section">
-   <div class="idr-dossier-section-title"><span>01</span><div><b>ABOUT THE MEMBER</b><small>ข้อมูลและรายละเอียดสมาชิก</small></div></div>
-   <p id="idrProfileBio">สมาชิกครอบครัว ICON DXRA พร้อมเดินทางและสร้างความทรงจำไปด้วยกัน</p>
-  </section>
-  <section class="idr-dossier-section idr-dossier-connect">
-   <div class="idr-dossier-section-title"><span>02</span><div><b>MEMBER CONNECTIONS</b><small>ช่องทางโซเชียลของสมาชิก</small></div></div>
-   <div class="idr-inline-app-grid">
-     <button type="button" data-idr-app="Photos"><i class="idr-app-icon photos-app"><svg viewBox="0 0 48 48"><g transform="translate(24 24)"><ellipse cy="-10" rx="5.5" ry="9" fill="#ff5a52"/><ellipse cy="-10" rx="5.5" ry="9" fill="#ffb340" transform="rotate(45)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#ffe14a" transform="rotate(90)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#54c878" transform="rotate(135)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#42b9ed" transform="rotate(180)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#6478f5" transform="rotate(225)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#a46af2" transform="rotate(270)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#ed67ae" transform="rotate(315)"/><circle r="4" fill="#fff"/></g></svg></i><span>Photos</span><small>GALLERY</small></button>
-     <button type="button" id="idrInlineFacebook" data-idr-app="Facebook"><i class="idr-app-icon facebook-app"><svg viewBox="0 0 48 48"><path fill="#fff" d="M28 44V26h6l1-7h-7v-4c0-2 1-3 3-3h4V5c-1 0-4-.5-7-.5-6 0-10 3.7-10 10.5v4h-6v7h6v18z"/></svg></i><span>Facebook</span><small>SOCIAL</small></button>
-     <button type="button" data-idr-app="Discord"><i class="idr-app-icon discord-app"><svg viewBox="0 0 48 48"><path fill="#fff" d="M15 12c6-3 12-3 18 0 4 5 6 12 7 19-4 4-8 6-12 7l-2-4 4-2c-5 2-10 2-15 0l4 2-2 4c-4-1-8-3-12-7 1-7 3-14 7-19zm5 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm9 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></i><span>Discord</span><small>COMMUNITY</small></button>
-     <button type="button" data-idr-app="Instagram"><i class="idr-app-icon instagram-app"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="35" cy="13" r="2.7" fill="#fff"/></svg></i><span>Instagram</span><small>SOCIAL</small></button>
-     <button type="button" data-idr-app="TikTok"><i class="idr-app-icon tiktok-app"><svg viewBox="0 0 48 48"><path fill="#25f4ee" d="M26 5h6c.5 5 3 8 8 9v6c-4 0-7-1-10-4v16a10 10 0 1 1-10-10v6a4 4 0 1 0 4 4V5z"/><path fill="#fe2c55" d="M23 8h6c.5 5 3 8 8 9v6c-4 0-7-1-10-4v16a10 10 0 1 1-10-10v6a4 4 0 1 0 4 4V8z"/><path fill="#fff" d="M25 5h5c.5 5 3 8 8 9v5c-4 0-7-1-9-4v17a9 9 0 1 1-9-9v5a4 4 0 1 0 4 4V5z"/></svg></i><span>TikTok</span><small>VIDEO</small></button>
-     <button type="button" data-idr-app="YouTube"><i class="idr-app-icon youtube-app"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8" fill="#fff"/><path d="M20 16.5 32 24 20 31.5z" fill="#f00"/></svg></i><span>YouTube</span><small>CHANNEL</small></button>
-    </div>
-  </section>
-  <section class="idr-dossier-section idr-dossier-gallery">
-   <div class="idr-dossier-section-title"><span>03</span><div><b>MEMBER MOMENTS</b><small>ภาพความทรงจำและผลงาน</small></div></div>
-   <div class="idr-profile-gallery" id="idrProfileGallery"><div class="idr-gallery-placeholder">NO GALLERY AVAILABLE</div></div>
-  </section>
-  <footer class="idr-dossier-footer"><b>ICON DXRA</b><span>PRIVATE MEMBER PROFILE</span><small>EST. HOUSE OF LEGEND</small></footer>
- </main>
- <button class="profile-close idr-command-close" type="button" aria-label="ปิดโปรไฟล์" onclick="closeMemberProfile()">×</button>
-</div>
+
 
 <div id="idrAppNotice" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="idrNoticeTitle" onclick="if(event.target===this)closeIdrAppNotice()">
  <div class="idr-notice-card">
@@ -1886,38 +1844,9 @@ const memberAchievements={0:['assets/khunphxen-record-01.webp','assets/khunphxen
 function openAchievementImage(src){const box=document.getElementById('achievementLightbox');if(!box)return;box.querySelector('img').src=src;box.classList.add('open');}
 function closeAchievementImage(){const box=document.getElementById('achievementLightbox');if(box){box.classList.remove('open');box.querySelector('img').src='';}}
 function renderMemberAchievements(index){const gallery=document.getElementById('achievementGallery');const empty=document.getElementById('achievementEmpty');if(!gallery||!empty)return;gallery.replaceChildren();const images=memberAchievements[index]||[];empty.style.display=images.length?'none':'block';images.forEach((src,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','ดูภาพผลงาน '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ภาพผลงานสมาชิก '+(i+1);img.loading='lazy';btn.appendChild(img);btn.addEventListener('click',()=>openAchievementImage(src));gallery.appendChild(btn);});}
-function openMemberProfile(card,index){
- const name=card.querySelector('.member-name')?.textContent.trim()||'ICON DXRA MEMBER';
- const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
- const photo=card.querySelector('img.member-photo');
- const id='IDR-'+String(index+1).padStart(3,'0');
- const set=(key,value)=>{const el=document.getElementById(key);if(el)el.textContent=value;};
- set('idrProfileName',name);set('idrProfileRank',rank);set('idrProfileId',id);
- set('idrProfileRealName',name.split('_')[0]);
- const portrait=document.getElementById('idrProfilePortrait');
- const profileModal=document.getElementById('memberProfile');
- if(profileModal){const wallpaperUrl=photo?.currentSrc||photo?.src||'';if(wallpaperUrl){profileModal.querySelector('.idr-command-profile')?.style.setProperty('--idr-member-wallpaper', 'url("'+wallpaperUrl.replace(/"/g,'%22')+'")');}else{profileModal.querySelector('.idr-command-profile')?.style.removeProperty('--idr-member-wallpaper');}}
- if(portrait){portrait.src=photo?.currentSrc||photo?.src||'';portrait.style.display=photo?'block':'none';}
- const gallery=document.getElementById('idrProfileGallery');
- if(gallery){gallery.innerHTML='';if(photo){const im=document.createElement('img');im.src=photo.currentSrc||photo.src;im.alt=name;im.style.cssText='width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #9e2833';gallery.appendChild(im);}else gallery.innerHTML='<div class="idr-gallery-placeholder">ICON DXRA FAMILY</div>';}
-
- window.currentProfileIndex=index;
- const facebookLinks={0:'https://www.facebook.com/profile.php?id=61596836124485',1:'https://www.facebook.com/profile.php?id=61597634011261',2:'https://www.facebook.com/profile.php?id=61571041126423',3:'https://www.facebook.com/Realzen.18',6:'https://www.facebook.com/witchayada.film',4:'https://www.facebook.com/dx.best.2024',7:'https://www.facebook.com/weerapong.kaewwee'};
- const facebookLink=document.getElementById('profileFacebookLink');
- const facebookApp=document.getElementById('profileFacebookApp');
- if(facebookLink){const url=facebookLinks[index];facebookLink.href=url||'#';facebookLink.style.display=url?'inline-block':'none';}
- if(facebookApp){const url=facebookLinks[index];facebookApp.style.display=url?'flex':'none';window.idrFacebookUrl=url||'';window.idrFacebookName=name;window.idrFacebookRank=rank;window.idrFacebookAvatar=photo?.currentSrc||photo?.src||'';}
- window.idrDiscordUserId=index===0?'1055802832663625770':'';window.idrDiscordMemberName=name;window.idrDiscordMemberRank=rank;window.idrDiscordMemberAvatar=photo?.currentSrc||photo?.src||'';
- renderMemberAchievements(index);
- const modal=document.getElementById('memberProfile');
- modal.classList.add('open');
- modal.setAttribute('aria-hidden','false');
- document.body.style.overflow='hidden';
- document.querySelector('.profile-close').focus();
-}
-function closeMemberProfile(){closeIdrSocialApp();const modal=document.getElementById('memberProfile');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-document.querySelectorAll('#members .member').forEach(card=>{card.setAttribute('aria-label','กดเพื่อเปิดโปรไฟล์ '+(card.querySelector('.member-name')?.textContent||'สมาชิก'));});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAchievementImage();closeMemberProfile();}});
+function openMemberProfile(){return;}
+function closeMemberProfile(){return;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAchievementImage();}});
 
 let introFingerprintTimer=null;
 function startIntroFingerprintScan(){
