@@ -11,10 +11,10 @@
   "theme_color": "#090a0b",
   "icons": [
     {
-      "src": "./favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./icon-dxra-app.jpg",
+      "sizes": "96x96",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
