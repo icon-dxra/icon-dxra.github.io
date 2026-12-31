@@ -23,6 +23,11 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#828792;font-size:1
 /* Remove the top header/navigation bar as requested */
 .top{display:none!important}
 
+/* ICON DXRA in-page back button */
+#idrBackButton{position:fixed;left:14px;bottom:14px;z-index:49;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid #c8ff35a8;border-radius:11px;background:linear-gradient(145deg,#20232cf5,#0d0e13f5);color:#f5f5f6;font:600 13px Kanit,sans-serif;box-shadow:0 8px 24px #0009;backdrop-filter:blur(14px);cursor:pointer}
+#idrBackButton[hidden]{display:none!important}#idrBackButton b{font-size:18px;color:#d5ff65;line-height:1}
+@media(max-width:560px){#idrBackButton{left:9px;bottom:9px;padding:9px 12px;font-size:12px}}
+
 /* ICON DXRA music player */
 .music-player{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;align-items:center;gap:7px;padding:7px 9px;background:linear-gradient(145deg,#20232cf5,#0d0e13f5);border:1px solid #c8ff35a8;border-radius:11px;box-shadow:0 8px 24px #0009;backdrop-filter:blur(14px);max-width:calc(100vw - 20px)}
 .music-disc{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#e9e9ec 0 12%,#8e111c 14% 48%,#15161b 51%);color:white;font-size:12px;flex-shrink:0}
@@ -1259,6 +1264,8 @@ function showPage(id,options={}){
   if(active)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
  });
  markPageViewed(id);
+ const backButton=document.getElementById('idrBackButton');
+ if(backButton)backButton.hidden=(id==='home');
  if(!options.fromHistory){
   const nextHash=id==='home'?'#home':'#'+id;
   if(location.hash!==nextHash)history.pushState({idrPage:id},'',nextHash);
@@ -1356,4 +1363,5 @@ volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volum
 })();
 
 </script>
+<button id="idrBackButton" type="button" onclick="if(history.state&&history.state.idrPage){history.back()}else{showPage('home')}" aria-label="ย้อนกลับ" hidden><b>←</b> กลับหน้าก่อน</button>
 </body></html>
