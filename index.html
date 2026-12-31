@@ -1824,8 +1824,9 @@ window.addEventListener('popstate',()=>{
  const id=location.hash.replace(/^#/,'');
  showPage(idrPageIds.includes(id)?id:'home',{fromHistory:true});
 });
-const initialPage=location.hash.replace(/^#/,'');
-showPage(idrPageIds.includes(initialPage)?initialPage:'home',{fromHistory:true});
+/* Always return to the home screen after a full page refresh. */
+if(location.hash){history.replaceState({idrPage:'home'},'',location.pathname+location.search);}
+showPage('home',{fromHistory:true});
 initUpdateDots();
 initUpdateDots();
 
