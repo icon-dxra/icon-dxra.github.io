@@ -1606,26 +1606,7 @@ function openIdrSocialApp(app){
 }
 
 // Robust delegated app launcher for touch and mouse input.
-(function(){
- let lastButton=null,lastAt=0;
- function launch(event){
-  const target=event.target&&event.target.nodeType===1?event.target:event.target?.parentElement;
-  const button=target?.closest?.('.idr-inline-app-grid button,.phone-app');
-  if(!button)return;
-  const app=button.getAttribute('data-idr-app')||((button.getAttribute('onclick')||'').match(/openIdrSocialApp\(['"]([^'"]+)['"]\)/)||[])[1];
-  if(!app)return;
-  const now=Date.now();
-  if(event.type==='click'&&button===lastButton&&now-lastAt<900){event.preventDefault();event.stopImmediatePropagation();return;}
-  lastButton=button;lastAt=now;
-  event.preventDefault();event.stopPropagation();
-  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
-  try{openIdrSocialApp(app);}
-  catch(error){console.error('ICON DXRA app failed:',error);alert('เปิดแอปไม่สำเร็จ กรุณาลองอีกครั้ง');}
- }
- document.addEventListener('pointerup',launch,true);
- document.addEventListener('click',launch,true);
- document.addEventListener('touchend',function(event){launch(event);},{capture:true,passive:false});
-})();
+/* App buttons use their native click handlers. Avoid duplicate pointer/touch interception on mobile. */
 function goBackIdrApp(){
  closeIdrDiscordModal();
  const previous=window.idrAppHistory&&window.idrAppHistory.length?window.idrAppHistory.pop():null;
