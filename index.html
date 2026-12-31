@@ -1143,8 +1143,25 @@ footer{border-color:#292929;color:#858585}
 <div id="cursorGlow"></div><footer><div class="wrap">© <span id="year"></span> ICON DXRA · ONE FAMILY · ONE GANG · ONE IDR</div></footer>
 <script>
 
-function openIdrGangDiscordProfile(){openIdrSocialApp('Discord');}
+function openIdrGangDiscordProfile(){openIdrDiscordModal();}
+function openIdrDiscordModal(){
+ closeIdrDiscordModal();
+ const overlay=document.createElement('div');
+ overlay.id='idrDiscordModal';
+ overlay.setAttribute('role','presentation');
+ overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;width:100%;height:100%;padding:16px;box-sizing:border-box;background:rgba(3,4,8,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);';
+ overlay.innerHTML='<section role="dialog" aria-modal="true" aria-label="Discord ICON DXRA" style="position:relative;display:block;box-sizing:border-box;width:min(360px,100%);max-height:calc(100% - 8px);overflow:auto;margin:0;padding:24px 20px 22px;border:1px solid #d6d6d6;border-radius:20px;background:#f4f4f5;color:#15161a;box-shadow:0 24px 80px rgba(0,0,0,.55);"><button type="button" aria-label="ปิด" onclick="closeIdrDiscordModal()" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#e4e4e4;color:#555;font:300 27px Arial;cursor:pointer;">×</button><div style="display:flex;align-items:center;gap:13px;padding-right:48px;color:#15161a;font:700 22px Kanit,Arial,sans-serif;"><span style="display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#101114;color:#fff;font:700 22px Arial;">D</span><strong>ดิสคอร์ด</strong></div><p style="margin:14px 0 0;color:#555;font:400 14px Kanit,Arial,sans-serif;">ติดตามข่าวสารและพูดคุยกับครอบครัว ICON DXRA</p><a href="https://discord.gg/WTm3hpC96" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;margin-top:21px;min-width:148px;padding:13px 22px;border-radius:30px;background:#101114;color:#fff;font:600 16px Kanit,Arial,sans-serif;text-decoration:none;">เข้าดิสคอร์ด</a></section>';
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeIdrDiscordModal();});
+ document.body.appendChild(overlay);
+ document.body.style.overflow='hidden';
+}
+function closeIdrDiscordModal(){
+ const overlay=document.getElementById('idrDiscordModal');
+ if(overlay)overlay.remove();
+ document.body.style.overflow='';
+}
 function openIdrSocialApp(app){
+ if(app==='Discord'){openIdrDiscordModal();return;}
  const screen=document.getElementById('idrSocialScreen'),title=document.getElementById('idrSocialTitle'),body=document.getElementById('idrSocialBody');
  if(!screen||!title||!body)return;
  /* Move the app viewer outside the hidden legacy phone container so profile app buttons work without showing a phone. */
@@ -1184,11 +1201,12 @@ function openIdrSocialApp(app){
  }
 }
 function closeIdrSocialApp(){
+ closeIdrDiscordModal();
  const screen=document.getElementById('idrSocialScreen'),body=document.getElementById('idrSocialBody');
  if(screen){screen.classList.remove('open','discord-open');screen.setAttribute('aria-hidden','true');}
  if(body)body.innerHTML='';
 }
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeIdrSocialApp();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIdrDiscordModal();closeIdrSocialApp();}});
 document.addEventListener('click',function(e){const screen=document.getElementById('idrSocialScreen');if(screen&&screen.classList.contains('discord-open')&&e.target===screen)closeIdrSocialApp();});
 function showIdrAppNotice(app){
  const box=document.getElementById('idrAppNotice');
