@@ -1241,7 +1241,34 @@ function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!int
 const pageUpdateVersions={members:'20261225-3',rank:'20261225-1',news:'20261225-3',activities:'20261225-1',rules:'20261225-1',follow:'20261225-1'};
 function initUpdateDots(){document.querySelectorAll('.tab[data-page]').forEach(tab=>{const page=tab.dataset.page,version=pageUpdateVersions[page];if(!version)return;let seen='';try{seen=localStorage.getItem('idr-page-seen-'+page)||'';}catch(e){}tab.classList.toggle('has-update',seen!==version);});}
 function markPageViewed(id){const version=pageUpdateVersions[id];if(!version)return;try{localStorage.setItem('idr-page-seen-'+id,version);}catch(e){}const tab=document.querySelector('.tab[data-page="'+id+'"]');if(tab)tab.classList.remove('has-update');}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));markPageViewed(id);window.scrollTo({top:0,behavior:'smooth'});}
+/* SINGLE-PAGE APP ROUTER: switch the visible screen without reloading */
+const idrPageIds=['home','members','news','activities','rules','follow'];
+function showPage(id,options={}){
+ if(!idrPageIds.includes(id))id='home';
+ document.querySelectorAll('main .page').forEach(page=>{
+  const active=page.id===id;
+  page.classList.toggle('active',active);
+  page.setAttribute('aria-hidden',active?'false':'true');
+ });
+ document.querySelectorAll('.tab[data-page]').forEach(tab=>{
+  const active=tab.dataset.page===id;
+  tab.classList.toggle('active',active);
+  if(active)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+ });
+ markPageViewed(id);
+ if(!options.fromHistory){
+  const nextHash=id==='home'?'#home':'#'+id;
+  if(location.hash!==nextHash)history.pushState({idrPage:id},'',nextHash);
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+window.addEventListener('popstate',()=>{
+ const id=location.hash.replace(/^#/,'');
+ showPage(idrPageIds.includes(id)?id:'home',{fromHistory:true});
+});
+const initialPage=location.hash.replace(/^#/,'');
+showPage(idrPageIds.includes(initialPage)?initialPage:'home',{fromHistory:true});
+initUpdateDots();
 initUpdateDots();
 
 function closeDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(toast){toast.classList.remove('show');setTimeout(()=>toast.remove(),500);}}
