@@ -1615,8 +1615,16 @@ footer{border-color:#292929;color:#858585}
 .idr-member-gallery img{cursor:zoom-in}
 
 </style>
+<style id="idrBackgroundFinalFix">
+/* FINAL FIX: persistent full-page background image on desktop and Android */
+html{min-height:100%;background:#07080b!important}
+body{min-height:100vh!important;background-color:transparent!important;background-image:none!important;background:#07080b00!important;isolation:isolate}
+#idrBackgroundLayer{position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background-color:#07080b!important;background-image:linear-gradient(rgba(5,6,10,.48),rgba(5,6,10,.62)),url("./assets/idr-background-1.webp")!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+@media(max-width:760px){#idrBackgroundLayer{background-position:center top!important;background-size:cover!important}}
+</style>
 </head>
 <body>
+<div id="idrBackgroundLayer" aria-hidden="true"></div>
 
 <div id="idrIntro" role="dialog" aria-label="Welcome to ICON DXRA">
  <div class="future-grid"></div><div class="future-scan"></div><div class="future-orbit orbit-a"></div><div class="future-orbit orbit-b"></div>
