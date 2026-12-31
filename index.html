@@ -1595,11 +1595,11 @@ function openIdrSocialApp(app){
  if(!topbar){topbar=document.createElement('div');topbar.className='idr-social-top';topbar.innerHTML='<button class="idr-social-back" type="button" onclick="goBackIdrApp()">‹ กลับ</button><div><div class="idr-social-title">'+app+'</div><div class="idr-social-sub">ICON DXRA · APP</div></div><button class="idr-social-exit" type="button" onclick="closeIdrSocialApp()" aria-label="ออกจากแอป">× ออก</button>';}
  if(topbar){
   body.appendChild(topbar);
-  appForce(body,{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',display:'block',overflowY:'auto'});
-  appForce(topbar,{position:'absolute',top:'8px',left:'8px',right:'8px',zIndex:'30',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px',padding:'0',border:'0',background:'transparent',pointerEvents:'none'});
+  appForce(body,{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',display:'block',overflowY:'auto',paddingTop:'58px'});
+  appForce(topbar,{position:'absolute',top:'10px',left:'10px',right:'10px',zIndex:'30',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',height:'38px',padding:'0',border:'0',background:'transparent',pointerEvents:'none',boxSizing:'border-box'});
   const back=topbar.querySelector('.idr-social-back'),exit=topbar.querySelector('.idr-social-exit'),heading=topbar.querySelector('div');
-  if(back)appForce(back,{pointerEvents:'auto',margin:'0',padding:'8px 12px',borderRadius:'10px',background:'rgba(12,14,18,.88)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)'});
-  if(exit)appForce(exit,{pointerEvents:'auto',margin:'0',padding:'8px 12px',borderRadius:'10px',background:'rgba(12,14,18,.88)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)'});
+  if(back)appForce(back,{pointerEvents:'auto',flex:'0 0 auto',whiteSpace:'nowrap',width:'auto',minWidth:'64px',height:'36px',boxSizing:'border-box',margin:'0',padding:'0 12px',borderRadius:'10px',background:'rgba(12,14,18,.96)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)'});
+  if(exit)appForce(exit,{pointerEvents:'auto',flex:'0 0 auto',whiteSpace:'nowrap',width:'auto',minWidth:'68px',height:'36px',boxSizing:'border-box',display:'inline-flex',alignItems:'center',justifyContent:'center',lineHeight:'1',margin:'0',padding:'0 12px',borderRadius:'10px',background:'rgba(12,14,18,.96)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)'});
   if(heading)appForce(heading,{display:'none'});
  }
 
