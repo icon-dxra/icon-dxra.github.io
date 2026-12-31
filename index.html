@@ -1439,6 +1439,31 @@ footer{border-color:#292929;color:#858585}
  #memberProfile .idr-profile-v5 .idr5-footer small{display:none}
 }
 
+
+/* ICON DXRA — MEMBER DOSSIER / DESIGN 03 */
+#memberProfile{padding:clamp(8px,2vw,24px)!important;background:rgba(3,4,8,.72)!important;backdrop-filter:blur(18px) saturate(.7)!important;-webkit-backdrop-filter:blur(18px) saturate(.7)!important;align-items:center!important;justify-content:center!important}
+#memberProfile .idr-command-profile.idr-profile-dossier{display:block!important;position:relative!important;width:min(1050px,94vw)!important;max-width:1050px!important;max-height:92vh!important;overflow-y:auto!important;margin:auto!important;border:1px solid #a72b35!important;border-radius:18px!important;background:#08090d!important;color:#f5f4f2!important;box-shadow:0 30px 100px #000e,0 0 50px #b21c2a24!important;animation:idrDossierIn .32s ease both}
+@keyframes idrDossierIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+#memberProfile .idr-dossier-main{padding:0!important;width:100%!important;min-width:0!important}
+.idr-dossier-head{position:relative;min-height:190px;overflow:hidden;padding:23px 30px;background:linear-gradient(110deg,#18090d,#310d14 48%,#090a0e 100%);border-bottom:1px solid #a72b35}
+.idr-dossier-head:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 38px,#ffffff08 39px 40px);pointer-events:none}
+.idr-dossier-brand{position:relative;z-index:1;display:flex;align-items:center;gap:11px}.idr-dossier-mark{display:grid;place-items:center;width:43px;height:43px;border:1px solid #d3a34a;color:#f0c36a;font:900 13px Orbitron,sans-serif;transform:rotate(-8deg)}.idr-dossier-brand b{display:block;font:800 13px Orbitron,sans-serif;letter-spacing:2px}.idr-dossier-brand small{display:block;margin-top:4px;color:#c0a6a7;font:8px Orbitron,sans-serif;letter-spacing:1.3px}
+.idr-dossier-headline{position:relative;z-index:1;margin-top:15px}.idr-dossier-headline>span{font:9px Orbitron,sans-serif;letter-spacing:2px;color:#d4a64e}.idr-dossier-headline strong{display:block;margin:7px 0 4px;font:900 clamp(30px,5vw,52px)/.9 Orbitron,sans-serif;letter-spacing:-1.5px}.idr-dossier-headline strong i{color:#e7b653;font-style:normal}.idr-dossier-headline>small{font:9px Orbitron,sans-serif;letter-spacing:2px;color:#aaa}
+.idr-dossier-watermark{position:absolute;right:22px;bottom:-22px;color:#ffffff08;font:900 clamp(90px,17vw,190px)/1 Orbitron,sans-serif;letter-spacing:-12px;pointer-events:none}
+.idr-dossier-hero{display:grid;grid-template-columns:minmax(210px,31%) minmax(0,1fr);gap:26px;padding:24px 30px 20px;background:linear-gradient(135deg,#111218,#090a0e 70%)}
+.idr-dossier-portrait{position:relative;align-self:start;height:300px;min-height:230px;border:1px solid #b58a43;padding:6px;background:#171015;box-shadow:0 12px 35px #0009}.idr-dossier-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;background:#111}.idr-dossier-photo-tag,.idr-dossier-photo-index{position:absolute;left:12px;padding:5px 8px;background:#08090de8;border:1px solid #b58a43;color:#e7bf70;font:8px Orbitron,sans-serif;letter-spacing:1px}.idr-dossier-photo-tag{top:13px}.idr-dossier-photo-index{bottom:13px}
+.idr-dossier-identity{min-width:0;padding-top:7px}.idr-dossier-kicker{font:9px Orbitron,sans-serif;letter-spacing:1.6px;color:#d8b36b}.idr-dossier-kicker span{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#d7b05f;box-shadow:0 0 10px #d7b05f}.idr-dossier-identity h2{margin:13px 0 15px;font:900 clamp(24px,4vw,42px)/1.1 Orbitron,sans-serif;overflow-wrap:anywhere;color:#fff}.idr-dossier-rank{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.idr-dossier-rank>small{font:9px Orbitron,sans-serif;color:#92939c;letter-spacing:1px}.idr-dossier-rank .idr-profile-rank{padding:8px 13px!important;border:1px solid #c23a42!important;border-radius:3px!important;background:#68141d!important;color:#ffe0d9!important;font:700 11px Orbitron,sans-serif!important;letter-spacing:1px}
+.idr-dossier-quote{margin:18px 0;color:#d9c6a1;font:italic 11px Orbitron,sans-serif;letter-spacing:1.1px}.idr-dossier-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.idr-dossier-stats>div{min-width:0;padding:11px 12px;border:1px solid #ffffff16;background:#ffffff06}.idr-dossier-stats small{display:block;margin-bottom:6px;color:#898b94;font:8px Orbitron,sans-serif;letter-spacing:1px}.idr-dossier-stats b{display:block;overflow-wrap:anywhere;color:#eee;font:700 11px Kanit,sans-serif}.idr-dossier-stats .idr-dossier-status{color:#79d69a}
+.idr-dossier-section{margin:0 30px 13px;padding:15px 17px;border:1px solid #ffffff18;background:linear-gradient(110deg,#111218,#0b0c10)}.idr-dossier-section-title{display:flex;align-items:center;gap:11px;margin-bottom:12px}.idr-dossier-section-title>span{display:grid;place-items:center;width:29px;height:29px;border:1px solid #b58a43;color:#e8bd68;font:10px Orbitron,sans-serif}.idr-dossier-section-title b{display:block;color:#f2f0eb;font:700 10px Orbitron,sans-serif;letter-spacing:1.4px}.idr-dossier-section-title small{display:block;margin-top:4px;color:#858791;font:10px Kanit,sans-serif}.idr-dossier-section>p{margin:0;color:#c7c7cd;font:13px/1.8 Kanit,sans-serif}
+.idr-dossier-connect .idr-inline-app-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:9px!important}.idr-dossier-connect .idr-inline-app-grid button{min-width:0;padding:10px 4px!important;border:1px solid #ffffff17!important;border-radius:8px!important;background:#ffffff07!important}.idr-dossier-connect .idr-inline-app-grid button:hover{border-color:#d4a64e!important;background:#a8792b18!important}.idr-dossier-connect .idr-inline-app-grid button span{font-size:10px}.idr-dossier-connect .idr-inline-app-grid button small{color:#92939c;font:7px Orbitron,sans-serif;letter-spacing:.6px}
+.idr-dossier-gallery .idr-profile-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.idr-dossier-gallery .idr-profile-gallery>img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #a77b3e!important}.idr-dossier-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px;padding:15px 30px;border-top:1px solid #ffffff18;color:#888;font:8px Orbitron,sans-serif;letter-spacing:1px}.idr-dossier-footer b{color:#e4b95e;font-size:10px}.idr-command-close{position:absolute!important;top:12px!important;right:12px!important;z-index:8!important;width:35px!important;height:35px!important;border:1px solid #d5ad63!important;border-radius:50%!important;background:#09090ddd!important;color:#f2c66d!important;font-size:22px!important;line-height:1!important}
+@media(max-width:700px){
+ #memberProfile{padding:5px!important}
+ #memberProfile .idr-command-profile.idr-profile-dossier{width:96vw!important;max-width:96vw!important;max-height:96vh!important;border-radius:12px!important}
+ .idr-dossier-head{min-height:142px;padding:16px 15px}.idr-dossier-mark{width:35px;height:35px;font-size:10px}.idr-dossier-brand b{font-size:10px}.idr-dossier-brand small{font-size:6px}.idr-dossier-headline{margin-top:12px}.idr-dossier-headline>span{font-size:7px}.idr-dossier-headline strong{font-size:31px}.idr-dossier-headline>small{font-size:7px}.idr-dossier-watermark{right:8px;bottom:-9px;font-size:76px;letter-spacing:-5px}
+ .idr-dossier-hero{grid-template-columns:105px minmax(0,1fr);gap:12px;padding:17px 12px 14px}.idr-dossier-portrait{height:160px;min-height:140px;padding:4px}.idr-dossier-photo-tag,.idr-dossier-photo-index{left:7px;font-size:6px;padding:4px}.idr-dossier-photo-tag{top:8px}.idr-dossier-photo-index{bottom:8px}.idr-dossier-identity{padding-top:2px}.idr-dossier-kicker{font-size:6px;letter-spacing:.6px}.idr-dossier-identity h2{font-size:clamp(15px,4.1vw,22px);margin:9px 0}.idr-dossier-rank{gap:5px}.idr-dossier-rank>small{font-size:6px}.idr-dossier-rank .idr-profile-rank{padding:6px 7px!important;font-size:8px!important}.idr-dossier-quote{margin:10px 0;font-size:7px;letter-spacing:.4px}.idr-dossier-stats{gap:5px}.idr-dossier-stats>div{padding:7px 6px}.idr-dossier-stats small{font-size:6px;margin-bottom:4px;letter-spacing:.3px}.idr-dossier-stats b{font-size:9px}
+ .idr-dossier-section{margin:0 12px 9px;padding:11px 10px}.idr-dossier-section-title{gap:8px;margin-bottom:9px}.idr-dossier-section-title>span{width:24px;height:24px;font-size:8px}.idr-dossier-section-title b{font-size:8px}.idr-dossier-section-title small{font-size:8px}.idr-dossier-section>p{font-size:11px}.idr-dossier-connect .idr-inline-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}.idr-dossier-connect .idr-inline-app-grid button{padding:8px 3px!important}.idr-dossier-connect .idr-inline-app-grid button span{font-size:9px}.idr-dossier-connect .idr-inline-app-grid button small{font-size:6px}.idr-dossier-gallery .idr-profile-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.idr-dossier-footer{padding:12px;margin-top:10px;flex-wrap:wrap;font-size:6px}.idr-command-close{top:8px!important;right:8px!important;width:29px!important;height:29px!important;font-size:18px!important}
+}
 </style>
 </head>
 <body>
@@ -1570,21 +1595,48 @@ footer{border-color:#292929;color:#858585}
 <div id="achievementLightbox" role="dialog" aria-modal="true" aria-label="ดูภาพผลงาน" onclick="if(event.target===this)closeAchievementImage()"><button type="button" aria-label="ปิดภาพ" onclick="closeAchievementImage()">×</button><img src="" alt="ภาพผลงานสมาชิก"></div>
 
 <div id="memberProfile" role="dialog" aria-hidden="true" aria-modal="true" aria-label="โปรไฟล์สมาชิก ICON DXRA" onclick="if(event.target===this)closeMemberProfile()">
- <div class="idr-command-profile idr-profile-v3 idr-profile-v4 idr-profile-v5" id="idrCommandProfile">
- <main class="idr-profile-main idr-profile-v6-main">
-  <header class="idr6-cover"><div class="idr6-brand"><span class="idr6-monogram">IDR</span><span>ICON DXRA<small>PRIVATE MEMBER CLUB</small></span><em>EST. 2020</em></div><div class="idr6-cover-copy"><small>HOUSE OF LEGEND / MEMBER ARCHIVE</small><h1>THE<br><i>IDENTITY</i></h1><p>LOYALTY · RESPECT · UNITY</p></div><div class="idr6-watermark">DXRA</div></header>
-  <section class="idr6-member"><div class="idr6-photo-frame"><img id="idrProfilePortrait" src="" alt="รูปสมาชิก"><span class="idr6-photo-label">IDR / VERIFIED</span></div><div class="idr6-member-copy"><small class="idr6-overline">● OFFICIAL FAMILY MEMBER</small><h2 id="idrProfileName">ICON DXRA</h2><div class="idr6-pills"><span class="idr-profile-rank" id="idrProfileRank">MEMBER</span><span class="idr6-active">● ACTIVE MEMBER</span></div><p>“LOYALTY IS OUR LEGACY.”</p></div><div class="idr6-number"><small>MEMBER NO.</small><b id="idrProfileId">IDR-001</b><span>THAILAND / DXRA</span></div></section>
-  <div class="idr6-content"><section class="idr6-card"><div class="idr6-heading"><span>01</span><div><b>MEMBER DETAILS</b><small>ข้อมูลประจำตัวสมาชิก</small></div></div><div class="idr6-detail-grid"><div><small>ชื่อในเมือง</small><b id="idrProfileRealName">—</b></div><div><small>สังกัด</small><b>ICON DXRA</b></div><div><small>สถานะสมาชิก</small><b class="idr-online">ACTIVE FAMILY</b></div></div><p id="idrProfileBio">สมาชิกครอบครัว ICON DXRA พร้อมเดินทางและสร้างความทรงจำไปด้วยกัน</p></section>
-  <section class="idr6-card"><div class="idr6-heading"><span>02</span><div><b>CONNECT</b><small>ช่องทางโซเชียลของสมาชิก</small></div></div>    <div class="idr-inline-app-grid">
+ <div class="idr-command-profile idr-profile-dossier" id="idrCommandProfile">
+ <main class="idr-profile-main idr-dossier-main">
+  <header class="idr-dossier-head">
+   <div class="idr-dossier-brand"><span class="idr-dossier-mark">IDR</span><div><b>ICON DXRA</b><small>HOUSE OF LEGEND · MEMBER DOSSIER</small></div></div>
+   <div class="idr-dossier-headline"><span>OFFICIAL MEMBER RECORD / 2027</span><strong>MEMBER<br><i>DOSSIER</i></strong><small>LOYALTY · RESPECT · UNITY</small></div>
+   <div class="idr-dossier-watermark">DXRA</div>
+  </header>
+  <section class="idr-dossier-hero">
+   <div class="idr-dossier-portrait"><img id="idrProfilePortrait" src="" alt="รูปสมาชิก"><span class="idr-dossier-photo-tag">IDR VERIFIED</span><span class="idr-dossier-photo-index">PROFILE / 001</span></div>
+   <div class="idr-dossier-identity">
+    <div class="idr-dossier-kicker"><span></span> OFFICIAL FAMILY MEMBER</div>
+    <h2 id="idrProfileName">ICON DXRA</h2>
+    <div class="idr-dossier-rank"><small>POSITION / RANK</small><b class="idr-profile-rank" id="idrProfileRank">MEMBER</b></div>
+    <div class="idr-dossier-quote">“ONE FAMILY. ONE GANG. ONE IDR.”</div>
+    <div class="idr-dossier-stats">
+     <div><small>MEMBER ID</small><b id="idrProfileId">IDR-001</b></div>
+     <div><small>IN-CITY NAME</small><b id="idrProfileRealName">—</b></div>
+     <div><small>AFFILIATION</small><b>ICON DXRA</b></div>
+     <div><small>STATUS</small><b class="idr-dossier-status">● ACTIVE MEMBER</b></div>
+    </div>
+   </div>
+  </section>
+  <section class="idr-dossier-section">
+   <div class="idr-dossier-section-title"><span>01</span><div><b>ABOUT THE MEMBER</b><small>ข้อมูลและรายละเอียดสมาชิก</small></div></div>
+   <p id="idrProfileBio">สมาชิกครอบครัว ICON DXRA พร้อมเดินทางและสร้างความทรงจำไปด้วยกัน</p>
+  </section>
+  <section class="idr-dossier-section idr-dossier-connect">
+   <div class="idr-dossier-section-title"><span>02</span><div><b>MEMBER CONNECTIONS</b><small>ช่องทางโซเชียลของสมาชิก</small></div></div>
+   <div class="idr-inline-app-grid">
      <button type="button" data-idr-app="Photos"><i class="idr-app-icon photos-app"><svg viewBox="0 0 48 48"><g transform="translate(24 24)"><ellipse cy="-10" rx="5.5" ry="9" fill="#ff5a52"/><ellipse cy="-10" rx="5.5" ry="9" fill="#ffb340" transform="rotate(45)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#ffe14a" transform="rotate(90)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#54c878" transform="rotate(135)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#42b9ed" transform="rotate(180)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#6478f5" transform="rotate(225)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#a46af2" transform="rotate(270)"/><ellipse cy="-10" rx="5.5" ry="9" fill="#ed67ae" transform="rotate(315)"/><circle r="4" fill="#fff"/></g></svg></i><span>Photos</span><small>GALLERY</small></button>
      <button type="button" id="idrInlineFacebook" data-idr-app="Facebook"><i class="idr-app-icon facebook-app"><svg viewBox="0 0 48 48"><path fill="#fff" d="M28 44V26h6l1-7h-7v-4c0-2 1-3 3-3h4V5c-1 0-4-.5-7-.5-6 0-10 3.7-10 10.5v4h-6v7h6v18z"/></svg></i><span>Facebook</span><small>SOCIAL</small></button>
      <button type="button" data-idr-app="Discord"><i class="idr-app-icon discord-app"><svg viewBox="0 0 48 48"><path fill="#fff" d="M15 12c6-3 12-3 18 0 4 5 6 12 7 19-4 4-8 6-12 7l-2-4 4-2c-5 2-10 2-15 0l4 2-2 4c-4-1-8-3-12-7 1-7 3-14 7-19zm5 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm9 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></i><span>Discord</span><small>COMMUNITY</small></button>
      <button type="button" data-idr-app="Instagram"><i class="idr-app-icon instagram-app"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="35" cy="13" r="2.7" fill="#fff"/></svg></i><span>Instagram</span><small>SOCIAL</small></button>
      <button type="button" data-idr-app="TikTok"><i class="idr-app-icon tiktok-app"><svg viewBox="0 0 48 48"><path fill="#25f4ee" d="M26 5h6c.5 5 3 8 8 9v6c-4 0-7-1-10-4v16a10 10 0 1 1-10-10v6a4 4 0 1 0 4 4V5z"/><path fill="#fe2c55" d="M23 8h6c.5 5 3 8 8 9v6c-4 0-7-1-10-4v16a10 10 0 1 1-10-10v6a4 4 0 1 0 4 4V8z"/><path fill="#fff" d="M25 5h5c.5 5 3 8 8 9v5c-4 0-7-1-9-4v17a9 9 0 1 1-9-9v5a4 4 0 1 0 4 4V5z"/></svg></i><span>TikTok</span><small>VIDEO</small></button>
      <button type="button" data-idr-app="YouTube"><i class="idr-app-icon youtube-app"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8" fill="#fff"/><path d="M20 16.5 32 24 20 31.5z" fill="#f00"/></svg></i><span>YouTube</span><small>CHANNEL</small></button>
-    </div></section>
-  <section class="idr6-card idr6-gallery"><div class="idr6-heading"><span>03</span><div><b>MEMBER MOMENTS</b><small>ภาพความทรงจำ</small></div></div>    <div class="idr-profile-gallery" id="idrProfileGallery"><div class="idr-gallery-placeholder">NO GALLERY AVAILABLE</div></div></section></div>
-  <footer class="idr6-footer"><b>ICON DXRA</b><span>ONE FAMILY. ONE GANG. ONE IDR.</span><small>PRIVATE MEMBER PROFILE</small></footer>
+    </div>
+  </section>
+  <section class="idr-dossier-section idr-dossier-gallery">
+   <div class="idr-dossier-section-title"><span>03</span><div><b>MEMBER MOMENTS</b><small>ภาพความทรงจำและผลงาน</small></div></div>
+   <div class="idr-profile-gallery" id="idrProfileGallery"><div class="idr-gallery-placeholder">NO GALLERY AVAILABLE</div></div>
+  </section>
+  <footer class="idr-dossier-footer"><b>ICON DXRA</b><span>PRIVATE MEMBER PROFILE</span><small>EST. HOUSE OF LEGEND</small></footer>
  </main>
  <button class="profile-close idr-command-close" type="button" aria-label="ปิดโปรไฟล์" onclick="closeMemberProfile()">×</button>
 </div>
