@@ -1442,6 +1442,14 @@ function closeIdrSocialApp(){
  if(screen){screen.classList.remove('open','discord-open');screen.setAttribute('aria-hidden','true');}
  if(body)body.innerHTML='';
 }
+// Reliable close controls for mobile browsers, including buttons whose inline handler is blocked.
+document.addEventListener('click',function(event){
+ const closeButton=event.target.closest('#idrSocialScreen .idr-social-exit,#idrSocialScreen .idr-social-back,#idrSocialScreen .idr-discord-close');
+ if(!closeButton)return;
+ event.preventDefault();
+ event.stopPropagation();
+ closeIdrSocialApp();
+},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIdrDiscordModal();closeIdrSocialApp();}});
 document.addEventListener('click',function(e){const screen=document.getElementById('idrSocialScreen');if(screen&&screen.classList.contains('discord-open')&&e.target===screen)closeIdrSocialApp();});
 function showIdrAppNotice(app){
