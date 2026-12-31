@@ -23,6 +23,19 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#828792;font-size:1
 /* Remove the top header/navigation bar as requested */
 .top{display:none!important}
 
+
+/* Compact Discord invite dialog, matching the reference preview */
+.idr-social-screen.discord-open{display:flex;align-items:center;justify-content:center;gap:0;padding:20px;background:rgba(0,0,0,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.idr-social-screen.discord-open .idr-social-top{display:none}
+.idr-social-screen.discord-open .idr-social-body{display:flex;align-items:center;justify-content:center;flex:0 1 auto;width:min(100%,540px);max-height:none;min-height:0;margin:0;padding:0;overflow:visible;border:0;background:transparent}
+.idr-discord-dialog{position:relative;box-sizing:border-box;width:100%;padding:25px 24px 23px;border:1px solid rgba(255,255,255,.75);border-radius:27px;background:rgba(245,245,245,.94);color:#101114;box-shadow:0 18px 65px rgba(0,0,0,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.idr-discord-heading{display:flex;align-items:center;gap:14px;padding-right:48px;font:700 23px Kanit,Arial,sans-serif}
+.idr-discord-icon{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#101114;color:#fff;font:700 22px Arial,sans-serif}
+.idr-discord-close{position:absolute;top:22px;right:22px;width:46px;height:46px;border:0;border-radius:50%;background:#e4e4e4;color:#555;font:300 27px Arial;cursor:pointer}
+.idr-discord-join{display:inline-flex;align-items:center;justify-content:center;margin-top:21px;min-width:148px;padding:13px 22px;border-radius:30px;background:#101114;color:#fff;font:600 16px Kanit,Arial,sans-serif;text-decoration:none}
+.idr-discord-join:active{transform:scale(.98)}
+@media(max-width:560px){.idr-discord-dialog{padding:22px 20px 21px;border-radius:25px}.idr-discord-heading{font-size:21px}.idr-discord-close{top:19px;right:19px;width:44px;height:44px}}
+
 /* ICON DXRA in-page back button */
 #idrBackButton{position:fixed;left:14px;bottom:14px;z-index:49;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid #c8ff35a8;border-radius:11px;background:linear-gradient(145deg,#20232cf5,#0d0e13f5);color:#f5f5f6;font:600 13px Kanit,sans-serif;box-shadow:0 8px 24px #0009;backdrop-filter:blur(14px);cursor:pointer}
 #idrBackButton[hidden]{display:none!important}#idrBackButton b{font-size:18px;color:#d5ff65;line-height:1}
@@ -1099,10 +1112,11 @@ function openIdrGangDiscordProfile(){
  const body=document.getElementById('idrSocialBody');
  if(!screen||!title||!body)return;
  if(screen.parentElement!==document.body)document.body.appendChild(screen);
- title.textContent='Discord · ICON DXRA';
  screen.classList.add('discord-open');
- body.innerHTML='<div style="background:#232428;color:#fff;min-height:100%;border-radius:14px;padding:22px 18px;box-sizing:border-box;text-align:center"><div style="width:104px;height:104px;margin:12px auto 16px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#5865f2,#303b9b);border:3px solid #8e98ff;box-shadow:0 8px 28px #5865f255;font:900 32px Orbitron,Arial">IDR</div><div style="font:800 11px Orbitron,Arial;letter-spacing:2px;color:#aeb5ff">OFFICIAL COMMUNITY</div><h2 style="font:800 22px Arial;margin:9px 0 5px">ICON DXRA</h2><div style="font:12px Arial;color:#b5bac1">HOUSE OF LEGEND · DISCORD SERVER</div><div style="height:1px;background:#ffffff20;margin:20px 0"></div><p style="font:13px/1.8 Kanit,Arial;color:#e0e1e5;margin:0">พื้นที่ติดตามข่าวสาร ประกาศ และพูดคุยกับครอบครัว ICON DXRA</p><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0"><span style="padding:7px 11px;border-radius:20px;background:#30323a;color:#d9dcff;font:11px Arial">ประกาศจากแก๊ง</span><span style="padding:7px 11px;border-radius:20px;background:#30323a;color:#d9dcff;font:11px Arial">ข่าวสาร</span><span style="padding:7px 11px;border-radius:20px;background:#30323a;color:#d9dcff;font:11px Arial">ชุมชน IDR</span></div><div style="padding:13px;border:1px solid #ffffff20;border-radius:10px;color:#b5bac1;font:12px/1.7 Arial">ช่องทาง Discord อย่างเป็นทางการของครอบครัว ICON DXRA</div><a class="idr-social-openlink" style="display:flex;justify-content:center;box-sizing:border-box;width:100%;margin-top:16px;background:#5865f2;color:#fff;padding:13px 16px;border-radius:9px;font:700 13px Arial;text-decoration:none" href="https://discord.gg/WTm3hpC96" target="_blank" rel="noopener noreferrer">เข้าร่วม Discord แก๊ง ↗</a></div>';
- screen.classList.add('open');screen.setAttribute('aria-hidden','false');
+ title.textContent='Discord · ICON DXRA';
+ body.innerHTML='<section class="idr-discord-dialog" role="dialog" aria-modal="true" aria-label="Discord ICON DXRA"><button class="idr-discord-close" type="button" aria-label="ปิด" onclick="closeIdrSocialApp()">×</button><div class="idr-discord-heading"><span class="idr-discord-icon">♧</span><strong>ดิสคอร์ด</strong></div><a class="idr-discord-join" href="https://discord.gg/WTm3hpC96" target="_blank" rel="noopener noreferrer">เข้าดิสคอร์ด</a></section>';
+ screen.classList.add('open');
+ screen.setAttribute('aria-hidden','false');
 }
 function openIdrSocialApp(app){
  const screen=document.getElementById('idrSocialScreen'),title=document.getElementById('idrSocialTitle'),body=document.getElementById('idrSocialBody');
