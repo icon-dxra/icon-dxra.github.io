@@ -769,7 +769,7 @@ body{background:#090a0b!important;background-image:radial-gradient(ellipse at 50
 .tab.active,.tab:hover{background:#c8ff35!important;color:#11150a!important;border-color:#c8ff35!important;box-shadow:0 5px 22px #c8ff3525!important}
 .hero{display:none!important}
 .idr-dashboard{padding:20px 0 10px}
-.idr-profile-banner{position:relative;overflow:hidden;min-height:260px;border:1px solid #c8ff3540;border-radius:24px;padding:20px;background-color:#090c0b;background-image:linear-gradient(90deg,rgba(5,8,7,.58),rgba(5,8,7,.22)),url("./assets/idr-top-banner.png?v=3");background-position:center;background-repeat:no-repeat;background-size:cover;box-shadow:0 18px 48px #0009}
+.idr-profile-banner{position:relative;overflow:hidden;min-height:260px;border:1px solid #c8ff3540;border-radius:24px;padding:20px;background-color:#090c0b;background-image:linear-gradient(90deg,rgba(5,8,7,.58),rgba(5,8,7,.22)),url("./assets/idr-top-banner.png?v=4");background-position:center;background-repeat:no-repeat;background-size:cover;box-shadow:0 18px 48px #0009}
 .idr-banner-art{position:absolute;inset:0;background:radial-gradient(ellipse at 82% 20%,#c8ff3522,transparent 35%),linear-gradient(115deg,transparent 25%,#c8ff350b 60%,transparent 80%);pointer-events:none}
 .idr-banner-top,.idr-banner-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .idr-online-chip,.idr-year-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:30px;background:#080a08b8;border:1px solid #ffffff18;font-size:11px;font-weight:700;letter-spacing:.5px}
@@ -853,7 +853,7 @@ body:before,body:after{display:none!important}
 .tabs{padding:0 0 8px;gap:6px}.tab{border-radius:22px;padding:8px 12px;background:#19191b;border-color:#29292b;color:#aaa}.tab.active{background:#c8f52e;color:#101010;border-color:#c8f52e;box-shadow:none}
 main.wrap{width:min(100% - 28px,720px)}
 .idr-dashboard{padding:8px 0 10px}
-.idr-profile-banner{min-height:190px;border-radius:24px;padding:15px;border:1px solid #ffffff12;background-color:#101315!important;background-image:linear-gradient(110deg,rgba(10,12,14,.52),rgba(10,12,14,.18)),url("/assets/idr-top-banner.png?v=3")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:cover!important;box-shadow:none}
+.idr-profile-banner{min-height:190px;border-radius:24px;padding:15px;border:1px solid #ffffff12;background-color:#101315!important;background-image:linear-gradient(110deg,rgba(10,12,14,.52),rgba(10,12,14,.18)),url("/assets/idr-top-banner.png?v=4")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:cover!important;box-shadow:none}
 .idr-banner-art{opacity:.6}
 .idr-banner-top{display:none}
 .idr-banner-content{gap:15px;margin:18px 0 15px}
@@ -899,10 +899,14 @@ footer{border-color:#292929;color:#858585}
 .idr-social-screen.discord-open .idr-social-top{display:none!important}
 .idr-social-screen.discord-open .idr-social-body{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;width:min(100%,540px)!important;height:auto!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:transparent!important}
 .idr-social-screen.discord-open .idr-discord-dialog{width:min(100%,540px)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 48px)!important;flex:none!important;overflow:auto!important}
-/* Show the full banner image so none of its lettering is cropped */
-.idr-profile-banner{background-image:none!important;background-color:#090c0b!important}
-.idr-profile-bg{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important}
-@media(max-width:560px){.idr-profile-bg{object-fit:contain!important;object-position:center center!important}}
+/* Banner repair: fill the complete frame cleanly on desktop and mobile */
+.idr-profile-banner{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:300px!important;padding:22px!important;background:#090c0b!important}
+.idr-profile-bg{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;z-index:-1!important;pointer-events:none!important}
+.idr-profile-banner:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,6,5,.72),rgba(4,6,5,.24) 58%,rgba(4,6,5,.18)),linear-gradient(0deg,rgba(4,6,5,.55),transparent 45%)}
+.idr-profile-banner .idr-banner-art{z-index:0!important;opacity:.35!important}
+.idr-profile-banner .idr-banner-top,.idr-profile-banner .idr-banner-content,.idr-profile-banner .idr-banner-bottom{position:relative!important;z-index:1!important}
+@media(max-width:620px){.idr-profile-banner{min-height:240px!important;padding:16px!important;border-radius:20px!important}.idr-profile-bg{object-position:center!important}.idr-banner-content{gap:12px!important;margin:20px 0 16px!important}.idr-brand-avatar{width:76px!important;height:76px!important;flex-basis:76px!important}.idr-banner-copy h1{font-size:clamp(22px,7vw,34px)!important}}
+
 
 </style>
 </head>
@@ -952,7 +956,7 @@ footer{border-color:#292929;color:#858585}
 <section class="page active" id="home">
  <section class="idr-dashboard">
   <div class="idr-profile-banner">
-   <img class="idr-profile-bg" src="/assets/idr-top-banner.png?v=3" alt="" aria-hidden="true">
+   <img class="idr-profile-bg" src="/assets/idr-top-banner.png?v=4" alt="" aria-hidden="true">
    <div class="idr-banner-art"></div>
    <div class="idr-banner-top"><span class="idr-online-chip"><i></i> HOUSE OF LEGEND</span><span class="idr-year-chip">EST. 2020</span></div>
    <div class="idr-banner-content"><div class="idr-brand-avatar"><img src="assets/idr-5year-logo.webp" alt="ICON DXRA"></div><div class="idr-banner-copy"><div class="kicker">WELCOME TO THE FAMILY</div><h1>ICON DXRA</h1><p>HOUSE OF ICON DXRA FAMILY</p><div class="idr-banner-stats"><span>ONE FAMILY</span><b>·</b><span>ONE GANG</span><b>·</b><span>ONE IDR</span></div></div></div>
