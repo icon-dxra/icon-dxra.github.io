@@ -1598,6 +1598,15 @@ footer{border-color:#292929;color:#858585}
 .idr-image-lightbox-close{position:absolute;z-index:2;top:-13px;right:-8px;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#25262c;color:#fff;font-size:27px;line-height:1;cursor:pointer}
 .idr-image-lightbox-hint{padding:6px 12px;border-radius:20px;background:#17181dcc;color:#c5c6ca;font-size:11px}
 
+
+/* FIX PROFILE CLOSE BUTTON HIT AREA */
+.idr-member-detail{z-index:100000!important}
+.idr-member-dialog{position:relative;z-index:1}
+.idr-member-close{z-index:20!important;display:grid!important;place-items:center!important;pointer-events:auto!important;touch-action:manipulation!important}
+.idr-member-backdrop{z-index:0;pointer-events:auto!important}
+.idr-image-lightbox{z-index:100010!important}
+.idr-image-lightbox-close{z-index:20!important;pointer-events:auto!important;touch-action:manipulation!important}
+
 </style>
 </head>
 <body>
@@ -2088,7 +2097,9 @@ volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volum
  function close(){hidePhoto();modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  avatarEl.addEventListener('click',()=>showPhoto(avatarEl.currentSrc||avatarEl.src,avatarEl.alt));
  document.querySelectorAll('#members .member').forEach(card=>{card.setAttribute('tabindex','0');card.setAttribute('role','button');card.addEventListener('click',()=>open(card));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card);}});});
- modal.querySelectorAll('[data-idr-close]').forEach(el=>el.addEventListener('click',close));
+ modal.querySelectorAll('[data-idr-close]').forEach(el=>{el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();close();});el.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();close();});});
+ document.addEventListener('click',e=>{const target=e.target;if(target&&target.closest&&target.closest('#idrMemberDetail [data-idr-close]'))close();},true);
+ document.getElementById('idrMemberDetail').querySelector('.idr-member-close')?.addEventListener('touchend',e=>{e.preventDefault();close();},{passive:false});
  viewer.querySelectorAll('[data-idr-image-close]').forEach(el=>el.addEventListener('click',hidePhoto));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(viewer.classList.contains('is-open'))hidePhoto();else if(modal.classList.contains('is-open'))close();}});
 })();
