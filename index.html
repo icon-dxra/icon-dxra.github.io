@@ -1423,7 +1423,8 @@ function openIdrSocialApp(app){
   const old=document.getElementById('idrTikTokEmbedScript');if(old)old.remove();const script=document.createElement('script');script.id='idrTikTokEmbedScript';script.async=true;script.src='https://www.tiktok.com/embed.js';body.appendChild(script);
  }
  // Place Back and Exit controls as an overlay on the app content, rather than in a separate top bar.
- const topbar=screen.querySelector('.idr-social-top');
+ let topbar=screen.querySelector('.idr-social-top');
+ if(!topbar){topbar=document.createElement('div');topbar.className='idr-social-top';topbar.innerHTML='<button class="idr-social-back" type="button" onclick="goBackIdrApp()">‹ กลับ</button><div><div class="idr-social-title">'+app+'</div><div class="idr-social-sub">ICON DXRA · APP</div></div><button class="idr-social-exit" type="button" onclick="closeIdrSocialApp()" aria-label="ออกจากแอป">× ออก</button>';}
  if(topbar){
   body.appendChild(topbar);
   appForce(body,{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',display:'block',overflowY:'auto'});
