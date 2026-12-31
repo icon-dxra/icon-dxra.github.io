@@ -958,6 +958,175 @@ footer{border-color:#292929;color:#858585}
 @media(max-width:760px){.idr-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.idr-profile-banner{min-height:330px;padding:18px}.idr-banner-content{margin:38px 0 34px;gap:16px}.idr-brand-avatar{width:100px;height:100px;flex-basis:100px}}
 @media(max-width:520px){.idr-profile-banner{min-height:310px;padding:15px;border-radius:20px;background-position:center}.idr-profile-banner:after{background:linear-gradient(90deg,rgba(3,5,5,.78),rgba(3,5,5,.42)),linear-gradient(0deg,rgba(3,5,5,.8),transparent 55%)}.idr-banner-content{align-items:flex-start;flex-direction:column;gap:12px;margin:30px 0 28px}.idr-brand-avatar{width:78px;height:78px;flex-basis:78px;border-width:2px}.idr-banner-copy h1{font-size:clamp(28px,9vw,40px);letter-spacing:1px}.idr-banner-copy p{font-size:11px}.idr-banner-stats{font-size:8px;gap:6px}.idr-banner-bottom{font-size:8px;letter-spacing:.5px}.idr-online-chip,.idr-year-chip{font-size:9px;padding:6px 9px}.idr-dashboard-grid{gap:9px}.idr-dash-card{min-height:82px;padding:11px 9px;gap:8px;border-radius:14px}.idr-dash-icon{width:36px;height:36px;flex-basis:36px;font-size:16px;border-radius:11px}.idr-dash-copy small{font-size:7px;letter-spacing:.6px}.idr-dash-copy strong{font-size:12px}.idr-dash-copy em{font-size:9px}.idr-dash-arrow{font-size:15px}.idr-social-strip{gap:7px;padding:13px}.idr-social-strip a{font-size:10px;padding:7px 10px}}
 
+
+/* IDR MEMBER PROFILE REDESIGN — GLASS DOSSIER */
+#memberProfile{
+  padding:clamp(8px,2.5vw,28px)!important;
+  background:rgba(3,5,9,.48)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(.72)!important;
+  backdrop-filter:blur(22px) saturate(.72)!important;
+}
+#memberProfile.open{animation:idrProfileBackdrop .28s ease both}
+@keyframes idrProfileBackdrop{from{opacity:0}to{opacity:1}}
+#memberProfile .idr-command-profile{
+  position:relative!important;
+  width:min(1080px,94vw)!important;
+  max-height:min(88vh,900px)!important;
+  overflow:auto!important;
+  grid-template-columns:220px minmax(0,1fr)!important;
+  gap:0!important;
+  border:1px solid rgba(218,225,238,.28)!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,rgba(26,29,38,.97),rgba(7,9,14,.97) 68%)!important;
+  box-shadow:0 35px 110px #000d,0 0 0 1px #ffffff08,0 0 55px #aeb9d018!important;
+  scrollbar-width:thin;
+  scrollbar-color:#626b7b transparent;
+  animation:idrProfileRise .38s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes idrProfileRise{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:none}}
+#memberProfile .idr-profile-sidebar{
+  position:relative!important;
+  padding:24px 14px!important;
+  border-right:1px solid #ffffff16!important;
+  background:linear-gradient(180deg,rgba(42,46,57,.78),rgba(11,13,19,.94))!important;
+}
+#memberProfile .idr-side-title{font-family:Kanit,sans-serif!important;font-size:15px!important;color:#f4f5f8!important;letter-spacing:.2px!important}
+#memberProfile .idr-side-title b{color:#e3e7ef!important}
+#memberProfile .idr-profile-member{
+  min-height:58px!important;
+  border:1px solid #ffffff0e!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,.035)!important;
+  transition:background .2s,border-color .2s,transform .2s!important;
+}
+#memberProfile .idr-profile-member:hover{transform:translateX(3px);background:#ffffff0b!important;border-color:#ffffff35!important}
+#memberProfile .idr-profile-member.active{
+  border-color:#d7dce7a8!important;
+  background:linear-gradient(100deg,#d7dce71c,#ffffff05)!important;
+  box-shadow:inset 3px 0 #e4e8f0,0 5px 18px #0005!important;
+}
+#memberProfile .idr-profile-member img,#memberProfile .idr-mini-avatar{
+  width:42px!important;height:42px!important;border-radius:12px!important;border:1px solid #ffffff40!important;
+}
+#memberProfile .idr-profile-member small{color:#b8bec9!important;font-family:Kanit,sans-serif!important;font-size:10px!important}
+#memberProfile .idr-side-foot{color:#aeb4c0!important;letter-spacing:1.3px!important}
+#memberProfile .idr-profile-main{padding:30px 34px 22px!important}
+#memberProfile .idr-profile-kicker{color:#dfe3eb!important;letter-spacing:3px!important}
+#memberProfile .idr-profile-kicker span{color:#858d9c!important}
+#memberProfile .idr-profile-top{grid-template-columns:minmax(190px,30%) minmax(0,1fr)!important;gap:27px!important;margin-top:22px!important}
+#memberProfile .idr-profile-portrait{
+  height:340px!important;max-height:43vh!important;min-height:230px!important;
+  padding:6px!important;border:1px solid #d7dce75c!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#737b8b,#171b24 45%,#090b10)!important;
+  box-shadow:0 18px 42px #0009!important;overflow:hidden!important;
+}
+#memberProfile .idr-profile-portrait img{border-radius:11px!important}
+#memberProfile .idr-portrait-mark{font-size:25px!important;letter-spacing:1px!important}
+#memberProfile .idr-profile-eyebrow{color:#bfc6d2!important;letter-spacing:3px!important}
+#memberProfile .idr-profile-info h2{
+  font-family:Orbitron,Kanit,sans-serif!important;
+  font-size:clamp(21px,3.4vw,36px)!important;line-height:1.22!important;
+  letter-spacing:.3px!important;color:#f5f6f8!important;
+  text-shadow:0 8px 28px #0009!important;
+}
+#memberProfile .idr-profile-rank{
+  border:1px solid #d6dbe45e!important;border-radius:999px!important;
+  background:linear-gradient(110deg,#e4e7ed,#929aa8)!important;
+  color:#11151c!important;padding:7px 15px!important;
+  font:800 10px Orbitron,sans-serif!important;letter-spacing:1.1px!important;
+  box-shadow:0 5px 18px #c4ccd51c!important;
+}
+#memberProfile .idr-profile-facts{gap:9px!important;margin-top:19px!important}
+#memberProfile .idr-profile-facts div{
+  padding:11px 12px!important;border:1px solid #ffffff16!important;
+  border-radius:11px!important;background:linear-gradient(145deg,#ffffff0c,#ffffff04)!important;
+}
+#memberProfile .idr-profile-facts small{font-family:Kanit,sans-serif!important;color:#9ea6b4!important;font-size:10px!important}
+#memberProfile .idr-profile-facts b{font-family:Kanit,sans-serif!important;color:#f0f2f6!important;font-size:13px!important}
+#memberProfile .idr-online{color:#a9e4c2!important}
+#memberProfile .idr-profile-quote{font:600 10px Orbitron,sans-serif!important;letter-spacing:1.6px!important;color:#b9c0cc!important}
+#memberProfile .idr-profile-actions button{
+  border:1px solid #ffffff35!important;border-radius:10px!important;
+  background:linear-gradient(145deg,#303642,#171b23)!important;
+  color:#f4f5f7!important;padding:10px 15px!important;
+  box-shadow:0 6px 18px #0005!important;transition:.2s!important;
+}
+#memberProfile .idr-profile-actions button:hover{transform:translateY(-2px);border-color:#e2e6ee!important}
+#memberProfile .idr-profile-apps{
+  margin-top:22px!important;padding:16px!important;
+  border:1px solid #ffffff1b!important;border-radius:15px!important;
+  border-left:1px solid #ffffff35!important;
+  background:linear-gradient(120deg,#ffffff0b,#ffffff03)!important;
+}
+#memberProfile .idr-apps-heading span{color:#e1e5ed!important}
+#memberProfile .idr-inline-app-grid button{
+  border:1px solid #ffffff14!important;border-radius:12px!important;
+  background:rgba(255,255,255,.045)!important;min-height:76px!important;
+}
+#memberProfile .idr-inline-app-grid button:hover{border-color:#cbd2df8a!important;background:#ffffff10!important}
+#memberProfile .idr-profile-lower{gap:12px!important;margin-top:15px!important}
+#memberProfile .idr-profile-lower section{
+  border:1px solid #ffffff18!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#ffffff0a,#ffffff03)!important;
+}
+#memberProfile .idr-profile-lower h3{color:#e2e6ee!important;font-family:Kanit,sans-serif!important}
+#memberProfile .idr-profile-lower p{color:#c1c7d1!important}
+#memberProfile .idr-gallery-placeholder{border-radius:10px!important;color:#a3aab6!important}
+#memberProfile .idr-profile-footer{border-color:#ffffff18!important;color:#aeb5c0!important}
+#memberProfile .idr-profile-footer span{color:#e2e6ee!important}
+#memberProfile .idr-command-close{
+  position:absolute!important;top:13px!important;right:13px!important;z-index:20!important;
+  width:38px!important;height:38px!important;border:1px solid #ffffff45!important;
+  border-radius:50%!important;background:#171b24eF!important;color:#fff!important;
+  box-shadow:0 5px 18px #0008!important;font-size:24px!important;
+}
+@media(max-width:700px){
+ #memberProfile{padding:8px!important}
+ #memberProfile .idr-command-profile{
+   width:min(560px,96vw)!important;max-height:91vh!important;
+   display:flex!important;flex-direction:column!important;border-radius:20px!important;
+ }
+ #memberProfile .idr-profile-sidebar{
+   flex:0 0 auto!important;padding:12px 12px 10px!important;
+   border-right:0!important;border-bottom:1px solid #ffffff19!important;
+ }
+ #memberProfile .idr-side-title{padding:0 3px 9px!important;font-size:13px!important}
+ #memberProfile .idr-profile-sidebar #idrProfileMemberList{display:flex!important;gap:7px!important;overflow-x:auto!important;padding:1px 1px 4px!important}
+ #memberProfile .idr-profile-member{flex:0 0 145px!important;min-width:145px!important;margin:5px 0 0!important;padding:7px!important;font-size:11px!important}
+ #memberProfile .idr-profile-member img,#memberProfile .idr-mini-avatar{width:35px!important;height:35px!important}
+ #memberProfile .idr-profile-main{padding:16px 13px 15px!important}
+ #memberProfile .idr-profile-kicker{font-size:9px!important;letter-spacing:2px!important}
+ #memberProfile .idr-profile-top{grid-template-columns:104px minmax(0,1fr)!important;gap:12px!important;margin-top:13px!important}
+ #memberProfile .idr-profile-portrait{height:158px!important;min-height:158px!important;max-height:none!important;padding:4px!important;border-radius:13px!important}
+ #memberProfile .idr-profile-portrait img{border-radius:9px!important}
+ #memberProfile .idr-portrait-mark{left:10px!important;bottom:9px!important;font-size:19px!important}
+ #memberProfile .idr-profile-info h2{font-size:clamp(15px,4.5vw,21px)!important;overflow-wrap:anywhere!important;margin:7px 0 9px!important}
+ #memberProfile .idr-profile-eyebrow{font-size:8px!important;letter-spacing:1.7px!important}
+ #memberProfile .idr-profile-rank{font-size:8px!important;padding:6px 10px!important}
+ #memberProfile .idr-profile-facts{gap:6px!important;margin-top:11px!important}
+ #memberProfile .idr-profile-facts div{padding:7px!important;border-radius:8px!important}
+ #memberProfile .idr-profile-facts small{font-size:9px!important}
+ #memberProfile .idr-profile-facts b{font-size:10px!important}
+ #memberProfile .idr-profile-quote{font-size:8px!important;letter-spacing:.8px!important;margin:10px 0!important}
+ #memberProfile .idr-profile-actions{gap:6px!important}
+ #memberProfile .idr-profile-actions button{font-size:10px!important;padding:8px 9px!important}
+ #memberProfile .idr-profile-apps{margin-top:13px!important;padding:11px!important;border-radius:12px!important}
+ #memberProfile .idr-apps-heading{align-items:flex-start!important;flex-direction:column!important;gap:3px!important}
+ #memberProfile .idr-inline-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ #memberProfile .idr-inline-app-grid button{min-height:67px!important;padding:8px 3px!important;font-size:10px!important}
+ #memberProfile .idr-app-icon{width:37px!important;height:37px!important}
+ #memberProfile .idr-profile-lower{grid-template-columns:1fr!important;margin-top:11px!important}
+ #memberProfile .idr-profile-lower section{padding:11px!important}
+ #memberProfile .idr-profile-footer{font-size:8px!important;letter-spacing:1px!important;padding-top:11px!important}
+ #memberProfile .idr-command-close{top:9px!important;right:9px!important;width:33px!important;height:33px!important}
+}
+@media(max-width:370px){
+ #memberProfile .idr-profile-top{grid-template-columns:88px minmax(0,1fr)!important;gap:9px!important}
+ #memberProfile .idr-profile-portrait{height:139px!important;min-height:139px!important}
+ #memberProfile .idr-profile-info h2{font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){#memberProfile .idr-command-profile{animation:none!important}}
+
 </style>
 </head>
 <body>
