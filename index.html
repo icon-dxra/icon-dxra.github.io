@@ -1688,6 +1688,17 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
 
 </style>
 <!-- Pages deploy retry -->
+
+<style id="idr-global-crisp-fix-v2">
+/* Keep every normal page and card crisp; blur is reserved for modal backdrops only. */
+.idr-reveal,.idr-reveal.idr-from-left,.idr-reveal.idr-from-right,.idr-reveal.idr-visible,
+.idr-reveal.idr-from-left.idr-visible,.idr-reveal.idr-from-right.idr-visible{
+  filter:none!important;
+}
+.panel,.social,.item,.idr-home-card,.idr-home-card-art,.idr-home-card-copy{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+</style>
 </head>
 <body>
 <div id="idrBackgroundLayer" aria-hidden="true"></div>
