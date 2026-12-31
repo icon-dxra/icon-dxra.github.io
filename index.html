@@ -1589,47 +1589,6 @@ footer{border-color:#292929;color:#858585}
  <button class="profile-close idr-command-close" type="button" aria-label="ปิดโปรไฟล์" onclick="closeMemberProfile()">×</button>
 </div>
 
- <div class="profile-card phone-home">
-  <div class="phone-island"></div>
-  <div class="phone-status"><span id="profilePhoneTime">09:41</span><span>● ● ● ▰</span></div>
-  <button class="profile-close" type="button" aria-label="ปิดโทรศัพท์" onclick="closeMemberProfile()">×</button>
-  <div class="phone-wallpaper">
-   <div class="phone-date" id="phoneMemberName">ICON DXRA</div>
-   <div class="phone-subtitle">ONE FAMILY · ONE GANG</div>
-   <div class="phone-app-grid">
-    <button class="phone-app" id="profileFacebookApp" type="button" style="display:none" data-idr-app="Facebook">
-     <span class="phone-app-icon facebook-app">f</span><span>Facebook</span>
-    </button>
-    <button class="phone-app" type="button" onclick="openMemberGalleryApp()">
-     <span class="phone-app-icon photos-app"><span>✿</span></span><span>Photos</span>
-    </button>
-    <button class="phone-app" type="button" data-idr-app="Instagram">
-     <span class="phone-app-icon instagram-app"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="white" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="white" stroke-width="4"/><circle cx="35" cy="13" r="2.6" fill="white"/></svg></span><span>Instagram</span>
-    </button>
-    <button class="phone-app" type="button" data-idr-app="Discord">
-     <span class="phone-app-icon discord-app"><svg viewBox="0 0 48 48"><path fill="white" d="M14 12c6-3 14-3 20 0 4 6 6 13 6 20-4 4-8 6-12 7l-2-4c2-.5 4-1.5 5.5-2.6-5 2.4-10.5 2.4-15.5 0 1.5 1.1 3.5 2.1 5.5 2.6l-2 4c-4-1-8-3-12-7 0-7 2-14 6-20zm5 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm10 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span><span>Discord</span>
-    </button>
-    <button class="phone-app" type="button" data-idr-app="TikTok">
-     <span class="phone-app-icon tiktok-app"><svg viewBox="0 0 48 48"><path fill="white" d="M26 4h6c.5 5 3 8 8 9v6c-4 0-7-1-10-4v16a10 10 0 1 1-10-10v6a4 4 0 1 0 4 4V4z"/></svg></span><span>TikTok</span>
-    </button>
-    <button class="phone-app" type="button" data-idr-app="YouTube">
-     <span class="phone-app-icon youtube-app"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8" fill="white"/><path d="M20 17l12 7-12 7z" fill="#e00000"/></svg></span><span>YouTube</span>
-    </button>
-   </div>
-   <div class="phone-dock">
-    <div class="phone-dock-line"></div>
-    <span class="phone-dock-label">ICON DXRA</span>
-   </div>
-  </div>
-  <div id="idrSocialScreen" class="idr-social-screen" aria-hidden="true">
-   <div class="idr-social-top"><button class="idr-social-back" type="button" onclick="goBackIdrApp()">‹ กลับ</button><div><div class="idr-social-title" id="idrSocialTitle">YouTube</div><div class="idr-social-sub">ICON DXRA · APP</div></div><button class="idr-social-exit" type="button" onclick="closeIdrSocialApp()" aria-label="ออกจากแอป">× ออก</button></div>
-   <div class="idr-social-body" id="idrSocialBody"></div>
-  </div>
-  <div class="phone-home-indicator"></div>
- </div>
-</div>
-
-
 <div id="idrAppNotice" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="idrNoticeTitle" onclick="if(event.target===this)closeIdrAppNotice()">
  <div class="idr-notice-card">
   <button class="idr-notice-x" type="button" aria-label="ปิด" onclick="closeIdrAppNotice()">×</button>
@@ -1805,56 +1764,11 @@ const memberAchievements={0:['assets/khunphxen-record-01.webp','assets/khunphxen
 function openAchievementImage(src){const box=document.getElementById('achievementLightbox');if(!box)return;box.querySelector('img').src=src;box.classList.add('open');}
 function closeAchievementImage(){const box=document.getElementById('achievementLightbox');if(box){box.classList.remove('open');box.querySelector('img').src='';}}
 function renderMemberAchievements(index){const gallery=document.getElementById('achievementGallery');const empty=document.getElementById('achievementEmpty');if(!gallery||!empty)return;gallery.replaceChildren();const images=memberAchievements[index]||[];empty.style.display=images.length?'none':'block';images.forEach((src,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','ดูภาพผลงาน '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ภาพผลงานสมาชิก '+(i+1);img.loading='lazy';btn.appendChild(img);btn.addEventListener('click',()=>openAchievementImage(src));gallery.appendChild(btn);});}
-function openMemberGalleryApp(){
- const wall=document.querySelector('#memberProfile .phone-wallpaper');if(!wall)return;
- closeIdrSocialApp();
- wall.querySelector('.phone-date').textContent='PHOTOS';wall.querySelector('.phone-subtitle').textContent='MEMBER GALLERY';
- wall.querySelector('.phone-app-grid').style.display='none';wall.querySelector('.phone-dock').style.display='none';
- let view=document.getElementById('phonePhotosView');if(!view){view=document.createElement('div');view.id='phonePhotosView';view.className='phone-photos-view';wall.appendChild(view);}
- const images=memberAchievements[window.currentProfileIndex]||[];
- view.replaceChildren();
- const back=document.createElement('button');back.type='button';back.className='phone-photos-back';back.textContent='‹  HOME';back.addEventListener('click',closeMemberGalleryApp);view.appendChild(back);
- const heading=document.createElement('div');heading.style.cssText='color:#fff;font:700 11px Arial,sans-serif;margin:0 0 10px';heading.textContent='รูปผลงานของสมาชิก';view.appendChild(heading);
- const grid=document.createElement('div');grid.className='phone-photos-grid';view.appendChild(grid);
- if(!images.length){const empty=document.createElement('p');empty.className='phone-photos-empty';empty.textContent='สมาชิกคนนี้ยังไม่มีรูปภาพ';grid.appendChild(empty);return;}
- images.forEach((src,i)=>{const item=document.createElement('button');item.type='button';item.className='phone-photo-item';item.setAttribute('aria-label','เปิดรูปที่ '+(i+1));const img=document.createElement('img');img.src=src;img.alt='ภาพผลงาน '+(i+1);img.loading='eager';img.onerror=function(){item.style.display='none';};item.appendChild(img);item.addEventListener('click',()=>openAchievementImage(src));grid.appendChild(item);});
-}
-function closeMemberGalleryApp(){
- const wall=document.querySelector('#memberProfile .phone-wallpaper');if(!wall)return;
- wall.querySelector('.phone-date').textContent=document.getElementById('phoneMemberName')?.dataset.memberName||'ICON DXRA';
- wall.querySelector('.phone-subtitle').textContent='ONE FAMILY · ONE GANG';
- wall.querySelector('.phone-app-grid').style.display='grid';
- wall.querySelector('.phone-dock').style.display='flex';
- const view=document.getElementById('phonePhotosView');if(view)view.remove();
-}
-function updateProfilePhoneClock(){
- const el=document.getElementById('profilePhoneTime');
- if(!el)return;
- el.textContent=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
-}
-updateProfilePhoneClock();
-if(!window.idrPhoneClockTimer)window.idrPhoneClockTimer=setInterval(updateProfilePhoneClock,1000);
-
 function openMemberProfile(card,index){
- updateProfilePhoneClock();
  const name=card.querySelector('.member-name')?.textContent.trim()||'ICON DXRA MEMBER';
  const rank=card.querySelector('.role')?.textContent.trim()||'MEMBER';
  const photo=card.querySelector('img.member-photo');
  const id='IDR-'+String(index+1).padStart(3,'0');
- const profileList=document.getElementById('idrProfileMemberList');
- if(profileList){
-  profileList.innerHTML='';
-  document.querySelectorAll('#members .member').forEach((item,i)=>{
-   const nm=item.querySelector('.member-name')?.textContent.trim()||'ICON DXRA';
-   const rk=item.querySelector('.role')?.textContent.trim()||'MEMBER';
-   const im=item.querySelector('img.member-photo');
-   const btn=document.createElement('button');btn.type='button';btn.className='idr-profile-member'+(i===index?' active':'');
-   const pic=im?'<img src="'+im.src+'" alt="">':'<span class="idr-mini-avatar">IDR</span>';
-   btn.innerHTML=pic+'<span>'+nm+'<small>'+rk+'</small></span>';
-   btn.onclick=()=>openMemberProfile(item,i);profileList.appendChild(btn);
-  });
-  const count=document.getElementById('idrProfileCount');if(count)count.textContent=String(profileList.children.length).padStart(2,'0');
- }
  const set=(key,value)=>{const el=document.getElementById(key);if(el)el.textContent=value;};
  set('idrProfileName',name);set('idrProfileRank',rank);set('idrProfileId',id);
  set('idrProfileRealName',name.split('_')[0]);
@@ -1872,21 +1786,6 @@ function openMemberProfile(card,index){
  if(facebookLink){const url=facebookLinks[index];facebookLink.href=url||'#';facebookLink.style.display=url?'inline-block':'none';}
  if(facebookApp){const url=facebookLinks[index];facebookApp.style.display=url?'flex':'none';window.idrFacebookUrl=url||'';window.idrFacebookName=name;window.idrFacebookRank=rank;window.idrFacebookAvatar=photo?.currentSrc||photo?.src||'';}
  window.idrDiscordUserId=index===0?'1055802832663625770':'';window.idrDiscordMemberName=name;window.idrDiscordMemberRank=rank;window.idrDiscordMemberAvatar=photo?.currentSrc||photo?.src||'';
- const phoneName=document.getElementById('phoneMemberName');if(phoneName){phoneName.textContent=name;phoneName.dataset.memberName=name;}
- const phoneWallpaper=document.querySelector('#memberProfile .phone-wallpaper');
- if(phoneWallpaper){
-  const avatar=photo?.currentSrc||photo?.src;
-  if(avatar){
-   phoneWallpaper.style.backgroundImage="linear-gradient(rgba(5,6,10,.58),rgba(5,6,10,.78)),url('"+avatar.replace(/'/g,"%27")+"')";
-   phoneWallpaper.style.backgroundSize="cover,cover";
-   phoneWallpaper.style.backgroundPosition="center,center";
-  }else{
-   phoneWallpaper.style.backgroundImage="";
-   phoneWallpaper.style.backgroundSize="";
-   phoneWallpaper.style.backgroundPosition="";
-  }
- }
- closeMemberGalleryApp();
  renderMemberAchievements(index);
  const modal=document.getElementById('memberProfile');
  modal.classList.add('open');
@@ -1942,7 +1841,6 @@ window.addEventListener('popstate',()=>{
 /* Always return to the home screen after a full page refresh. */
 if(location.hash){history.replaceState({idrPage:'home'},'',location.pathname+location.search);}
 showPage('home',{fromHistory:true});
-initUpdateDots();
 initUpdateDots();
 
 function closeDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(toast){toast.classList.remove('show');setTimeout(()=>toast.remove(),500);}}
