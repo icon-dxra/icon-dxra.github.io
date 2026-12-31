@@ -899,6 +899,9 @@ footer{border-color:#292929;color:#858585}
 .idr-social-screen.discord-open .idr-social-top{display:none!important}
 .idr-social-screen.discord-open .idr-social-body{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;width:min(100%,540px)!important;height:auto!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:transparent!important}
 .idr-social-screen.discord-open .idr-discord-dialog{width:min(100%,540px)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 48px)!important;flex:none!important;overflow:auto!important}
+/* Remove the READY / fingerprint intro screen completely */
+#idrIntro{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
 /* Discord modal repair: fixed backdrop + compact responsive card */
 #idrSocialScreen.discord-open{position:fixed!important;inset:0!important;z-index:99999!important;display:none;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;margin:0!important;padding:18px!important;overflow:auto!important;border:0!important;border-radius:0!important;background:rgba(4,5,8,.58)!important;backdrop-filter:blur(13px)!important;-webkit-backdrop-filter:blur(13px)!important}
 #idrSocialScreen.discord-open.open{display:flex!important}
