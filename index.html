@@ -1606,7 +1606,20 @@ function openIdrSocialApp(app){
 }
 
 // Robust delegated app launcher for touch and mouse input.
-/* App buttons use their native click handlers. Avoid duplicate pointer/touch interception on mobile. */
+/* Single delegated click handler for every member app launcher. Native click also covers touch input. */
+(function(){
+ document.addEventListener('click',function(event){
+  const target=event.target&&event.target.nodeType===1?event.target:event.target?.parentElement;
+  const button=target?.closest?.('.idr-inline-app-grid button[data-idr-app],.phone-app[data-idr-app]');
+  if(!button)return;
+  const app=button.getAttribute('data-idr-app');
+  if(!app)return;
+  event.preventDefault();
+  event.stopPropagation();
+  try{openIdrSocialApp(app);}
+  catch(error){console.error('ICON DXRA app launch error:',error);alert('เปิดแอปไม่สำเร็จ กรุณาลองอีกครั้ง');}
+ },true);
+})();
 function goBackIdrApp(){
  closeIdrDiscordModal();
  const previous=window.idrAppHistory&&window.idrAppHistory.length?window.idrAppHistory.pop():null;
