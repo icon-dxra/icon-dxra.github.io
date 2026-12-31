@@ -1552,6 +1552,28 @@ footer{border-color:#292929;color:#858585}
 #members .member-category-head{margin-bottom:9px}
 @media(max-width:480px){#members .grid{gap:8px}#members .member{min-height:74px;gap:11px;padding:9px 10px}#members .member-photo,#members .avatar{width:52px;height:52px;min-width:52px;flex-basis:52px}#members .member-name{font-size:14px}#members .member .role{max-width:92px;font-size:8px;padding:4px 6px}}
 
+
+/* CLICKABLE MEMBER DETAIL */
+.idr-member-detail{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:18px}
+.idr-member-detail.is-open{display:flex}
+.idr-member-backdrop{position:absolute;inset:0;background:#000d;backdrop-filter:blur(5px)}
+.idr-member-dialog{position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;padding:22px;border:1px solid #a82b36;border-radius:17px;background:linear-gradient(145deg,#1c1e24,#0e0f13);color:#f5f5f6;box-shadow:0 20px 70px #000b}
+.idr-member-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid #ffffff25;border-radius:50%;background:#292b31;color:#fff;font-size:24px;cursor:pointer}
+.idr-member-top{display:flex;align-items:center;gap:16px;padding:8px 35px 18px 0;border-bottom:1px solid #ffffff20}
+.idr-member-avatar{width:94px;height:94px;flex:0 0 94px;object-fit:cover;border:2px solid #c52d39;border-radius:12px;background:#181a20}
+.idr-member-heading{min-width:0}.idr-member-heading small{color:#a5a9b2;font:700 9px Orbitron,sans-serif;letter-spacing:1px}
+.idr-member-heading h2{margin:5px 0;color:#fff;font:800 21px Kanit,sans-serif;overflow-wrap:anywhere}
+.idr-member-heading span{display:inline-block;padding:4px 10px;border:1px solid #a52c36;border-radius:6px;background:#35171c;color:#ff7b83;font-size:11px}
+.idr-member-info{display:flex;justify-content:space-between;margin-top:14px;padding:12px;border-radius:9px;background:#ffffff09;color:#aeb2bb;font-size:12px}.idr-member-info b{color:#f3f3f4}
+.idr-member-block{margin-top:15px;padding:14px;border:1px solid #ffffff18;border-radius:11px;background:#ffffff07}
+.idr-member-block h3{margin:0 0 11px;color:#f0f1f3;font-size:14px}
+.idr-member-facebook{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border:1px solid #ffffff20;border-radius:8px;background:#20232b;color:#fff;text-decoration:none;font-weight:700}
+.idr-member-facebook span{font-size:18px}.idr-member-block p{margin:7px 0 0;color:#9297a1;font-size:11px}
+.idr-member-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.idr-member-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #ffffff24;border-radius:8px;background:#181a20}
+#members .member{cursor:pointer}#members .member:focus-visible{outline:2px solid #d83b48;outline-offset:3px}
+@media(max-width:480px){.idr-member-dialog{padding:16px}.idr-member-top{gap:12px}.idr-member-avatar{width:78px;height:78px;flex-basis:78px}.idr-member-heading h2{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -1682,6 +1704,20 @@ footer{border-color:#292929;color:#858585}
 
 
 
+
+<div id="idrMemberDetail" class="idr-member-detail" aria-hidden="true">
+ <div class="idr-member-backdrop" data-idr-close></div>
+ <section class="idr-member-dialog" role="dialog" aria-modal="true" aria-label="ข้อมูลสมาชิก">
+  <button class="idr-member-close" type="button" data-idr-close aria-label="ปิด">×</button>
+  <div class="idr-member-top">
+   <img class="idr-member-avatar" id="idrDetailAvatar" src="" alt="รูปสมาชิก">
+   <div class="idr-member-heading"><small>ICON DXRA MEMBER</small><h2 id="idrDetailName">ชื่อสมาชิก</h2><span id="idrDetailRank">MEMBER</span></div>
+  </div>
+  <div class="idr-member-info"><span>กลุ่ม</span><b>ICON DXRA</b></div>
+  <section class="idr-member-block"><h3>ช่องทางติดตาม</h3><a id="idrDetailFacebook" class="idr-member-facebook" href="#" target="_blank" rel="noopener">f&nbsp; Facebook <span>↗</span></a><p id="idrDetailNoFacebook">ยังไม่ได้เพิ่มลิงก์ Facebook</p></section>
+  <section class="idr-member-block"><h3>รูปภาพสมาชิก</h3><div id="idrDetailGallery" class="idr-member-gallery"></div></section>
+ </section>
+</div>
 <div id="idrAppNotice" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="idrNoticeTitle" onclick="if(event.target===this)closeIdrAppNotice()">
  <div class="idr-notice-card">
   <button class="idr-notice-x" type="button" aria-label="ปิด" onclick="closeIdrAppNotice()">×</button>
@@ -1986,6 +2022,37 @@ volume.addEventListener('input',()=>{if(ytReady){ytPlayer.setVolume(Number(volum
    return '<article class="item announcement"><div class="num">!</div><div><h3>'+esc(m.author||'ICON DXRA')+'</h3><p>'+body+'</p>'+files+'<div class="muted">'+esc(stamp)+' · <a href="'+esc(m.url)+'" target="_blank" rel="noopener">เปิดประกาศใน Discord ↗</a></div></div></article>';
   }).join('');
  }catch(e){root.innerHTML='<article class="item announcement"><div class="num">!</div><div><h3>ยังเชื่อมต่อ Discord ไม่สำเร็จ</h3><p>โปรดลองใหม่ภายหลัง</p></div></article>';}
+})();
+
+
+/* ICON DXRA member detail interaction */
+(function(){
+ const modal=document.getElementById('idrMemberDetail');
+ if(!modal)return;
+ const nameEl=document.getElementById('idrDetailName');
+ const rankEl=document.getElementById('idrDetailRank');
+ const avatarEl=document.getElementById('idrDetailAvatar');
+ const fbEl=document.getElementById('idrDetailFacebook');
+ const noFb=document.getElementById('idrDetailNoFacebook');
+ const gallery=document.getElementById('idrDetailGallery');
+ function open(card){
+  const name=card.querySelector('.member-name')?.textContent?.trim()||'สมาชิก ICON DXRA';
+  const rank=card.querySelector('.role')?.textContent?.trim()||'MEMBER';
+  const photo=card.querySelector('.member-photo img')?.src||card.querySelector('img.member-photo')?.src||'';
+  const face=card.dataset.facebook||'';
+  const photos=(card.dataset.photos||'').split('|').map(x=>x.trim()).filter(Boolean);
+  nameEl.textContent=name;rankEl.textContent=rank;
+  avatarEl.src=photo||'./assets/idr-5year-logo.webp';
+  fbEl.href=face||'#';fbEl.style.display=face?'flex':'none';noFb.style.display=face?'none':'block';
+  gallery.replaceChildren();
+  [photo,...photos].filter(Boolean).forEach(src=>{const img=document.createElement('img');img.src=src;img.alt='รูปภาพ '+name;gallery.appendChild(img);});
+  if(!gallery.children.length){const p=document.createElement('p');p.textContent='ยังไม่ได้เพิ่มรูปภาพ';gallery.appendChild(p);}
+  modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ }
+ function close(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ document.querySelectorAll('#members .member').forEach(card=>{card.setAttribute('tabindex','0');card.setAttribute('role','button');card.addEventListener('click',()=>open(card));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card);}});});
+ modal.querySelectorAll('[data-idr-close]').forEach(el=>el.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
 })();
 
 </script>
