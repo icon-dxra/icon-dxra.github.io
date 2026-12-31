@@ -1439,9 +1439,28 @@ document.addEventListener('click',function(event){
 function closeIdrSocialApp(){
  closeIdrDiscordModal();
  const screen=document.getElementById('idrSocialScreen'),body=document.getElementById('idrSocialBody');
- if(screen){screen.classList.remove('open','discord-open');screen.setAttribute('aria-hidden','true');}
+ if(screen){
+  screen.classList.remove('open','discord-open');
+  screen.setAttribute('aria-hidden','true');
+  screen.style.setProperty('display','none','important');
+  screen.style.setProperty('pointer-events','none','important');
+ }
  if(body)body.innerHTML='';
+ document.body.style.overflow='';
 }
+// Mobile-safe close handling: support click, pointer and touch activation.
+function idrCloseFromControl(event){
+ const target=event.target&&event.target.nodeType===1?event.target:event.target?.parentElement;
+ const closeButton=target?.closest?.('#idrSocialScreen .idr-social-exit,#idrSocialScreen .idr-social-back,#idrSocialScreen .idr-discord-close');
+ if(!closeButton)return;
+ event.preventDefault();
+ event.stopPropagation();
+ if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+ closeIdrSocialApp();
+}
+document.addEventListener('click',idrCloseFromControl,true);
+document.addEventListener('pointerup',idrCloseFromControl,true);
+document.addEventListener('touchend',idrCloseFromControl,{capture:true,passive:false});
 // Reliable close controls for mobile browsers, including buttons whose inline handler is blocked.
 document.addEventListener('click',function(event){
  const closeButton=event.target.closest('#idrSocialScreen .idr-social-exit,#idrSocialScreen .idr-social-back,#idrSocialScreen .idr-discord-close');
