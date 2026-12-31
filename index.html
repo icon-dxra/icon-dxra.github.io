@@ -28,6 +28,9 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#828792;font-size:1
 #idrBackButton[hidden]{display:none!important}#idrBackButton b{font-size:18px;color:#d5ff65;line-height:1}
 @media(max-width:560px){#idrBackButton{left:9px;bottom:9px;padding:9px 12px;font-size:12px}}
 
+/* Discord gang profile preview */
+.idr-social-strip-button{border:0;background:transparent;color:inherit;font:inherit;padding:0;cursor:pointer}
+.socials button.social{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 /* ICON DXRA music player */
 .music-player{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;align-items:center;gap:7px;padding:7px 9px;background:linear-gradient(145deg,#20232cf5,#0d0e13f5);border:1px solid #c8ff35a8;border-radius:11px;box-shadow:0 8px 24px #0009;backdrop-filter:blur(14px);max-width:calc(100vw - 20px)}
 .music-disc{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#e9e9ec 0 12%,#8e111c 14% 48%,#15161b 51%);color:white;font-size:12px;flex-shrink:0}
@@ -925,15 +928,15 @@ footer{border-color:#292929;color:#858585}
    <button class="idr-dash-card" onclick="showPage('activities')"><span class="idr-dash-icon">⚡</span><span class="idr-dash-copy"><small>FAMILY MOMENTS</small><strong>กิจกรรมแก๊ง</strong><em>กิจกรรมและความทรงจำ</em></span><b class="idr-dash-arrow">↗</b></button>
    <button class="idr-dash-card" onclick="showPage('rules')"><span class="idr-dash-icon">◈</span><span class="idr-dash-copy"><small>OUR STANDARD</small><strong>กฎระเบียบแก๊ง</strong><em>มาตรฐานของครอบครัว</em></span><b class="idr-dash-arrow">↗</b></button>
    <button class="idr-dash-card" onclick="showPage('follow')"><span class="idr-dash-icon">⌁</span><span class="idr-dash-copy"><small>GTA COMMUNITY</small><strong>เซิร์ฟเวอร์ที่พวกเราเล่น</strong><em>Legend of RolePlay</em></span><b class="idr-dash-arrow">↗</b></button>
-   <a class="idr-dash-card" href="https://discord.gg/WTm3hpC96" target="_blank" rel="noopener"><span class="idr-dash-icon">D</span><span class="idr-dash-copy"><small>JOIN OUR COMMUNITY</small><strong>Discord ของแก๊ง</strong><em>ติดตามข่าวสารจากแก๊ง</em></span><b class="idr-dash-arrow">↗</b></a>
+   <button class="idr-dash-card" type="button" onclick="openIdrGangDiscordProfile()"><span class="idr-dash-icon">D</span><span class="idr-dash-copy"><small>JOIN OUR COMMUNITY</small><strong>Discord ของแก๊ง</strong><em>ติดตามข่าวสารจากแก๊ง</em></span><b class="idr-dash-arrow">↗</b></button>
   </div>
-  <div class="idr-social-strip"><span>FOLLOW ICON DXRA</span><a href="https://www.tiktok.com/@idricon.dxra?_r=1&amp;_t=ZS-9CSseroCqY8" target="_blank" rel="noopener">TikTok ↗</a><a href="https://www.facebook.com/profile.php?id=61596836124485" target="_blank" rel="noopener">Facebook ↗</a><a href="https://discord.gg/WTm3hpC96" target="_blank" rel="noopener">Discord ↗</a></div>
+  <div class="idr-social-strip"><span>FOLLOW ICON DXRA</span><a href="https://www.tiktok.com/@idricon.dxra?_r=1&amp;_t=ZS-9CSseroCqY8" target="_blank" rel="noopener">TikTok ↗</a><a href="https://www.facebook.com/profile.php?id=61596836124485" target="_blank" rel="noopener">Facebook ↗</a><button type="button" class="idr-social-strip-button" onclick="openIdrGangDiscordProfile()">Discord ↗</button></div>
  </section>
 
   
 
  <section class="section weekly-section"><div class="heading"><div class="kicker">FEATURED MEMBERS</div><h2>MEMBER OF THE WEEK</h2><p>สมาชิกคนสำคัญของครอบครัว ICON DXRA</p></div><div class="weekly-list"><article class="panel weekly-card"><img src="assets/khunphxen.webp" alt="Khunphxen_Icondxra"><div><div class="kicker">THE BOSS</div><h3>Khunphxen_Icondxra</h3><p>ONE FAMILY · ONE GANG · ONE IDR</p><a class="btn" href="#" onclick="showPage('members');return false">ดูสมาชิกทั้งหมด</a></div></article><article class="panel weekly-card"><div class="weekly-avatar">IDR</div><div><div class="kicker">LONG BOSS</div><h3>Wxyu_Icondxra</h3><p>ONE FAMILY · ONE GANG · ONE IDR</p><a class="btn" href="#" onclick="showPage('members');return false">ดูสมาชิกทั้งหมด</a></div></article><article class="panel weekly-card"><img src="assets/zee-member.webp" alt="Zee_Icondxra"><div><div class="kicker">LONG BOSS</div><h3>Zee_Icondxra</h3><p>ONE FAMILY · ONE GANG · ONE IDR</p><a class="btn" href="#" onclick="showPage('members');return false">ดูสมาชิกทั้งหมด</a></div></article></div></section>
-<div class="section"><div class="heading"><div class="kicker">THE LEGACY</div><h2>HOUSE OF LEGEND</h2><p>ผูกมิตร ไม่สร้างศัตรู ให้เกียรติแก๊ง BOSSPHXEN</p></div><div class="socials"><a class="social" href="https://www.tiktok.com/@idricon.dxra?_r=1&amp;_t=ZS-9CSseroCqY8" target="_blank" rel="noopener"><span class="symbol">♪</span><span><strong>TikTok</strong><small>กำลังติดตาม 9 · ผู้ติดตาม 11 · ถูกใจ 270</small></span><span class="arrow">↗</span></a><a class="social" href="https://discord.gg/WTm3hpC96" target="_blank" rel="noopener"><span class="symbol">D</span><span><strong>Discord</strong><small>ติดตามข่าวสารจากแก๊ง</small></span><span class="arrow">↗</span></a><a class="social" href="https://www.facebook.com/profile.php?id=61596836124485" target="_blank" rel="noopener"><span class="symbol">f</span><span><strong>Facebook</strong><small>ติดต่อหัวแก๊ง</small></span><span class="arrow">↗</span></a></div></div>
+<div class="section"><div class="heading"><div class="kicker">THE LEGACY</div><h2>HOUSE OF LEGEND</h2><p>ผูกมิตร ไม่สร้างศัตรู ให้เกียรติแก๊ง BOSSPHXEN</p></div><div class="socials"><a class="social" href="https://www.tiktok.com/@idricon.dxra?_r=1&amp;_t=ZS-9CSseroCqY8" target="_blank" rel="noopener"><span class="symbol">♪</span><span><strong>TikTok</strong><small>กำลังติดตาม 9 · ผู้ติดตาม 11 · ถูกใจ 270</small></span><span class="arrow">↗</span></a><button class="social" type="button" onclick="openIdrGangDiscordProfile()"><span class="symbol">D</span><span><strong>Discord</strong><small>ติดตามข่าวสารจากแก๊ง</small></span><span class="arrow">↗</span></button><a class="social" href="https://www.facebook.com/profile.php?id=61596836124485" target="_blank" rel="noopener"><span class="symbol">f</span><span><strong>Facebook</strong><small>ติดต่อหัวแก๊ง</small></span><span class="arrow">↗</span></a></div></div>
 <section class="section dxra-extra">
  <div class="heading"><div class="kicker">THE JOURNEY</div><h2>OUR HISTORY</h2><p>เส้นทางและความทรงจำของครอบครัว ICON DXRA</p></div>
  <div class="history-track">
@@ -1078,6 +1081,16 @@ footer{border-color:#292929;color:#858585}
 <div id="cursorGlow"></div><footer><div class="wrap">© <span id="year"></span> ICON DXRA · ONE FAMILY · ONE GANG · ONE IDR</div></footer>
 <script>
 
+function openIdrGangDiscordProfile(){
+ const screen=document.getElementById('idrSocialScreen');
+ const title=document.getElementById('idrSocialTitle');
+ const body=document.getElementById('idrSocialBody');
+ if(!screen||!title||!body)return;
+ if(screen.parentElement!==document.body)document.body.appendChild(screen);
+ title.textContent='Discord · ICON DXRA';
+ body.innerHTML='<div style="background:#232428;color:#fff;min-height:100%;border-radius:14px;padding:22px 18px;box-sizing:border-box;text-align:center"><div style="width:104px;height:104px;margin:12px auto 16px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#5865f2,#303b9b);border:3px solid #8e98ff;box-shadow:0 8px 28px #5865f255;font:900 32px Orbitron,Arial">IDR</div><div style="font:800 11px Orbitron,Arial;letter-spacing:2px;color:#aeb5ff">OFFICIAL COMMUNITY</div><h2 style="font:800 22px Arial;margin:9px 0 5px">ICON DXRA</h2><div style="font:12px Arial;color:#b5bac1">HOUSE OF LEGEND · DISCORD SERVER</div><div style="height:1px;background:#ffffff20;margin:20px 0"></div><p style="font:13px/1.8 Kanit,Arial;color:#e0e1e5;margin:0">พื้นที่ติดตามข่าวสาร ประกาศ และพูดคุยกับครอบครัว ICON DXRA</p><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0"><span style="padding:7px 11px;border-radius:20px;background:#30323a;color:#d9dcff;font:11px Arial">ประกาศจากแก๊ง</span><span style="padding:7px 11px;border-radius:20px;background:#30323a;color:#d9dcff;font:11px Arial">ข่าวสาร</span><span style="padding:7px 11px;border-radius:20px;background:#30323a;color:#d9dcff;font:11px Arial">ชุมชน IDR</span></div><div style="padding:13px;border:1px solid #ffffff20;border-radius:10px;color:#b5bac1;font:12px/1.7 Arial">นี่คือหน้าตัวอย่างโปรไฟล์ Discord ของแก๊ง<br>ยังไม่มีการเปิดลิงก์ภายนอก</div></div>';
+ screen.classList.add('open');screen.setAttribute('aria-hidden','false');
+}
 function openIdrSocialApp(app){
  const screen=document.getElementById('idrSocialScreen'),title=document.getElementById('idrSocialTitle'),body=document.getElementById('idrSocialBody');
  if(!screen||!title||!body)return;
