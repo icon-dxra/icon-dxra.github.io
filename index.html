@@ -1128,13 +1128,24 @@ footer{border-color:#292929;color:#858585}
 @media(prefers-reduced-motion:reduce){#memberProfile .idr-command-profile{animation:none!important}}
 
 
-/* BLURRED BACKDROP FOR EVERY MEMBER APP */
-.idr-social-screen.open{
- background:rgba(8,9,13,.62)!important;
- -webkit-backdrop-filter:blur(18px)!important;
- backdrop-filter:blur(18px)!important;
+/* FULL-VIEWPORT BLURRED BACKDROP FOR EVERY MEMBER APP */
+.idr-social-screen.open:not(.discord-open){
+ position:fixed!important;
+ inset:0!important;
+ z-index:2147483000!important;
+ width:100vw!important;
+ height:100vh!important;
+ min-height:100dvh!important;
+ box-sizing:border-box!important;
+ border-radius:0!important;
+ background:rgba(8,9,13,.48)!important;
+ -webkit-backdrop-filter:blur(22px)!important;
+ backdrop-filter:blur(22px)!important;
 }
-@media(max-width:700px){.idr-social-screen.open{-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}}
+@supports(height:100dvh){
+ .idr-social-screen.open:not(.discord-open){height:100dvh!important}
+}
+@media(max-width:700px){.idr-social-screen.open:not(.discord-open){-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important}}
 </style>
 </head>
 <body>
