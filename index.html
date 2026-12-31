@@ -1149,6 +1149,78 @@ footer{border-color:#292929;color:#858585}
  .idr-social-screen.open:not(.discord-open){height:100dvh!important}
 }
 @media(max-width:700px){.idr-social-screen.open:not(.discord-open){-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important}}
+
+/* ICON DXRA — complete profile redesign v2 */
+#memberProfile{padding:18px!important;background:rgba(2,3,7,.78)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important}
+.idr-command-profile{position:relative!important;width:min(790px,94vw)!important;max-width:790px!important;max-height:88vh!important;overflow:auto!important;border:1px solid rgba(216,182,107,.48)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(25,27,34,.98),rgba(7,8,12,.98))!important;box-shadow:0 35px 110px #000e,0 0 55px #c6282828!important}
+.idr-profile-main{padding:25px 28px 18px!important;background:radial-gradient(ellipse at 8% 0%,#c6282825,transparent 38%),radial-gradient(ellipse at 100% 100%,#d8b66b10,transparent 35%)!important}
+.idr-profile-kicker{display:flex;align-items:center;gap:8px;color:#d8b66b!important;font-size:10px!important;letter-spacing:3px!important}
+.idr-profile-kicker:before{content:"";width:23px;height:1px;background:#c62828}
+.idr-profile-top{grid-template-columns:220px minmax(0,1fr)!important;gap:25px!important;margin-top:18px!important;align-items:center!important}
+.idr-profile-portrait{height:270px!important;min-height:270px!important;max-height:none!important;padding:5px!important;border:1px solid #d8b66b88!important;border-radius:15px!important;background:linear-gradient(145deg,#55131b,#101116 65%)!important;overflow:hidden!important;box-shadow:0 16px 36px #0009,0 0 28px #c6282825!important}
+.idr-profile-portrait img{border-radius:10px!important;object-fit:cover!important;object-position:center 25%!important}
+.idr-portrait-mark{bottom:13px!important;left:14px!important;padding:5px 9px!important;border-radius:6px!important;background:#08090dcc!important;color:#f2c14e!important;font-size:19px!important}
+.idr-profile-eyebrow{font-size:9px!important;letter-spacing:3px!important;color:#9da3ae!important}
+.idr-profile-info h2{font:800 clamp(21px,4vw,34px) Orbitron,sans-serif!important;line-height:1.25!important;letter-spacing:-.5px!important;margin:8px 0 12px!important;color:#f5f5f6!important}
+.idr-profile-rank{border:1px solid #d8b66b99!important;border-radius:30px!important;background:linear-gradient(100deg,#c6282826,#d8b66b12)!important;color:#f2c14e!important;padding:7px 14px!important;font-size:10px!important;letter-spacing:1.4px!important}
+.idr-profile-facts{gap:8px!important;margin-top:17px!important}
+.idr-profile-facts>div{padding:10px 12px!important;border:1px solid #ffffff16!important;border-radius:9px!important;background:rgba(255,255,255,.045)!important}
+.idr-profile-facts small{font-size:9px!important;letter-spacing:.4px!important;color:#9da3ae!important}
+.idr-profile-facts b{font-size:12px!important;color:#f0f0f2!important}
+.idr-online{color:#d8b66b!important}
+.idr-profile-quote{font:700 9px Orbitron,sans-serif!important;letter-spacing:1.8px!important;color:#aeb3be!important;margin:15px 0!important}
+.idr-profile-actions button{border:1px solid #d8b66b66!important;border-radius:8px!important;background:linear-gradient(135deg,#281216,#111318)!important;color:#f2d99e!important;padding:9px 13px!important;font-size:11px!important;transition:.2s!important}
+.idr-profile-actions button:hover{border-color:#d8b66b!important;transform:translateY(-2px)!important}
+.idr-profile-apps{margin-top:19px!important;padding:14px!important;border:1px solid #ffffff18!important;border-left:2px solid #c62828!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important}
+.idr-apps-heading{margin-bottom:11px!important}
+.idr-apps-heading span{color:#f2c14e!important;font-size:10px!important;letter-spacing:2px!important}
+.idr-apps-heading small{font-size:8px!important;color:#8e949f!important}
+.idr-inline-app-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+.idr-inline-app-grid button{padding:10px 3px!important;border:1px solid #ffffff12!important;border-radius:10px!important;background:#ffffff06!important;color:#e9e9ed!important;font-size:10px!important}
+.idr-inline-app-grid button:hover{border-color:#d8b66b88!important;background:#c6282815!important}
+.idr-app-icon{width:39px!important;height:39px!important;border-radius:11px!important}
+.idr-profile-lower{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:12px!important}
+.idr-profile-lower section{padding:13px!important;border:1px solid #ffffff16!important;border-radius:11px!important;background:rgba(255,255,255,.035)!important}
+.idr-profile-lower h3{font-size:11px!important;color:#f2c14e!important;margin-bottom:8px!important}
+.idr-profile-lower p{font-size:12px!important;color:#c3c7cf!important}
+.idr-profile-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.idr-profile-gallery img{border-radius:7px!important;max-height:100px!important}
+.idr-gallery-placeholder{padding:18px 8px!important;border-color:#d8b66b44!important;color:#aeb3be!important;font-size:8px!important}
+.idr-profile-footer{border-color:#ffffff18!important;color:#858b96!important;font-size:8px!important;letter-spacing:1.7px!important}
+.idr-profile-footer span{color:#d8b66b!important}
+.idr-command-close{position:absolute!important;top:12px!important;right:12px!important;width:34px!important;height:34px!important;border:1px solid #d8b66b55!important;border-radius:50%!important;background:#111318!important;color:#fff!important;font-size:21px!important;z-index:10!important}
+.idr-command-close:hover{background:#c62828!important}
+.profile-card.phone-home{display:none!important}
+@media(max-width:700px){
+ #memberProfile{padding:9px!important}
+ .idr-command-profile{width:min(520px,96vw)!important;max-height:91vh!important;border-radius:17px!important}
+ .idr-profile-main{padding:19px 13px 13px!important}
+ .idr-profile-kicker{font-size:8px!important;letter-spacing:2px!important;padding-right:35px!important}
+ .idr-profile-top{grid-template-columns:116px minmax(0,1fr)!important;gap:12px!important;margin-top:14px!important}
+ .idr-profile-portrait{height:174px!important;min-height:174px!important;padding:4px!important;border-radius:11px!important}
+ .idr-profile-portrait img{border-radius:7px!important}
+ .idr-profile-info h2{font-size:clamp(14px,4.1vw,20px)!important;line-height:1.3!important;margin:6px 0 9px!important}
+ .idr-profile-rank{padding:6px 9px!important;font-size:8px!important}
+ .idr-profile-facts{gap:5px!important;margin-top:10px!important}
+ .idr-profile-facts>div{padding:7px!important}
+ .idr-profile-facts small{font-size:8px!important;margin-bottom:3px!important}
+ .idr-profile-facts b{font-size:10px!important}
+ .idr-profile-quote{font-size:7px!important;letter-spacing:1px!important;margin:10px 0!important}
+ .idr-profile-actions{gap:5px!important}
+ .idr-profile-actions button{padding:7px 8px!important;font-size:9px!important}
+ .idr-profile-apps{margin-top:13px!important;padding:10px!important}
+ .idr-inline-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .idr-inline-app-grid button{padding:8px 2px!important;font-size:9px!important}
+ .idr-app-icon{width:35px!important;height:35px!important}
+ .idr-profile-lower{grid-template-columns:1fr!important;gap:7px!important;margin-top:8px!important}
+ .idr-profile-lower section{padding:10px!important}
+ .idr-profile-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .idr-profile-gallery img{max-height:85px!important}
+ .idr-profile-footer{margin-top:9px!important;padding-top:9px!important;font-size:7px!important}
+ .idr-command-close{top:8px!important;right:8px!important;width:30px!important;height:30px!important}
+}
+@media(max-width:370px){.idr-profile-top{grid-template-columns:96px minmax(0,1fr)!important}.idr-profile-portrait{height:150px!important;min-height:150px!important}.idr-profile-info h2{font-size:14px!important}}
+
 </style>
 </head>
 <body>
