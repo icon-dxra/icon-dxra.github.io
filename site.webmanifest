@@ -1,9 +1,12 @@
 {
+  "id": "./",
   "name": "ICON DXRA",
-  "short_name": "IDR",
+  "short_name": "ICON DXRA",
   "description": "HOUSE OF ICON DXRA FAMILY",
-  "start_url": "./",
+  "start_url": "./?source=homescreen",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#090a0b",
   "theme_color": "#090a0b",
   "icons": [
@@ -11,7 +14,7 @@
       "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
