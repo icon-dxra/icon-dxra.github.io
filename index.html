@@ -1423,6 +1423,19 @@ function openIdrSocialApp(app){
   const old=document.getElementById('idrTikTokEmbedScript');if(old)old.remove();const script=document.createElement('script');script.id='idrTikTokEmbedScript';script.async=true;script.src='https://www.tiktok.com/embed.js';body.appendChild(script);
  }
 }
+
+// Reliable delegated app-button handler for mobile browsers.
+document.addEventListener('click',function(event){
+ const button=event.target.closest('.idr-inline-app-grid button,.phone-app');
+ if(!button)return;
+ const code=button.getAttribute('onclick')||'';
+ const match=code.match(/openIdrSocialApp\(['"]([^'"]+)['"]\)/);
+ if(!match)return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ try{openIdrSocialApp(match[1]);}
+ catch(error){console.error('ICON DXRA app failed:',error);}
+},true);
 function closeIdrSocialApp(){
  closeIdrDiscordModal();
  const screen=document.getElementById('idrSocialScreen'),body=document.getElementById('idrSocialBody');
