@@ -1339,7 +1339,7 @@ footer{border-color:#292929;color:#858585}
    </div>
   </div>
   <div id="idrSocialScreen" class="idr-social-screen" aria-hidden="true">
-   <div class="idr-social-top"><button class="idr-social-back" type="button" onclick="closeIdrSocialApp()">‹ กลับ</button><div><div class="idr-social-title" id="idrSocialTitle">YouTube</div><div class="idr-social-sub">ICON DXRA · APP</div></div><button class="idr-social-exit" type="button" onclick="closeIdrSocialApp()" aria-label="ออกจากแอป">× ออก</button></div>
+   <div class="idr-social-top"><button class="idr-social-back" type="button" onclick="goBackIdrApp()">‹ กลับ</button><div><div class="idr-social-title" id="idrSocialTitle">YouTube</div><div class="idr-social-sub">ICON DXRA · APP</div></div><button class="idr-social-exit" type="button" onclick="closeIdrSocialApp()" aria-label="ออกจากแอป">× ออก</button></div>
    <div class="idr-social-body" id="idrSocialBody"></div>
   </div>
   <div class="phone-home-indicator"></div>
@@ -1436,7 +1436,14 @@ document.addEventListener('click',function(event){
  try{openIdrSocialApp(match[1]);}
  catch(error){console.error('ICON DXRA app failed:',error);}
 },true);
+function goBackIdrApp(){
+ closeIdrDiscordModal();
+ const previous=window.idrAppHistory&&window.idrAppHistory.length?window.idrAppHistory.pop():null;
+ if(previous){openIdrSocialApp(previous,true);return;}
+ closeIdrSocialApp();
+}
 function closeIdrSocialApp(){
+ window.idrAppHistory=[];
  closeIdrDiscordModal();
  const screen=document.getElementById('idrSocialScreen'),body=document.getElementById('idrSocialBody');
  if(screen){
@@ -1456,7 +1463,7 @@ function idrCloseFromControl(event){
  event.preventDefault();
  event.stopPropagation();
  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
- closeIdrSocialApp();
+ if(closeButton.classList.contains('idr-social-back'))goBackIdrApp();else closeIdrSocialApp();
 }
 document.addEventListener('click',idrCloseFromControl,true);
 document.addEventListener('pointerup',idrCloseFromControl,true);
