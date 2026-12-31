@@ -1468,6 +1468,19 @@ footer{border-color:#292929;color:#858585}
 /* Soft blur for the fixed site background */
 #idrBackgroundLayer{filter:blur(6px)!important;transform:scale(1.035)!important;transform-origin:center center!important}
 
+
+/* Support links: stacked Discord and Facebook cards */
+.idr-support-list{display:flex;flex-direction:column;gap:9px;width:100%}
+.idr-support-heading{display:flex;flex-direction:column;gap:2px;padding:2px 4px 3px}
+.idr-support-heading b{font-size:17px;color:#f4f4f5}
+.idr-support-heading small{font-size:11px;color:#a9abb3}
+.idr-home-support.idr-support-link{min-height:76px;margin:0;text-decoration:none;cursor:pointer}
+.idr-support-link .idr-home-support-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px}
+.idr-support-link .idr-home-support-icon svg{width:25px;height:25px;display:block}
+.idr-support-link .idr-home-support-copy b{font-size:15px}
+.idr-support-link .idr-home-support-copy small{font-size:11px}
+.idr-support-discord{background:radial-gradient(circle,#5865f2,#20243e 72%);color:#fff}
+.idr-support-facebook .idr-home-support-icon{background:radial-gradient(circle,#3679d9,#172c50 72%);color:#fff}
 </style>
 <style>
 /* ICON DXRA SIMPLE MEMBER PROFILE */
@@ -1712,9 +1725,17 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
     <button type="button" onclick="openIdrGangDiscordProfile()" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.2.8 13.2 1.2 17.2a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></button>
    </div>
   </section>
-  <button class="idr-home-support" type="button" onclick="openIdrGangDiscordProfile()">
-   <span class="idr-home-support-icon">✦</span><span class="idr-home-support-copy"><b>ช่องทางสนับสนุน</b><small>ติดตามและสนับสนุนครอบครัว ICON DXRA</small><i>เข้าร่วมชุมชนของเรา</i></span><span class="idr-home-arrow">↗</span>
-  </button>
+  <section class="idr-support-list" aria-label="ช่องทางสนับสนุน">
+   <div class="idr-support-heading"><b>ช่องทางสนับสนุน</b><small>ติดตามและสนับสนุนครอบครัว ICON DXRA</small></div>
+   <button class="idr-home-support idr-support-link" type="button" onclick="openIdrGangDiscordProfile()">
+    <span class="idr-home-support-icon idr-support-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.2.8 13.2 1.2 17.2a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></span>
+    <span class="idr-home-support-copy"><b>Discord</b><small>ติดตามข่าวสารและเข้าร่วมชุมชน</small></span><span class="idr-home-arrow">↗</span>
+   </button>
+   <a class="idr-home-support idr-support-link idr-support-facebook" href="https://www.facebook.com/share/1ALTdpinRz/" target="_blank" rel="noopener noreferrer">
+    <span class="idr-home-support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg></span>
+    <span class="idr-home-support-copy"><b>Facebook</b><small>ติดตามเพจ ICON DXRA</small></span><span class="idr-home-arrow">↗</span>
+   </a>
+  </section>
   <button class="idr-home-card idr-home-card-red" type="button" onclick="showPage('members')">
    <span class="idr-home-card-art idr-home-art-members"><img src="./assets/khunphxen.webp" alt=""></span><span class="idr-home-card-copy"><b>สมาชิก ICON DXRA</b><small>รายชื่อและโปรไฟล์สมาชิก</small></span><span class="idr-home-arrow">↗</span>
   </button>
