@@ -1776,6 +1776,15 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
    </a>
 
   </section>
+  <section class="idr-stats" aria-label="สถิติ ICON DXRA">
+   <div class="idr-stats-heading"><span>ICON DXRA</span><b>COMMUNITY STATS</b></div>
+   <div class="idr-stats-grid">
+    <div class="idr-stat"><span class="idr-stat-icon">♟</span><strong id="idrStatMembers">08</strong><small>สมาชิกทั้งหมด</small></div>
+    <div class="idr-stat"><span class="idr-stat-icon">⚡</span><strong id="idrStatActivities">03</strong><small>กิจกรรมของแก๊ง</small></div>
+    <div class="idr-stat"><span class="idr-stat-icon">✦</span><strong id="idrStatNews">—</strong><small>ประกาศข่าวสาร</small></div>
+   </div>
+   <p class="idr-stats-note">ONE FAMILY · ONE GANG · ONE IDR</p>
+  </section>
   <button class="idr-home-card idr-home-card-red" type="button" onclick="showPage('members')">
    <span class="idr-home-card-art idr-home-art-members"><img src="./assets/khunphxen.webp" alt=""></span><span class="idr-home-card-copy"><b>สมาชิก ICON DXRA</b><small>รายชื่อและโปรไฟล์สมาชิก</small></span><span class="idr-home-arrow">↗</span>
   </button>
@@ -1879,6 +1888,9 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
 .idr-footer-bottom{padding-top:18px;border-top:1px solid #ffffff13;color:#858b96;font:9px Orbitron,sans-serif;letter-spacing:1.5px}
 .idr-footer-bottom span{color:#c62828;padding:0 5px}
 @media(max-width:650px){.idr-lux-footer{padding-top:36px}.idr-footer-links{grid-template-columns:1fr;max-width:420px}.idr-footer-links a{padding:13px 15px}.idr-footer-logo{width:96px;height:96px}}
+
+/* ICON DXRA COMMUNITY STATS */
+.idr-stats{margin:22px 0 18px;padding:18px;border:1px solid rgba(207,54,58,.38);border-radius:20px;background:linear-gradient(135deg,rgba(32,13,17,.96),rgba(12,13,17,.98));box-shadow:0 12px 32px #0005;overflow:hidden}.idr-stats-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.idr-stats-heading span{font-size:10px;letter-spacing:2px;color:#d7b66d}.idr-stats-heading b{font:700 11px Orbitron,sans-serif;letter-spacing:1px;color:#f2e7d1}.idr-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.idr-stat{min-width:0;padding:13px 6px 12px;text-align:center;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(160deg,#ffffff0b,#00000025)}.idr-stat-icon{display:block;margin-bottom:4px;color:#d6aa5b;font-size:17px}.idr-stat strong{display:block;color:#f3d28b;font:800 clamp(23px,5vw,31px) Orbitron,sans-serif;line-height:1.2}.idr-stat small{display:block;margin-top:5px;color:#c9c3bc;font-size:10px;white-space:nowrap}.idr-stats-note{margin:12px 0 0;text-align:center;color:#8e8580;font-size:9px;letter-spacing:2px}@media(max-width:360px){.idr-stats{padding:13px}.idr-stat{padding:10px 3px}.idr-stat small{font-size:9px}}
 </style>
 <script>
 
@@ -2263,4 +2275,13 @@ if('serviceWorker' in navigator){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
+
+/* Live community statistics: count real cards and loaded Discord announcements. */
+(function initIdrCommunityStats(){
+ const updateMembers=()=>{const n=document.querySelectorAll('#members .member').length;const el=document.getElementById('idrStatMembers');if(el)el.textContent=String(n).padStart(2,'0');};
+ const updateActivities=()=>{const n=document.querySelectorAll('#activities .activity-card').length;const el=document.getElementById('idrStatActivities');if(el)el.textContent=String(n).padStart(2,'0');};
+ const updateNews=()=>{const root=document.getElementById('discordAnnouncements');const el=document.getElementById('idrStatNews');if(!root||!el)return;const n=root.querySelectorAll(':scope > .announcement').length;if(n)el.textContent=String(n).padStart(2,'0');};
+ updateMembers();updateActivities();updateNews();
+ const root=document.getElementById('discordAnnouncements');if(root)new MutationObserver(updateNews).observe(root,{childList:true,subtree:true});
+})();
 </body></html>
