@@ -1745,6 +1745,24 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
 .idr-home-card{position:relative}.idr-home-update-dot{display:none;position:absolute;top:10px;right:12px;z-index:5;min-width:21px;height:21px;padding:0 5px;align-items:center;justify-content:center;border:1px solid #ff9aa2;border-radius:50px;background:linear-gradient(145deg,#ff3447,#b9081c);color:#fff;font:800 10px/1 Orbitron;box-shadow:0 0 0 2px #171920,0 0 12px #ff2635,0 0 24px #ff263566;animation:idrHomeDotPulse 1.5s ease-in-out infinite}.idr-home-card.has-update{border-color:#ff3344!important;box-shadow:0 0 0 1px #ff263544,0 0 15px #ff263566,0 0 28px #c6282833;animation:idrHomeCardGlow 1.8s ease-in-out infinite}.idr-home-card.has-update .idr-home-update-dot{display:flex}@keyframes idrHomeDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.9)}}@keyframes idrHomeCardGlow{0%,100%{box-shadow:0 0 0 1px #ff263533,0 0 9px #ff263544}50%{box-shadow:0 0 0 1px #ff263588,0 0 18px #ff263588,0 0 28px #c6282844}}@media(prefers-reduced-motion:reduce){.idr-home-card.has-update,.idr-home-update-dot{animation:none}}
 </style>
 
+
+<style>
+/* IDR CENTER ALERT — mobile-first crimson and gold announcement */
+#idrCenterAlert{position:fixed;inset:0;z-index:100900;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#idrCenterAlert.is-open{display:flex;animation:idrCenterAlertIn .28s ease both}
+#idrCenterAlert .idr-center-card{position:relative;width:min(440px,100%);padding:30px 24px 24px;text-align:center;overflow:hidden;border:1px solid rgba(224,185,104,.8);border-radius:22px;background:linear-gradient(145deg,#211316 0%,#111116 55%,#090a0e 100%);box-shadow:0 24px 90px #000e,0 0 22px #e21d3433,0 0 48px #d4a84a18,inset 0 1px #ffffff18}
+#idrCenterAlert .idr-center-card:before{content:"";position:absolute;left:8%;right:8%;top:0;height:2px;background:linear-gradient(90deg,transparent,#ed3447,#f0d18b,transparent)}
+#idrCenterAlert .idr-center-mark{width:62px;height:62px;margin:0 auto 15px;display:grid;place-items:center;border:1px solid #d8b66e;border-radius:18px;background:linear-gradient(145deg,#3b1720,#171015);color:#f0d18b;font:900 19px Orbitron,Arial,sans-serif;box-shadow:0 0 22px #e3273828}
+#idrCenterAlert .idr-center-kicker{margin-bottom:9px;color:#e5c47c;font:700 10px Orbitron,Arial,sans-serif;letter-spacing:2.5px}
+#idrCenterAlert h2{margin:0 0 14px;color:#fff;font-size:clamp(19px,5vw,24px);font-weight:850;letter-spacing:.3px}
+#idrCenterAlert .idr-center-message{margin:0 auto 23px;max-width:340px;color:#e0dce0;font-size:15px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+#idrCenterAlert .idr-center-ack{width:min(220px,100%);min-height:46px;padding:11px 24px;border:1px solid #f1d58f;border-radius:999px;background:linear-gradient(135deg,#f0d18b,#b4873e);color:#17120a;font-size:14px;font-weight:850;cursor:pointer;box-shadow:0 7px 22px #0008}
+#idrCenterAlert .idr-center-ack:active{transform:scale(.97)}
+@keyframes idrCenterAlertIn{from{opacity:0}to{opacity:1}}
+@media(max-width:420px){#idrCenterAlert{padding:15px}#idrCenterAlert .idr-center-card{padding:27px 19px 21px;border-radius:19px}#idrCenterAlert .idr-center-message{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#idrCenterAlert.is-open{animation:none}}
+</style>
+
 </head>
 <body>
 <div id="idrCinematicIntro" role="dialog" aria-label="ยินดีต้อนรับสู่ ICON DXRA">
@@ -1756,6 +1774,18 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
   <div class="idr-intro-line"></div>
   <button class="idr-intro-enter" type="button" onclick="closeIdrCinematicIntro()">ENTER THE FAMILY</button>
  </div>
+</div>
+
+
+<div id="idrCenterAlert" role="dialog" aria-modal="true" aria-labelledby="idrCenterAlertTitle" aria-describedby="idrCenterAlertMessage" aria-hidden="true">
+ <section class="idr-center-card">
+  <div class="idr-center-mark">IDR</div>
+  <div class="idr-center-kicker">IDR CENTER ALERT</div>
+  <h2 id="idrCenterAlertTitle">ประกาศจากทีมงาน</h2>
+  <p class="idr-center-message" id="idrCenterAlertMessage">ยินดีต้อนรับเข้าสู่ ICON DXRA
+ใครไม่มีรายชื่อในเว็บไซต์นี้ ไปทำอะไรไม่ดี ผมไม่รับผิดชอบทุกกรณี</p>
+  <button class="idr-center-ack" type="button" onclick="closeIdrCenterAlert()">รับทราบ</button>
+ </section>
 </div>
 
 <div id="idrBackgroundLayer" aria-hidden="true"></div>
@@ -2368,6 +2398,9 @@ if('serviceWorker' in navigator){
 
 <script>
 /* ENTER THE FAMILY: close the cinematic welcome screen and reveal the site. */
-window.closeIdrCinematicIntro=function(){const intro=document.getElementById('idrCinematicIntro');if(!intro)return;intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),850);};
+window.showIdrCenterAlert=function(){const box=document.getElementById('idrCenterAlert');if(!box||sessionStorage.getItem('idrCenterAlertSeen')==='1')return;box.classList.add('is-open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';const btn=box.querySelector('.idr-center-ack');if(btn)btn.focus();};
+window.closeIdrCenterAlert=function(){const box=document.getElementById('idrCenterAlert');if(!box)return;box.classList.remove('is-open');box.setAttribute('aria-hidden','true');sessionStorage.setItem('idrCenterAlertSeen','1');document.body.style.overflow='';};
+window.closeIdrCinematicIntro=function(){const intro=document.getElementById('idrCinematicIntro');if(!intro)return;intro.classList.add('is-leaving');setTimeout(()=>{intro.remove();window.showIdrCenterAlert();},850);};
+if(!document.getElementById('idrCinematicIntro'))window.addEventListener('load',()=>setTimeout(window.showIdrCenterAlert,350));
 </script>
 </body></html>
