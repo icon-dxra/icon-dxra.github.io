@@ -1943,6 +1943,17 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
 
 /* ICON DXRA COMMUNITY STATS */
 .idr-stats{margin:22px 0 18px;padding:18px;border:1px solid rgba(207,54,58,.38);border-radius:20px;background:linear-gradient(135deg,rgba(32,13,17,.96),rgba(12,13,17,.98));box-shadow:0 12px 32px #0005;overflow:hidden}.idr-stats-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.idr-stats-heading span{font-size:10px;letter-spacing:2px;color:#d7b66d}.idr-stats-heading b{font:700 11px Orbitron,sans-serif;letter-spacing:1px;color:#f2e7d1}.idr-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.idr-stat{min-width:0;padding:13px 6px 12px;text-align:center;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(160deg,#ffffff0b,#00000025)}.idr-stat-icon{display:block;margin-bottom:4px;color:#d6aa5b;font-size:17px}.idr-stat strong{display:block;color:#f3d28b;font:800 clamp(23px,5vw,31px) Orbitron,sans-serif;line-height:1.2}.idr-stat small{display:block;margin-top:5px;color:#c9c3bc;font-size:10px;white-space:nowrap}.idr-stats-note{margin:12px 0 0;text-align:center;color:#8e8580;font-size:9px;letter-spacing:2px}@media(max-width:360px){.idr-stats{padding:13px}.idr-stat{padding:10px 3px}.idr-stat small{font-size:9px}}
+
+/* IDR RED GOLD CINEMATIC PAGE TRANSITION */
+#idrPageTransition{position:fixed;inset:0;z-index:99990;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;background:linear-gradient(110deg,transparent 0%,rgba(5,6,9,.18) 28%,rgba(5,6,9,.82) 48%,rgba(5,6,9,.22) 68%,transparent 100%);transform:translateX(-110%);will-change:transform,opacity}
+#idrPageTransition:before{content:"";position:absolute;top:-25%;bottom:-25%;left:48%;width:3px;background:linear-gradient(180deg,transparent,#c62828,#f2c14e,#fff4d0,#c62828,transparent);box-shadow:0 0 16px 5px #c6282866,0 0 42px 12px #d8b66b30;transform:skewX(-14deg)}
+#idrPageTransition:after{content:"ICON DXRA";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(15px,3vw,25px) Orbitron,sans-serif;letter-spacing:5px;color:#f2c14e;text-shadow:0 0 18px #c62828,0 0 35px #c6282866;white-space:nowrap;opacity:0}
+#idrPageTransition.play{visibility:visible;opacity:1;animation:idrPageSweep .78s cubic-bezier(.65,0,.35,1) both}
+#idrPageTransition.play:after{animation:idrPageTitle .78s ease both}
+@keyframes idrPageSweep{0%{transform:translateX(-110%);opacity:0}18%{opacity:1}55%{transform:translateX(0);opacity:1}100%{transform:translateX(110%);opacity:0}}
+@keyframes idrPageTitle{0%,18%{opacity:0;filter:blur(5px)}42%,62%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(5px)}}
+@media(prefers-reduced-motion:reduce){#idrPageTransition{display:none!important}}
+
 </style>
 <script>
 
@@ -2126,8 +2137,19 @@ function initUpdateDots(){document.querySelectorAll('[data-page]').forEach(item=
 function markPageViewed(id){const version=pageUpdateVersions[id];if(!version)return;try{localStorage.setItem('idr-page-seen-'+id,version);}catch(e){}document.querySelectorAll('[data-page="'+id+'"]').forEach(item=>item.classList.remove('has-update'));}
 /* SINGLE-PAGE APP ROUTER: switch the visible screen without reloading */
 const idrPageIds=['home','members','news','activities','rules','follow'];
+let idrLastPage=null;
+function playIdrPageTransition(){
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let layer=document.getElementById('idrPageTransition');
+ if(!layer){layer=document.createElement('div');layer.id='idrPageTransition';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);}
+ layer.classList.remove('play');void layer.offsetWidth;layer.classList.add('play');
+ clearTimeout(window.idrPageTransitionTimer);
+ window.idrPageTransitionTimer=setTimeout(()=>layer.classList.remove('play'),850);
+}
 function showPage(id,options={}){
  if(!idrPageIds.includes(id))id='home';
+ if(idrLastPage!==null&&idrLastPage!==id)playIdrPageTransition();
+ idrLastPage=id;
  document.querySelectorAll('main .page').forEach(page=>{
   const active=page.id===id;
   page.classList.toggle('active',active);
