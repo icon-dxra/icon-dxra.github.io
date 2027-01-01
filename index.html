@@ -2200,8 +2200,6 @@ if(location.hash){history.replaceState({idrPage:'home'},'',location.pathname+loc
 showPage('home',{fromHistory:true});
 initUpdateDots();
 
-function closeDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(toast){toast.classList.remove('show');toast.setAttribute('aria-hidden','true');document.body.style.overflow='';}}
-(function showDxraWelcomeToast(){const toast=document.getElementById('dxraWelcomeToast');if(!toast)return;const open=()=>{toast.classList.add('show');toast.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};setTimeout(open,4800);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toast.classList.contains('show'))closeDxraWelcomeToast();});})();
 
 document.getElementById('year').textContent=new Date().getFullYear();
 /* DXRA SCI-FI BUTTON AUDIO */
