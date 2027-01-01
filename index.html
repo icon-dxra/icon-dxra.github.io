@@ -1523,6 +1523,22 @@ footer{border-color:#292929;color:#858585}
 @keyframes idrIntroText{to{opacity:1}}
 @keyframes idrIntroLine{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){#idrCinematicIntro:before,.idr-intro-content,.idr-intro-logo,.idr-intro-kicker,.idr-intro-title,.idr-intro-tag,.idr-intro-line,.idr-intro-enter{animation:none;opacity:1;transform:none}}
+
+/* ICON DXRA hologram finish */
+@keyframes idrHoloSweep{0%{background-position:180% 0,0 0}100%{background-position:-180% 0,0 0}}
+@keyframes idrHoloGlow{0%,100%{filter:drop-shadow(0 0 12px #c6282850) drop-shadow(0 0 24px #d8b66b18)}50%{filter:drop-shadow(0 0 19px #d8b66b66) drop-shadow(0 0 34px #c6282860)}}
+.hero-logo{animation:idrHoloGlow 4.5s ease-in-out infinite;transition:transform .35s ease}
+.hero-logo:hover{transform:scale(1.025)}
+.idr-home-card,.member,.activity-card,.social,.panel{position:relative;isolation:isolate;overflow:hidden}
+.idr-home-card::after,.member::after,.activity-card::after,.social::after{
+ content:"";position:absolute;inset:-1px;z-index:2;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(112deg,transparent 0%,#ffffff00 34%,#d8b66b18 44%,#ffffff30 49%,#c6282820 54%,transparent 66%);
+ background-size:220% 100%;background-position:180% 0;opacity:0;transition:opacity .25s ease;
+}
+.idr-home-card:hover::after,.member:hover::after,.activity-card:hover::after,.social:hover::after{opacity:1;animation:idrHoloSweep 1.15s ease forwards}
+.idr-home-card,.member,.activity-card,.social{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.idr-home-card:hover,.member:hover,.activity-card:hover,.social:hover{border-color:#d8b66b80;box-shadow:0 0 24px #c6282820,0 0 12px #d8b66b12}
+@media(prefers-reduced-motion:reduce){.hero-logo{animation:none}.idr-home-card::after,.member::after,.activity-card::after,.social::after{animation:none!important}}
 </style>
 <style>
 /* ICON DXRA SIMPLE MEMBER PROFILE */
