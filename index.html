@@ -2398,8 +2398,8 @@ if('serviceWorker' in navigator){
 
 <script>
 /* ENTER THE FAMILY: close the cinematic welcome screen and reveal the site. */
-window.showIdrCenterAlert=function(){const box=document.getElementById('idrCenterAlert');if(!box||sessionStorage.getItem('idrCenterAlertSeen')==='1')return;box.classList.add('is-open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';const btn=box.querySelector('.idr-center-ack');if(btn)btn.focus();};
-window.closeIdrCenterAlert=function(){const box=document.getElementById('idrCenterAlert');if(!box)return;box.classList.remove('is-open');box.setAttribute('aria-hidden','true');sessionStorage.setItem('idrCenterAlertSeen','1');document.body.style.overflow='';};
+window.showIdrCenterAlert=function(){const box=document.getElementById('idrCenterAlert');if(!box)return;box.classList.add('is-open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';const btn=box.querySelector('.idr-center-ack');if(btn)btn.focus();};
+window.closeIdrCenterAlert=function(){const box=document.getElementById('idrCenterAlert');if(!box)return;box.classList.remove('is-open');box.setAttribute('aria-hidden','true');document.body.style.overflow='';};
 window.closeIdrCinematicIntro=function(){const intro=document.getElementById('idrCinematicIntro');if(!intro)return;intro.classList.add('is-leaving');setTimeout(()=>{intro.remove();window.showIdrCenterAlert();},850);};
 if(!document.getElementById('idrCinematicIntro'))window.addEventListener('load',()=>setTimeout(window.showIdrCenterAlert,350));
 </script>
