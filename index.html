@@ -1739,8 +1739,6 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
 <style>
 /* Visible update indicators on the homepage cards (the top navigation is hidden). */
 .idr-home-card{position:relative}.idr-home-update-dot{display:none;position:absolute;top:10px;right:12px;z-index:5;min-width:21px;height:21px;padding:0 5px;align-items:center;justify-content:center;border:1px solid #ff9aa2;border-radius:50px;background:linear-gradient(145deg,#ff3447,#b9081c);color:#fff;font:800 10px/1 Orbitron;box-shadow:0 0 0 2px #171920,0 0 12px #ff2635,0 0 24px #ff263566;animation:idrHomeDotPulse 1.5s ease-in-out infinite}.idr-home-card.has-update{border-color:#ff3344!important;box-shadow:0 0 0 1px #ff263544,0 0 15px #ff263566,0 0 28px #c6282833;animation:idrHomeCardGlow 1.8s ease-in-out infinite}.idr-home-card.has-update .idr-home-update-dot{display:flex}@keyframes idrHomeDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.9)}}@keyframes idrHomeCardGlow{0%,100%{box-shadow:0 0 0 1px #ff263533,0 0 9px #ff263544}50%{box-shadow:0 0 0 1px #ff263588,0 0 18px #ff263588,0 0 28px #c6282844}}@media(prefers-reduced-motion:reduce){.idr-home-card.has-update,.idr-home-update-dot{animation:none}}
-</style>
-
 /* IDR CENTER ALERT — custom first-home-entry notice */
 .dxra-welcome-modal{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
 .dxra-welcome-modal.show{opacity:1;visibility:visible;pointer-events:auto}
@@ -1757,6 +1755,8 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
 .dxra-welcome-ack:active{transform:scale(.97)}
 @media(max-width:480px){.dxra-welcome-card{padding:25px 19px 21px;border-radius:15px}.dxra-welcome-message{font-size:17px}.dxra-welcome-warning{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.dxra-welcome-modal,.dxra-welcome-card{transition:none}}
+</style>
+
 </head>
 <body>
 <div id="idrCinematicIntro" role="dialog" aria-label="ยินดีต้อนรับสู่ ICON DXRA">
