@@ -1739,22 +1739,6 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
 <style>
 /* Visible update indicators on the homepage cards (the top navigation is hidden). */
 .idr-home-card{position:relative}.idr-home-update-dot{display:none;position:absolute;top:10px;right:12px;z-index:5;min-width:21px;height:21px;padding:0 5px;align-items:center;justify-content:center;border:1px solid #ff9aa2;border-radius:50px;background:linear-gradient(145deg,#ff3447,#b9081c);color:#fff;font:800 10px/1 Orbitron;box-shadow:0 0 0 2px #171920,0 0 12px #ff2635,0 0 24px #ff263566;animation:idrHomeDotPulse 1.5s ease-in-out infinite}.idr-home-card.has-update{border-color:#ff3344!important;box-shadow:0 0 0 1px #ff263544,0 0 15px #ff263566,0 0 28px #c6282833;animation:idrHomeCardGlow 1.8s ease-in-out infinite}.idr-home-card.has-update .idr-home-update-dot{display:flex}@keyframes idrHomeDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.9)}}@keyframes idrHomeCardGlow{0%,100%{box-shadow:0 0 0 1px #ff263533,0 0 9px #ff263544}50%{box-shadow:0 0 0 1px #ff263588,0 0 18px #ff263588,0 0 28px #c6282844}}@media(prefers-reduced-motion:reduce){.idr-home-card.has-update,.idr-home-update-dot{animation:none}}
-/* IDR CENTER ALERT — custom first-home-entry notice */
-.dxra-welcome-modal{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
-.dxra-welcome-modal.show{opacity:1;visibility:visible;pointer-events:auto}
-.dxra-welcome-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-.dxra-welcome-card{position:relative;width:min(100%,440px);padding:30px 25px 24px;text-align:center;border:1px solid #d8b66b;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#7d152044,transparent 55%),linear-gradient(145deg,#1b1b21,#090a0e 72%);box-shadow:0 0 0 1px #c6282833,0 0 28px #c6282866,0 22px 75px #000c;transform:translateY(18px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.dxra-welcome-modal.show .dxra-welcome-card{transform:translateY(0) scale(1)}
-.dxra-welcome-emblem{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 15px;border:1px solid #d8b66b;border-radius:50%;font:900 19px Orbitron;color:#f0d18b;box-shadow:0 0 22px #c6282855,inset 0 0 18px #c6282822}
-.dxra-welcome-kicker{font:700 9px Orbitron;letter-spacing:3px;color:#d8b66b}
-.dxra-welcome-card h2{margin:12px 0 17px;font:800 clamp(17px,4vw,22px) Orbitron;letter-spacing:1px;color:#f4f1eb}
-.dxra-welcome-message{margin:0 0 12px;font-size:19px;font-weight:700;color:#fff}
-.dxra-welcome-warning{margin:0;color:#d5d0c8;font-size:14px;line-height:1.85}
-.dxra-welcome-rule{height:1px;margin:22px 0;background:linear-gradient(90deg,transparent,#c62828,#d8b66b,transparent)}
-.dxra-welcome-ack{min-width:150px;padding:12px 28px;border:1px solid #f0d18b;border-radius:9px;background:linear-gradient(110deg,#8f1722,#c62828 55%,#a77b32);color:#fff;font:700 15px Kanit,sans-serif;box-shadow:0 7px 24px #c6282840;cursor:pointer}
-.dxra-welcome-ack:active{transform:scale(.97)}
-@media(max-width:480px){.dxra-welcome-card{padding:25px 19px 21px;border-radius:15px}.dxra-welcome-message{font-size:17px}.dxra-welcome-warning{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.dxra-welcome-modal,.dxra-welcome-card{transition:none}}
 </style>
 
 </head>
@@ -1939,7 +1923,6 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
  </div>
 </div>
 
-<div id="dxraWelcomeToast" class="dxra-welcome-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dxraWelcomeTitle"><div class="dxra-welcome-backdrop" onclick="closeDxraWelcomeToast()"></div><section class="dxra-welcome-card"><div class="dxra-welcome-emblem">IDR</div><div class="dxra-welcome-kicker">OFFICIAL FAMILY NOTICE</div><h2 id="dxraWelcomeTitle">WELCOME TO ICON DXRA</h2><p class="dxra-welcome-message">ยินดีต้อนรับเข้าสู่ ICON DXRA</p><p class="dxra-welcome-warning">ใครไม่มีรายชื่อในเว็บไซต์นี้ ไปทำอะไรไม่ดี ผมไม่รับผิดชอบทุกกรณี</p><div class="dxra-welcome-rule"></div><button class="dxra-welcome-ack" type="button" onclick="closeDxraWelcomeToast()">รับทราบ</button></section></div>
 <div id="cursorGlow"></div><footer><div class="wrap">© <span id="year"></span> ICON DXRA · ONE FAMILY · ONE GANG · ONE IDR</div></footer>
 <style>
 .idr-lux-footer{position:relative;overflow:hidden;margin-top:55px;padding:48px 0 22px;text-align:center;background:linear-gradient(180deg,rgba(8,9,13,.2),rgba(5,6,9,.96));border-top:1px solid #c6282866}
