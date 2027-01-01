@@ -2208,7 +2208,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 
 /* IDR Discord announcements feed */
-(async function loadIdrDiscordAnnouncements(){
+async function loadIdrDiscordAnnouncements(){
  const root=document.getElementById('discordAnnouncements'); if(!root)return;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  try{
@@ -2227,7 +2227,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
    return '<article class="item announcement"><div class="num">!</div><div><h3>'+esc(m.author||'ICON DXRA')+'</h3><p>'+body+'</p>'+files+'<div class="muted">'+esc(stamp)+' · <a href="'+esc(m.url)+'" target="_blank" rel="noopener">เปิดประกาศใน Discord ↗</a></div></div></article>';
   }).join('');
  }catch(e){root.innerHTML='<article class="item announcement"><div class="num">!</div><div><h3>ยังเชื่อมต่อ Discord ไม่สำเร็จ</h3><p>โปรดลองใหม่ภายหลัง</p></div></article>';}
-})();
+}
+loadIdrDiscordAnnouncements();
+setInterval(loadIdrDiscordAnnouncements,60000);
 
 
 /* ICON DXRA member detail interaction — robust mobile version */
