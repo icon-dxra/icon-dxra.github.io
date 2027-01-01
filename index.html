@@ -1822,6 +1822,7 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
  <nav class="tabs" aria-label="เมนูเว็บไซต์">
   <button class="tab active" data-page="home" onclick="showPage('home')">⌂ หน้าแรก</button>
   <button class="tab" data-page="members" onclick="showPage('members')">♟ สมาชิก<span class="update-dot" aria-label="มีรายการอัปเดตใหม่">1</span></button>
+  <button class="tab" data-page="partners" onclick="showPage('partners')">✦ PARTNER</button>
 
   <button class="tab" data-page="news" onclick="showPage('news')">▣ ประกาศ<span class="update-dot" aria-label="มีรายการอัปเดตใหม่">1</span></button>
   <button class="tab" data-page="activities" onclick="showPage('activities')">⚡ กิจกรรม<span class="update-dot" aria-label="มีรายการอัปเดตใหม่">1</span></button>
@@ -1875,6 +1876,9 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
   <button class="idr-home-card idr-home-card-red" type="button" data-page="members" onclick="showPage('members')">
    <span class="idr-home-card-art idr-home-art-members"><img src="./assets/khunphxen.webp" alt=""></span><span class="idr-home-card-copy"><b>สมาชิก ICON DXRA</b><span class="idr-home-update-dot" aria-label="มีรายการอัปเดตใหม่">1</span><small>รายชื่อและโปรไฟล์สมาชิก</small></span><span class="idr-home-arrow">↗</span>
   </button>
+  <button class="idr-home-card" type="button" data-page="partners" onclick="showPage('partners')">
+   <span class="idr-home-card-art idr-home-art-server"><span style="font:900 25px Orbitron;color:#e6c477">✦</span></span><span class="idr-home-card-copy"><b>PARTNER NETWORK</b><small>พาร์ทเนอร์และพันธมิตรของ ICON DXRA</small></span><span class="idr-home-arrow">↗</span>
+  </button>
   <button class="idr-home-card" type="button" data-page="news" onclick="showPage('news')">
    <span class="idr-home-card-art idr-home-art-news"><img class="idr-menu-art" src="./assets/menu-news.svg" alt="NEWS"></span><span class="idr-home-card-copy"><b>ประกาศข่าวสาร</b><span class="idr-home-update-dot" aria-label="มีรายการอัปเดตใหม่">1</span><small>อัปเดตข่าวสารจากครอบครัว</small></span><span class="idr-home-arrow">↗</span>
   </button>
@@ -1905,6 +1909,16 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
  
  <article class="panel member" data-facebook="https://www.facebook.com/weerapong.kaewwee"><div class="member-photo avatar" role="img" aria-label="โปรไฟล์ IDR">IDR</div><h3 class="member-name">Wee_Icondxra</h3><div class="muted">ICON DXRA</div><div class="role">MEMBER</div></article>
  </div></div><p class="edit-note">ICON DXRA 5 YEAR</p></section>
+
+<section class="page section" id="partners">
+ <div class="heading"><div class="kicker">ICON DXRA ALLIANCE</div><h2>PARTNER NETWORK</h2><p>พาร์ทเนอร์และพันธมิตรของครอบครัว ICON DXRA</p></div>
+ <div class="panel" style="max-width:760px;margin:0 auto;text-align:center;padding:34px 22px;border:1px solid rgba(216,182,107,.42);background:linear-gradient(145deg,rgba(32,20,22,.92),rgba(9,10,14,.96))">
+  <div style="font:900 34px Orbitron;color:#e3c176;margin-bottom:12px">✦</div>
+  <h3 style="margin:0 0 10px;color:#f4d48d;font:800 19px Orbitron,Arial,sans-serif">OUR PARTNERS</h3>
+  <p style="margin:0;color:#c8c5c2;line-height:1.8">พื้นที่สำหรับแสดงพาร์ทเนอร์และพันธมิตรของ ICON DXRA</p>
+  <p style="margin:14px 0 0;color:#8f8d91;font-size:12px">กำลังรอเพิ่มข้อมูลพาร์ทเนอร์</p>
+ </div>
+</section>
 
 <section class="page section" id="news"><div class="heading"><div class="kicker">LATEST UPDATE</div><h2>ANNOUNCEMENTS</h2><p>ประกาศข่าวสารจากครอบครัว ICON DXRA</p></div><div id="discordAnnouncements" class="list" aria-live="polite"><article class="item announcement"><div class="num">DISCORD</div><div><h3>กำลังโหลดประกาศจาก Discord…</h3><p>ระบบจะอัปเดตประกาศจากห้อง IDR โดยอัตโนมัติ</p></div></article></div>
 <div class="list" id="legacyAnnouncements" hidden>
@@ -2170,7 +2184,7 @@ const pageUpdateVersions={members:'20270101-3',rank:'20261225-1',news:'20270101-
 function initUpdateDots(){document.querySelectorAll('[data-page]').forEach(item=>{const page=item.dataset.page,version=pageUpdateVersions[page];if(!version)return;let seen='';try{seen=localStorage.getItem('idr-page-seen-'+page)||'';}catch(e){}item.classList.toggle('has-update',seen!==version);});}
 function markPageViewed(id){const version=pageUpdateVersions[id];if(!version)return;try{localStorage.setItem('idr-page-seen-'+id,version);}catch(e){}document.querySelectorAll('[data-page="'+id+'"]').forEach(item=>item.classList.remove('has-update'));}
 /* SINGLE-PAGE APP ROUTER: switch the visible screen without reloading */
-const idrPageIds=['home','members','news','activities','rules','follow'];
+const idrPageIds=['home','members','partners','news','activities','rules','follow'];
 let idrLastPage=null;
 function playIdrPageTransition(){
  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
