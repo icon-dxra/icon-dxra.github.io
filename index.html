@@ -2276,6 +2276,7 @@ if('serviceWorker' in navigator){
 })();
 </script>
 
+<script>
 /* Live community statistics: count real cards and loaded Discord announcements. */
 (function initIdrCommunityStats(){
  const updateMembers=()=>{const n=document.querySelectorAll('#members .member').length;const el=document.getElementById('idrStatMembers');if(el)el.textContent=String(n).padStart(2,'0');};
@@ -2284,4 +2285,6 @@ if('serviceWorker' in navigator){
  updateMembers();updateActivities();updateNews();
  const root=document.getElementById('discordAnnouncements');if(root)new MutationObserver(updateNews).observe(root,{childList:true,subtree:true});
 })();
+</script>
+
 </body></html>
