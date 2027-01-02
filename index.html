@@ -2201,8 +2201,16 @@ function initUpdateDots(){
  document.querySelectorAll('[data-page]').forEach(item=>{
   const page=item.dataset.page,version=getPageUpdateVersion(page);
   if(!version)return;
+  const key='idr-page-seen-'+page;
   let seen='';
-  try{seen=localStorage.getItem('idr-page-seen-'+page)||'';}catch(e){}
+  try{seen=localStorage.getItem(key)||'';}catch(e){}
+  // First visit, or a value from the old manual-version system: establish a quiet baseline.
+  // Only a later content-hash change should create a new update notification.
+  if(!seen||!seen.startsWith('auto-')){
+   try{localStorage.setItem(key,version);}catch(e){}
+   item.classList.remove('has-update');
+   return;
+  }
   item.classList.toggle('has-update',seen!==version);
  });
 }
