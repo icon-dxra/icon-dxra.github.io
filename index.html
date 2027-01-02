@@ -1822,7 +1822,7 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
  <nav class="tabs" aria-label="เมนูเว็บไซต์">
   <button class="tab active" data-page="home" onclick="showPage('home')">⌂ หน้าแรก</button>
   <button class="tab" data-page="members" onclick="showPage('members')">♟ สมาชิก<span class="update-dot" aria-label="มีรายการอัปเดตใหม่">1</span></button>
-  <button class="tab" data-page="partners" onclick="showPage('partners')">✦ PARTNER</button>
+  <button class="tab" data-page="partners" onclick="showPage('partners')">✦ PARTNER<span class="update-dot" aria-label="มีรายการอัปเดตใหม่">1</span></button>
 
   <button class="tab" data-page="news" onclick="showPage('news')">▣ ประกาศ<span class="update-dot" aria-label="มีรายการอัปเดตใหม่">1</span></button>
   <button class="tab" data-page="activities" onclick="showPage('activities')">⚡ กิจกรรม<span class="update-dot" aria-label="มีรายการอัปเดตใหม่">1</span></button>
@@ -2186,7 +2186,7 @@ function startIntroFingerprintScan(){
 
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
-const pageUpdateVersions={members:'20270101-3',rank:'20261225-1',news:'20270101-3',activities:'20270101-3',rules:'20270101-3',follow:'20270101-3'};
+const pageUpdateVersions={members:'20270101-3',partners:'20270102-1',rank:'20261225-1',news:'20270101-3',activities:'20270101-3',rules:'20270101-3',follow:'20270101-3'};
 function initUpdateDots(){document.querySelectorAll('[data-page]').forEach(item=>{const page=item.dataset.page,version=pageUpdateVersions[page];if(!version)return;let seen='';try{seen=localStorage.getItem('idr-page-seen-'+page)||'';}catch(e){}item.classList.toggle('has-update',seen!==version);});}
 function markPageViewed(id){const version=pageUpdateVersions[id];if(!version)return;try{localStorage.setItem('idr-page-seen-'+id,version);}catch(e){}document.querySelectorAll('[data-page="'+id+'"]').forEach(item=>item.classList.remove('has-update'));}
 /* SINGLE-PAGE APP ROUTER: switch the visible screen without reloading */
