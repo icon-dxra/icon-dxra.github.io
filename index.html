@@ -2486,4 +2486,30 @@ window.addEventListener('appinstalled',()=>{
  if(button){const title=button.querySelector('b'),sub=button.querySelector('small');if(title)title.textContent='ติดตั้ง ICON DXRA แล้ว';if(sub)sub.textContent='เปิดใช้งานได้จากไอคอนบนหน้าจอ';button.disabled=true;}
 });
 </script>
+
+<script>
+/* Social links open an ICON DXRA profile preview first; external sites require a second tap. */
+(function(){
+ document.addEventListener('click',function(event){
+  const target=event.target&&event.target.nodeType===1?event.target:event.target?.parentElement;
+  const link=target?.closest?.('.idr-home-hero-social a[href],.idr-support-link[href],.socials a[href]');
+  if(!link)return;
+  const label=(link.getAttribute('aria-label')||link.querySelector('b')?.textContent||link.textContent||'').trim().toLowerCase();
+  let app='';
+  if(label.includes('discord'))app='Discord';
+  else if(label.includes('facebook'))app='Facebook';
+  else if(label.includes('tiktok'))app='TikTok';
+  if(!app)return;
+  event.preventDefault();event.stopPropagation();
+  if(app==='Discord'){openIdrGangDiscordProfile();return;}
+  if(app==='Facebook'){
+   window.idrFacebookName='ICON DXRA';
+   window.idrFacebookRank='OFFICIAL COMMUNITY';
+   window.idrFacebookAvatar='./assets/idr-5year-logo.webp';
+   window.idrFacebookUrl=link.href;
+  }
+  try{openIdrSocialApp(app);}catch(error){console.error('Social profile preview error:',error);}
+ },true);
+})();
+</script>
 </body></html>
