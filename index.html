@@ -1543,7 +1543,7 @@ html,body{overflow-x:hidden}
 .idr-home-card,.member,.activity-card,.social{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .idr-home-card:hover,.member:hover,.activity-card:hover,.social:hover{border-color:#d8b66b80;box-shadow:0 0 24px #c6282820,0 0 12px #d8b66b12}
 @media(prefers-reduced-motion:reduce){.hero-logo{animation:none}.idr-home-card::after,.member::after,.activity-card::after,.social::after{animation:none!important}}
-</style>
+/* IDR announcements refresh controls */\n.idr-news-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:#aeb3be;font-size:12px}.idr-news-tools button{border:1px solid #c6282877;border-radius:9px;background:linear-gradient(145deg,#211319,#11131a);color:#f4d48d;padding:9px 13px;font:600 12px Kanit,sans-serif;cursor:pointer}.idr-news-tools button:disabled{opacity:.6;cursor:wait}@media(max-width:480px){.idr-news-tools{align-items:flex-start;flex-direction:column}.idr-news-tools button{width:100%}}\n</style>
 <style>
 /* ICON DXRA SIMPLE MEMBER PROFILE */
 #memberProfile{padding:12px!important;background:rgba(0,0,0,.78)!important;backdrop-filter:blur(7px)!important}
@@ -1929,7 +1929,7 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
  </div>
 </section>
 
-<section class="page section" id="news"><div class="heading"><div class="kicker">LATEST UPDATE</div><h2>ANNOUNCEMENTS</h2><p>ประกาศข่าวสารจากครอบครัว ICON DXRA</p></div><div id="discordAnnouncements" class="list" aria-live="polite"><article class="item announcement"><div class="num">DISCORD</div><div><h3>กำลังโหลดประกาศจาก Discord…</h3><p>ระบบจะอัปเดตประกาศจากห้อง IDR โดยอัตโนมัติ</p></div></article></div>
+<section class="page section" id="news"><div class="heading"><div class="kicker">LATEST UPDATE</div><h2>ANNOUNCEMENTS</h2><p>ประกาศข่าวสารจากครอบครัว ICON DXRA</p></div><div class="idr-news-tools"><span id="idrNewsSyncStatus" role="status">กำลังเชื่อมต่อ Discord…</span><button type="button" id="idrNewsRefresh" onclick="loadIdrDiscordAnnouncements(true)">↻ รีเฟรชประกาศ</button></div><div id="discordAnnouncements" class="list" aria-live="polite"><article class="item announcement"><div class="num">DISCORD</div><div><h3>กำลังโหลดประกาศจาก Discord…</h3><p>ระบบจะอัปเดตประกาศจากห้อง IDR โดยอัตโนมัติ</p></div></article></div>
 <div class="list" id="legacyAnnouncements" hidden>
  <article class="item announcement"><div class="num">!</div><div><h3>ยินดีต้อนรับสู่เว็บไซต์ ICON DXRA</h3><p>ติดตามประกาศและข่าวสารของแก๊งได้ที่หน้านี้</p><div class="muted">ประกาศจากทีมงาน</div></div></article>
 </div></section>
@@ -2321,29 +2321,50 @@ document.getElementById('year').textContent=new Date().getFullYear();
 })();
 
 
-/* IDR Discord announcements feed */
-async function loadIdrDiscordAnnouncements(){
- const root=document.getElementById('discordAnnouncements'); if(!root)return;
+/* IDR Discord announcements feed — resilient refresh */
+let idrNewsLoading=false;
+let idrNewsLastSuccess=0;
+async function loadIdrDiscordAnnouncements(manual=false){
+ const root=document.getElementById('discordAnnouncements');
+ const status=document.getElementById('idrNewsSyncStatus');
+ const button=document.getElementById('idrNewsRefresh');
+ if(!root||idrNewsLoading)return;
+ idrNewsLoading=true;
+ if(button){button.disabled=true;button.textContent='กำลังโหลด…';}
+ if(status)status.textContent='กำลังตรวจสอบประกาศล่าสุด…';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  try{
-  const res=await fetch('./announcements.json?ts='+Date.now(),{cache:'no-store'});
-  if(!res.ok)throw new Error('feed unavailable');
+  const res=await fetch('./announcements.json?refresh='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json();
-  if(!Array.isArray(data)||!data.length){root.innerHTML='<article class="item announcement"><div class="num">IDR</div><div><h3>ยังไม่มีประกาศจาก Discord</h3><p>เมื่อมีการประกาศในห้อง Discord รายการจะแสดงที่นี่อัตโนมัติ</p></div></article>';return;}
-  root.innerHTML=data.map(m=>{
-   const files=(m.attachments||[]).map(a=>{
-    const url=esc(a.url),name=esc(a.filename||'ไฟล์แนบ');
-    if((a.content_type||'').startsWith('image/'))return '<a href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="'+name+'" loading="lazy" style="display:block;max-width:100%;max-height:420px;border-radius:10px;margin-top:10px"></a>';
-    return '<p><a href="'+url+'" target="_blank" rel="noopener">📎 '+name+'</a></p>';
+  if(!Array.isArray(data))throw new Error('invalid feed');
+  if(!data.length){
+   root.innerHTML='<article class="item announcement"><div class="num">IDR</div><div><h3>ยังไม่มีประกาศจาก Discord</h3><p>เมื่อมีการประกาศในห้อง Discord รายการจะแสดงที่นี่อัตโนมัติ</p></div></article>';
+  }else{
+   root.innerHTML=data.map(m=>{
+    const files=(m.attachments||[]).map(a=>{
+     const url=esc(a.url),name=esc(a.filename||'ไฟล์แนบ');
+     if((a.content_type||'').startsWith('image/'))return '<a href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="'+name+'" loading="lazy" style="display:block;max-width:100%;max-height:420px;border-radius:10px;margin-top:10px"></a>';
+     return '<p><a href="'+url+'" target="_blank" rel="noopener">📎 '+name+'</a></p>';
+    }).join('');
+    const body=esc(m.content||'').replace(/\n/g,'<br>');
+    const stamp=m.timestamp?new Date(m.timestamp).toLocaleString('th-TH'):'';
+    return '<article class="item announcement"><div class="num">!</div><div><h3>'+esc(m.author||'ICON DXRA')+'</h3><p>'+body+'</p>'+files+'<div class="muted">'+esc(stamp)+' · <a href="'+esc(m.url||'#')+'" target="_blank" rel="noopener">เปิดประกาศใน Discord ↗</a></div></div></article>';
    }).join('');
-   const body=esc(m.content||'').replace(/\n/g,'<br>');
-   const stamp=m.timestamp?new Date(m.timestamp).toLocaleString('th-TH'):'';
-   return '<article class="item announcement"><div class="num">!</div><div><h3>'+esc(m.author||'ICON DXRA')+'</h3><p>'+body+'</p>'+files+'<div class="muted">'+esc(stamp)+' · <a href="'+esc(m.url)+'" target="_blank" rel="noopener">เปิดประกาศใน Discord ↗</a></div></div></article>';
-  }).join('');
- }catch(e){root.innerHTML='<article class="item announcement"><div class="num">!</div><div><h3>ยังเชื่อมต่อ Discord ไม่สำเร็จ</h3><p>โปรดลองใหม่ภายหลัง</p></div></article>';}
+  }
+  idrNewsLastSuccess=Date.now();
+  if(status)status.textContent='อัปเดตข้อมูลสำเร็จ · '+new Date(idrNewsLastSuccess).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+ }catch(e){
+  if(status)status.textContent=idrNewsLastSuccess?'เชื่อมต่อไม่สำเร็จ · กำลังแสดงประกาศล่าสุดที่โหลดได้':'ยังเชื่อมต่อ Discord ไม่สำเร็จ · กดรีเฟรชเพื่อลองอีกครั้ง';
+  if(!root.querySelector('.announcement'))root.innerHTML='<article class="item announcement"><div class="num">!</div><div><h3>ยังโหลดประกาศไม่ได้</h3><p>ตรวจสอบการเชื่อมต่อแล้วกดรีเฟรชอีกครั้ง</p></div></article>';
+  console.warn('IDR announcement refresh failed:',e);
+ }finally{
+  idrNewsLoading=false;
+  if(button){button.disabled=false;button.textContent='↻ รีเฟรชประกาศ';}
+ }
 }
 loadIdrDiscordAnnouncements();
-setInterval(loadIdrDiscordAnnouncements,60000);
+setInterval(()=>loadIdrDiscordAnnouncements(),30000);
 
 
 /* ICON DXRA member detail interaction — robust mobile version */
