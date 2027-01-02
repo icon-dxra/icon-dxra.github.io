@@ -2050,6 +2050,21 @@ function openIdrSocialApp(app){
   const dialog=body.querySelector('.idr-discord-dialog');
   if(dialog)force(dialog,{display:'block',position:'relative',boxSizing:'border-box',width:'100%',maxWidth:'320px',height:'auto',minHeight:'0',maxHeight:'75dvh',margin:'0',padding:'24px 20px 22px',overflow:'auto',border:'1px solid #d6d6d6',borderRadius:'20px',background:'#f4f4f5',color:'#15161a',boxShadow:'0 24px 80px rgba(0,0,0,.55)'});
  }
+ if(app==='Facebook'||app==='TikTok'){
+  const isFacebook=app==='Facebook';
+  const brand=isFacebook?'Facebook':'TikTok';
+  const profileUrl=isFacebook?(window.idrFacebookUrl||'https://www.facebook.com/'):'https://www.tiktok.com/@idricon.dxra';
+  const profileName=isFacebook?(window.idrFacebookName||'ICON DXRA'):'@idricon.dxra';
+  const safe=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  appForce(screen,{position:'fixed',inset:'0',top:'0',right:'0',bottom:'0',left:'0',zIndex:'2147483000',display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'center',boxSizing:'border-box',width:'100vw',height:'100vh',minHeight:'0',maxHeight:'none',margin:'0',padding:'16px',overflow:'hidden',border:'0',borderRadius:'0',background:'rgba(4,5,8,.58)',backdropFilter:'blur(13px)',WebkitBackdropFilter:'blur(13px)'});
+  appForce(body,{display:'flex',position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',flex:'0 1 auto',alignItems:'center',justifyContent:'center',boxSizing:'border-box',width:'min(320px,calc(100vw - 48px))',maxWidth:'320px',height:'auto',minHeight:'0',maxHeight:'75dvh',margin:'0',padding:'0',overflow:'visible',border:'0',borderRadius:'0',background:'transparent',boxShadow:'none'});
+  const icon=isFacebook?'<span style="display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#1877f2;color:#fff;font:700 30px Arial">f</span>':'<span style="display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#111;color:#fff;font:700 25px Arial">♪</span>';
+  const action=isFacebook?'ไปที่ Facebook':'ไปที่ TikTok';
+  body.innerHTML='<section class="idr-discord-dialog" role="dialog" aria-modal="true" aria-label="'+brand+' ICON DXRA"><button class="idr-discord-close" type="button" aria-label="ปิด" onclick="closeIdrSocialApp()">×</button><div class="idr-discord-heading">'+icon+'<strong>'+brand+'</strong></div><p style="margin:14px 0 0;color:#555;font:400 14px Kanit,Arial,sans-serif">'+(isFacebook?'ดูเพจและข่าวสารจากครอบครัว ICON DXRA':'ติดตามคลิปและกิจกรรมจากช่อง ICON DXRA')+'</p><div style="margin-top:8px;color:#687080;font:500 12px Arial,sans-serif">'+safe(profileName)+'</div><a class="idr-discord-join" href="'+safe(profileUrl)+'" target="_blank" rel="noopener noreferrer">'+action+'</a></section>';
+  const dialog=body.querySelector('.idr-discord-dialog');
+  if(dialog)appForce(dialog,{display:'block',position:'relative',boxSizing:'border-box',width:'100%',maxWidth:'320px',height:'auto',minHeight:'0',maxHeight:'75dvh',margin:'0',padding:'24px 20px 22px',overflow:'auto',border:'1px solid #d6d6d6',borderRadius:'20px',background:'#f4f4f5',color:'#15161a',boxShadow:'0 24px 80px rgba(0,0,0,.55)'});
+  return;
+ }
  if(app==='Photos'){
   const images=memberAchievements[window.currentProfileIndex]||[];
   body.innerHTML='<div class="idr-social-profile"><div style="font:800 17px Orbitron,Arial">MEMBER PHOTOS</div><p style="font-size:11px;color:#b9bdc8;margin:5px 0 14px">ภาพของสมาชิก ICON DXRA</p><div class="idr-inline-photo-grid" id="idrInlinePhotoGrid"></div></div>';
