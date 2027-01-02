@@ -1543,7 +1543,10 @@ html,body{overflow-x:hidden}
 .idr-home-card,.member,.activity-card,.social{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .idr-home-card:hover,.member:hover,.activity-card:hover,.social:hover{border-color:#d8b66b80;box-shadow:0 0 24px #c6282820,0 0 12px #d8b66b12}
 @media(prefers-reduced-motion:reduce){.hero-logo{animation:none}.idr-home-card::after,.member::after,.activity-card::after,.social::after{animation:none!important}}
-/* IDR announcements refresh controls */\n.idr-news-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:#aeb3be;font-size:12px}.idr-news-tools button{border:1px solid #c6282877;border-radius:9px;background:linear-gradient(145deg,#211319,#11131a);color:#f4d48d;padding:9px 13px;font:600 12px Kanit,sans-serif;cursor:pointer}.idr-news-tools button:disabled{opacity:.6;cursor:wait}@media(max-width:480px){.idr-news-tools{align-items:flex-start;flex-direction:column}.idr-news-tools button{width:100%}}\n</style>
+/* IDR announcements refresh controls */\n.idr-news-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:#aeb3be;font-size:12px}.idr-news-tools button{border:1px solid #c6282877;border-radius:9px;background:linear-gradient(145deg,#211319,#11131a);color:#f4d48d;padding:9px 13px;font:600 12px Kanit,sans-serif;cursor:pointer}.idr-news-tools button:disabled{opacity:.6;cursor:wait}@media(max-width:480px){.idr-news-tools{align-items:flex-start;flex-direction:column}.idr-news-tools button{width:100%}}\n
+/* ICON DXRA winner history modal */
+.idr-winner-trigger{cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.idr-winner-trigger:hover,.idr-winner-trigger:focus-visible{transform:translateY(-4px);border-color:#b52a35;box-shadow:0 12px 34px #a7192522;outline:none}.idr-activity-hint{display:block;margin-top:13px;color:#d9ad68;font-size:12px;letter-spacing:.3px}.idr-winner-overlay{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:18px;background:#050609d9;backdrop-filter:blur(8px)}.idr-winner-overlay.open{display:flex}.idr-winner-dialog{width:min(540px,100%);max-height:86vh;overflow:auto;position:relative;padding:24px;border:1px solid #8d2630;border-radius:18px;background:linear-gradient(145deg,#17171b,#0c0d11);color:#f4f1ed;box-shadow:0 24px 80px #000b}.idr-winner-close{position:absolute;right:13px;top:12px;width:36px;height:36px;border:1px solid #ffffff22;border-radius:50%;background:#ffffff0b;color:#fff;font-size:22px;cursor:pointer}.idr-winner-eyebrow{color:#d5a65e;font-size:11px;letter-spacing:2px}.idr-winner-dialog h2{margin:6px 42px 5px 0;color:#f1d19a;font-size:25px}.idr-winner-sub{margin:0 0 18px;color:#aaa;font-size:13px}.idr-winner-list{display:grid;gap:10px}.idr-winner-entry{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06}.idr-winner-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:1px solid #bd8b4e}.idr-winner-name{font-weight:700;color:#f4d9ae}.idr-winner-date{font-size:12px;color:#999;margin-top:3px}.idr-winner-empty{padding:22px 14px;text-align:center;border:1px dashed #ffffff25;border-radius:12px;color:#aaa;font-size:13px}.idr-winner-note{margin-top:15px;color:#777;font-size:11px}@media(max-width:480px){.idr-winner-dialog{padding:20px 15px}.idr-winner-dialog h2{font-size:22px}}
+</style>
 <style>
 /* ICON DXRA SIMPLE MEMBER PROFILE */
 #memberProfile{padding:12px!important;background:rgba(0,0,0,.78)!important;backdrop-filter:blur(7px)!important}
@@ -1934,11 +1937,11 @@ body{min-height:100vh!important;background-color:transparent!important;backgroun
  <article class="item announcement"><div class="num">!</div><div><h3>ยินดีต้อนรับสู่เว็บไซต์ ICON DXRA</h3><p>ติดตามประกาศและข่าวสารของแก๊งได้ที่หน้านี้</p><div class="muted">ประกาศจากทีมงาน</div></div></article>
 </div></section>
 <section class="page section" id="activities">
- <div class="heading"><div class="kicker">DXRA FAMILY ACTIVITIES</div><h2>GANG ACTIVITIES</h2><p>กิจกรรมสนุก ๆ ของครอบครัว ICON DXRA</p></div>
+ <div class="heading"><div class="kicker">DXRA FAMILY ACTIVITIES</div><h2>GANG ACTIVITIES</h2><p>กดเลือกกิจกรรมเพื่อดูประวัติผู้ชนะของ ICON DXRA</p></div>
  <div class="grid activity-grid">
-  <article class="panel activity-card"><div class="feature-icon">01</div><h3>ซ่อนแอบ</h3><p>กิจกรรมซ่อนหา ทดสอบไหวพริบและความสนุกของสมาชิกในแก๊ง</p><span class="activity-tag">HIDE & SEEK</span></article>
-  <article class="panel activity-card"><div class="feature-icon">02</div><h3>ต่อย 1 VS 1</h3><p>ประลองหมัดแบบตัวต่อตัว วัดฝีมือกันอย่างสนุกสนาน</p><span class="activity-tag">1 VS 1 FIGHT</span></article>
-  <article class="panel activity-card"><div class="feature-icon">03</div><h3>วิ่งแข่ง</h3><p>แข่งขันความเร็ว ใครเข้าเส้นชัยก่อนเป็นผู้ชนะ</p><span class="activity-tag">RACE CHALLENGE</span></article>
+  <article class="panel activity-card idr-winner-trigger" role="button" tabindex="0" data-activity="hide"><div class="feature-icon">01</div><h3>ซ่อนแอบ</h3><p>กิจกรรมซ่อนหา ทดสอบไหวพริบและความสนุกของสมาชิกในแก๊ง</p><span class="activity-tag">HIDE & SEEK</span><span class="idr-activity-hint">กดดูประวัติผู้ชนะ ↗</span></article>
+  <article class="panel activity-card idr-winner-trigger" role="button" tabindex="0" data-activity="fight"><div class="feature-icon">02</div><h3>ต่อย 1 VS 1</h3><p>ประลองหมัดแบบตัวต่อตัว วัดฝีมือกันอย่างสนุกสนาน</p><span class="activity-tag">1 VS 1 FIGHT</span><span class="idr-activity-hint">กดดูประวัติผู้ชนะ ↗</span></article>
+  <article class="panel activity-card idr-winner-trigger" role="button" tabindex="0" data-activity="race"><div class="feature-icon">03</div><h3>วิ่งแข่ง</h3><p>แข่งขันความเร็ว ใครเข้าเส้นชัยก่อนเป็นผู้ชนะ</p><span class="activity-tag">RACE CHALLENGE</span><span class="idr-activity-hint">กดดูประวัติผู้ชนะ ↗</span></article>
  </div>
 </section>
 <section class="page section" id="rules"><div class="heading"><div class="kicker">OUR STANDARD</div><h2>FAMILY RULES</h2><p>กฎระเบียบของครอบครัว ICON DXRA</p></div><div class="list">
@@ -2554,4 +2557,26 @@ window.addEventListener('appinstalled',()=>{
   <div id="idrSocialTitle" aria-hidden="true" style="display:none"></div>
   <div class="idr-social-body" id="idrSocialBody"></div>
 </div>
+
+<script>
+/* WINNER HISTORY DATA — แก้รายชื่อผู้ชนะได้จาก GitHub ในส่วนนี้
+   เพิ่มข้อมูลในอาร์เรย์ของกิจกรรมที่ต้องการ:
+   { name: 'ชื่อผู้ชนะ', date: '2027-01-03', image: 'assets/member.webp' }
+   image ใส่ URL รูปหรือพาธใน assets ได้; ถ้าไม่มีรูปให้ใช้ค่าว่าง ''
+*/
+window.IDR_ACTIVITY_WINNERS = {
+ hide: [],
+ fight: [],
+ race: []
+};
+(function(){
+ const titles={hide:'ซ่อนแอบ',fight:'ต่อย 1 VS 1',race:'วิ่งแข่ง'};
+ const overlay=document.createElement('div');overlay.className='idr-winner-overlay';overlay.id='idrWinnerOverlay';overlay.innerHTML='<section class="idr-winner-dialog" role="dialog" aria-modal="true" aria-labelledby="idrWinnerTitle"><button class="idr-winner-close" type="button" aria-label="ปิด">×</button><div class="idr-winner-eyebrow">ICON DXRA • HALL OF FAME</div><h2 id="idrWinnerTitle">ประวัติผู้ชนะ</h2><p class="idr-winner-sub">บันทึกผู้ชนะกิจกรรมของครอบครัว</p><div class="idr-winner-list" id="idrWinnerList"></div><div class="idr-winner-note">WINNERS HISTORY • ICON DXRA</div></section>';
+ document.body.appendChild(overlay);
+ function open(key){const list=Array.isArray(window.IDR_ACTIVITY_WINNERS[key])?window.IDR_ACTIVITY_WINNERS[key]:[];document.getElementById('idrWinnerTitle').textContent=titles[key]||'ประวัติผู้ชนะ';const host=document.getElementById('idrWinnerList');host.replaceChildren();if(!list.length){const empty=document.createElement('div');empty.className='idr-winner-empty';empty.textContent='ยังไม่มีการบันทึกผู้ชนะ\nประวัติการแข่งขันจะแสดงที่นี่';host.appendChild(empty)}else{list.forEach(item=>{const row=document.createElement('div');row.className='idr-winner-entry';if(item.image){const img=document.createElement('img');img.className='idr-winner-avatar';img.src=item.image;img.alt='รูปผู้ชนะ';img.onerror=()=>{img.style.display='none'};row.appendChild(img)}const info=document.createElement('div');const name=document.createElement('div');name.className='idr-winner-name';name.textContent=item.name||'ไม่ระบุชื่อ';const date=document.createElement('div');date.className='idr-winner-date';date.textContent=item.date||'ไม่ระบุวันที่';info.append(name,date);row.appendChild(info);host.appendChild(row)})}overlay.classList.add('open');document.body.style.overflow='hidden'}
+ function close(){overlay.classList.remove('open');document.body.style.overflow=''}
+ document.querySelectorAll('.idr-winner-trigger').forEach(card=>{const run=()=>open(card.dataset.activity);card.addEventListener('click',run);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run()}})});
+ overlay.querySelector('.idr-winner-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
 </body></html>
