@@ -1,5 +1,5 @@
-const CACHE_NAME='icon-dxra-pwa-v24';
-const APP_SHELL=['./','./index.html','./site.webmanifest','./favicon.svg','./assets/khunphxen.webp'];
+const CACHE_NAME='icon-dxra-pwa-v25';
+const APP_SHELL=['./','./index.html','./site.webmanifest','./favicon.svg','./assets/khunphxen.webp','./assets/phoenix.jpg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
 });
