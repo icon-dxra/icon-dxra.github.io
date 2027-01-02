@@ -2186,9 +2186,29 @@ function startIntroFingerprintScan(){
 
 function enterIconDxra(){const intro=document.getElementById('idrIntro');if(!intro||intro.classList.contains('closed'))return;intro.classList.add('closed');setTimeout(()=>intro.remove(),950);}
 
-const pageUpdateVersions={members:'20270101-3',partners:'20270102-1',rank:'20261225-1',news:'20270101-3',activities:'20270101-3',rules:'20270101-3',follow:'20270101-3'};
-function initUpdateDots(){document.querySelectorAll('[data-page]').forEach(item=>{const page=item.dataset.page,version=pageUpdateVersions[page];if(!version)return;let seen='';try{seen=localStorage.getItem('idr-page-seen-'+page)||'';}catch(e){}item.classList.toggle('has-update',seen!==version);});}
-function markPageViewed(id){const version=pageUpdateVersions[id];if(!version)return;try{localStorage.setItem('idr-page-seen-'+id,version);}catch(e){}document.querySelectorAll('[data-page="'+id+'"]').forEach(item=>item.classList.remove('has-update'));}
+function getPageUpdateVersion(id){
+ const page=document.getElementById(id);
+ if(!page)return '';
+ const source=page.innerHTML.replace(/\s+/g,' ').trim();
+ let hash=2166136261;
+ for(let i=0;i<source.length;i++){hash^=source.charCodeAt(i);hash=Math.imul(hash,16777619);}
+ return 'auto-'+(hash>>>0).toString(16);
+}
+function initUpdateDots(){
+ document.querySelectorAll('[data-page]').forEach(item=>{
+  const page=item.dataset.page,version=getPageUpdateVersion(page);
+  if(!version)return;
+  let seen='';
+  try{seen=localStorage.getItem('idr-page-seen-'+page)||'';}catch(e){}
+  item.classList.toggle('has-update',seen!==version);
+ });
+}
+function markPageViewed(id){
+ const version=getPageUpdateVersion(id);
+ if(!version)return;
+ try{localStorage.setItem('idr-page-seen-'+id,version);}catch(e){}
+ document.querySelectorAll('[data-page="'+id+'"]').forEach(item=>item.classList.remove('has-update'));
+}
 /* SINGLE-PAGE APP ROUTER: switch the visible screen without reloading */
 const idrPageIds=['home','members','partners','news','activities','rules','follow'];
 let idrLastPage=null;
