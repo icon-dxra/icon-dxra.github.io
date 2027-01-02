@@ -2581,4 +2581,13 @@ window.IDR_ACTIVITY_WINNERS = {
  overlay.querySelector('.idr-winner-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
+
+<style id="idr-manual-refresh-style">
+#idrManualRefresh{position:fixed;left:12px;bottom:14px;z-index:9998;display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid #d8b66b;border-radius:11px;background:linear-gradient(145deg,#211216f5,#0d0e13f5);color:#f4d48d;font:600 12px Kanit,sans-serif;box-shadow:0 8px 24px #0009,0 0 16px #c6282820;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#idrManualRefresh .idr-refresh-icon{font:700 19px Arial;line-height:1;display:inline-block}#idrManualRefresh:active{transform:scale(.96)}#idrManualRefresh:disabled{opacity:.7;cursor:wait}@media(max-width:560px){#idrManualRefresh{left:9px;bottom:9px;padding:9px 11px;font-size:11px}}
+</style>
+<button id="idrManualRefresh" type="button" aria-label="รีเฟรชเว็บไซต์" title="โหลดเว็บไซต์ใหม่"><span class="idr-refresh-icon" aria-hidden="true">↻</span><span>รีเฟรชเว็บ</span></button>
+<script>
+(function(){const button=document.getElementById('idrManualRefresh');if(!button)return;button.addEventListener('click',()=>{button.disabled=true;const label=button.querySelector('span:last-child');if(label)label.textContent='กำลังรีเฟรช...';window.location.reload();});})();
+</script>
 </body></html>
